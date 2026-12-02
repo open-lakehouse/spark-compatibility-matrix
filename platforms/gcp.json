@@ -1,0 +1,995 @@
+{
+  "provider": "gcp",
+  "retrieved": "2026-12-02",
+  "platforms": [
+    {
+      "id": "gcp-managed-spark-clusters",
+      "name": "Managed Service for Apache Spark clusters (formerly Dataproc on Compute Engine)",
+      "vendor": "Google Cloud",
+      "kind": "cluster",
+      "docs_url": "https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-version-lists",
+      "runtimes": [
+        {
+          "id": "image-4.0.0",
+          "label": "Image 4.0.0 (debian13 / ubuntu24 / ml-ubuntu24 / rocky9)",
+          "spark": "4.2.0",
+          "spark_base": "4.2.0",
+          "scala": "2.13.17",
+          "java": "25",
+          "python": "3.13",
+          "released": "2026-11-19",
+          "status": "current",
+          "end_of_support": "2028-11-30",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-4.0"
+        },
+        {
+          "id": "image-3.0.4",
+          "label": "Image 3.0.4 (debian13 / ubuntu24 / ml-ubuntu24 / rocky9)",
+          "spark": "4.1.2",
+          "spark_base": "4.1.2",
+          "scala": "2.13.17",
+          "java": "21",
+          "python": "3.12",
+          "released": "2026-11-02",
+          "status": "supported",
+          "end_of_support": "2028-07-15",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-3.0"
+        },
+        {
+          "id": "image-3.0.3",
+          "label": "Image 3.0.3 (debian13 / ubuntu24 / ml-ubuntu24 / rocky9)",
+          "spark": "4.1.2",
+          "spark_base": "4.1.2",
+          "scala": "2.13.17",
+          "java": "21",
+          "python": "3.12",
+          "released": "2026-09-30",
+          "status": "supported",
+          "end_of_support": "2028-07-15",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-3.0"
+        },
+        {
+          "id": "image-3.0.2",
+          "label": "Image 3.0.2 (debian13 / ubuntu24 / ml-ubuntu24 / rocky9)",
+          "spark": "4.1.2",
+          "spark_base": "4.1.2",
+          "scala": "2.13.17",
+          "java": "21",
+          "python": "3.12",
+          "released": "2026-09-04",
+          "status": "supported",
+          "end_of_support": "2028-07-15",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-3.0"
+        },
+        {
+          "id": "image-3.0.1",
+          "label": "Image 3.0.1 (debian13 / ubuntu24 / ml-ubuntu24 / rocky9)",
+          "spark": "4.1.2",
+          "spark_base": "4.1.2",
+          "scala": "2.13.17",
+          "java": "21",
+          "python": "3.12",
+          "released": "2026-08-19",
+          "status": "supported",
+          "end_of_support": "2028-07-15",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-3.0"
+        },
+        {
+          "id": "image-3.0.0",
+          "label": "Image 3.0.0 (debian13 / ubuntu24 / ml-ubuntu24 / rocky9)",
+          "spark": "4.1.1",
+          "spark_base": "4.1.1",
+          "scala": "2.13.17",
+          "java": "21",
+          "python": "3.11",
+          "released": "2026-07-15",
+          "status": "supported",
+          "end_of_support": "2028-07-15",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-3.0"
+        },
+        {
+          "id": "image-2.3.38",
+          "label": "Image 2.3.38 (debian12 / ubuntu22 / ubuntu22-arm / ml-ubuntu22 / rocky9)",
+          "spark": "3.5.3",
+          "spark_base": "3.5.3",
+          "scala": "2.12.18",
+          "java": "11",
+          "python": "3.11",
+          "released": "2026-11-02",
+          "status": "supported",
+          "end_of_support": "2027-06-09",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-2.3"
+        },
+        {
+          "id": "image-2.3.37",
+          "label": "Image 2.3.37 (debian12 / ubuntu22 / ubuntu22-arm / ml-ubuntu22 / rocky9)",
+          "spark": "3.5.3",
+          "spark_base": "3.5.3",
+          "scala": "2.12.18",
+          "java": "11",
+          "python": "3.11",
+          "released": "2026-09-30",
+          "status": "supported",
+          "end_of_support": "2027-06-09",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-2.3"
+        },
+        {
+          "id": "image-2.3.36",
+          "label": "Image 2.3.36 (debian12 / ubuntu22 / ubuntu22-arm / ml-ubuntu22 / rocky9)",
+          "spark": "3.5.3",
+          "spark_base": "3.5.3",
+          "scala": "2.12.18",
+          "java": "11",
+          "python": "3.11",
+          "released": "2026-09-04",
+          "status": "supported",
+          "end_of_support": "2027-06-09",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-2.3"
+        },
+        {
+          "id": "image-2.3.35",
+          "label": "Image 2.3.35 (debian12 / ubuntu22 / ubuntu22-arm / ml-ubuntu22 / rocky9)",
+          "spark": "3.5.3",
+          "spark_base": "3.5.3",
+          "scala": "2.12.18",
+          "java": "11",
+          "python": "3.11",
+          "released": "2026-08-19",
+          "status": "supported",
+          "end_of_support": "2027-06-09",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-2.3"
+        },
+        {
+          "id": "image-2.3.34",
+          "label": "Image 2.3.34 (debian12 / ubuntu22 / ubuntu22-arm / ml-ubuntu22 / rocky9)",
+          "spark": "3.5.3",
+          "spark_base": "3.5.3",
+          "scala": "2.12.18",
+          "java": "11",
+          "python": "3.11",
+          "released": "2026-07-15",
+          "status": "supported",
+          "end_of_support": "2027-06-09",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-2.3"
+        },
+        {
+          "id": "image-2.2.89",
+          "label": "Image 2.2.89 (debian12 / ubuntu22 / ubuntu22-arm / rocky9)",
+          "spark": "3.5.3",
+          "spark_base": "3.5.3",
+          "scala": "2.12.18",
+          "java": "11",
+          "python": "3.11",
+          "released": "2026-11-02",
+          "status": "supported",
+          "end_of_support": "2027-03-31",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-2.2"
+        },
+        {
+          "id": "image-2.2.88",
+          "label": "Image 2.2.88 (debian12 / ubuntu22 / ubuntu22-arm / rocky9)",
+          "spark": "3.5.3",
+          "spark_base": "3.5.3",
+          "scala": "2.12.18",
+          "java": "11",
+          "python": "3.11",
+          "released": "2026-09-30",
+          "status": "supported",
+          "end_of_support": "2027-03-31",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-2.2"
+        },
+        {
+          "id": "image-2.2.87",
+          "label": "Image 2.2.87 (debian12 / ubuntu22 / ubuntu22-arm / rocky9)",
+          "spark": "3.5.3",
+          "spark_base": "3.5.3",
+          "scala": "2.12.18",
+          "java": "11",
+          "python": "3.11",
+          "released": "2026-09-04",
+          "status": "supported",
+          "end_of_support": "2027-03-31",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-2.2"
+        },
+        {
+          "id": "image-2.2.85",
+          "label": "Image 2.2.85 (debian12 / ubuntu22 / ubuntu22-arm / rocky9)",
+          "spark": "3.5.3",
+          "spark_base": "3.5.3",
+          "scala": "2.12.18",
+          "java": "11",
+          "python": "3.11",
+          "released": "2026-06-30",
+          "status": "supported",
+          "end_of_support": "2027-03-31",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-2.2"
+        },
+        {
+          "id": "image-2.1.121",
+          "label": "Image 2.1.121 (debian11 / ubuntu20 / ubuntu20-arm / rocky8)",
+          "spark": "3.3.2",
+          "spark_base": "3.3.2",
+          "scala": "2.12.18",
+          "java": "11",
+          "python": "3.10",
+          "released": "2026-11-02",
+          "status": "supported",
+          "end_of_support": "2026-03-31",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-2.1"
+        },
+        {
+          "id": "image-2.1.120",
+          "label": "Image 2.1.120 (debian11 / ubuntu20 / ubuntu20-arm / rocky8)",
+          "spark": "3.3.2",
+          "spark_base": "3.3.2",
+          "scala": "2.12.18",
+          "java": "11",
+          "python": "3.10",
+          "released": "2026-10-12",
+          "status": "supported",
+          "end_of_support": "2026-03-31",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-2.1"
+        },
+        {
+          "id": "image-2.1.119",
+          "label": "Image 2.1.119 (debian11 / ubuntu20 / ubuntu20-arm / rocky8)",
+          "spark": "3.3.2",
+          "spark_base": "3.3.2",
+          "scala": "2.12.18",
+          "java": "11",
+          "python": "3.10",
+          "released": "2026-09-04",
+          "status": "supported",
+          "end_of_support": "2026-03-31",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-2.1"
+        },
+        {
+          "id": "image-2.1.118",
+          "label": "Image 2.1.118 (debian11 / ubuntu20 / ubuntu20-arm / rocky8)",
+          "spark": "3.3.2",
+          "spark_base": "3.3.2",
+          "scala": "2.12.18",
+          "java": "11",
+          "python": "3.10",
+          "released": "2026-08-19",
+          "status": "supported",
+          "end_of_support": "2026-03-31",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-2.1"
+        },
+        {
+          "id": "image-2.1.117",
+          "label": "Image 2.1.117 (debian11 / ubuntu20 / ubuntu20-arm / rocky8)",
+          "spark": "3.3.2",
+          "spark_base": "3.3.2",
+          "scala": "2.12.18",
+          "java": "11",
+          "python": "3.10",
+          "released": "2026-06-30",
+          "status": "supported",
+          "end_of_support": "2026-03-31",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-2.1"
+        }
+      ],
+      "claims": [
+        {
+          "feature": "native-acceleration",
+          "applies_to": "image-2.3.3+ (2.3 line), image-3.0.2+ (3.0 line)",
+          "status": "supported",
+          "note": "Lightning Engine (opt-in at cluster creation with --engine=lightning) is supported on 2.3.3+ and 3.0.2+ images.",
+          "quote": "Image version : Lightning Engine must be used with Managed Service for Apache Spark image version `2.3.3` and later `2.3` subminor image version releases, or `3.0.2` and later `3.0` subminor image version releases (`debian13` and `ubuntu24` images).",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/guides/lightning-engine"
+        },
+        {
+          "feature": "native-acceleration",
+          "applies_to": [
+            "image-4.0.0"
+          ],
+          "status": "preview",
+          "note": "Image 4.0 is GA but its Lightning Engine feature is preview.",
+          "quote": "General availability release (Lightning Engine feature is preview).",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-version-lists"
+        },
+        {
+          "feature": "other:native-query-execution",
+          "applies_to": "image-2.3.3+ (2.3 line), image-3.0.2+ (3.0 line)",
+          "status": "supported",
+          "note": "Native Query Execution, an optional part of Lightning Engine, is a Gluten + Velox native engine; also supported on 2.3-ubuntu22-arm (Axion C4A) and not with GPUs.",
+          "quote": "Native Query Execution (NQE) is an optional component of Lightning Engine that provides a deeper level of acceleration for specific jobs. It is a native engine based on Apache Gluten and Velox, optimized for Google hardware, which boosts performance by running parts of a Spark query outside the JVM.",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/guides/lightning-engine"
+        },
+        {
+          "feature": "iceberg",
+          "applies_to": "image-2.2.47+",
+          "status": "supported",
+          "note": "Iceberg is an optional component; versions per line: 2.2/2.3 ship 1.6.1 by default with 1.10 selectable, 3.0 ships 1.11.0 with a REST default catalog, 4.0 ships 1.12.0.",
+          "quote": "You can install the Iceberg component on Managed Service for Apache Spark clusters created with 2.2.47 and later image versions.",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/components/iceberg"
+        },
+        {
+          "feature": "iceberg",
+          "applies_to": "image-2.3.35+ (2.3 line)",
+          "status": "supported",
+          "note": "On 2.3, Iceberg 1.6.1 is the default and 1.10 is selectable; Lightning Engine clusters default to 1.10 from 2.3.35.",
+          "quote": "Apache Iceberg version: In 2.3 images, Apache Iceberg is available in versions `1.6.1` and `1.10`. The default version is `1.6.1`. Starting with image version `2.3.35`, 2.3 clusters created with Lightning Engine enabled use Iceberg version `1.10` by default.",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-2.3"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "image-2.2.46+",
+          "status": "supported",
+          "note": "Delta Lake is an optional component (3.2.1 on 2.2/2.3, 4.2.0 on 3.0, 4.4.0 on 4.0); Delta 4.x on 3.0 does not support Hive.",
+          "quote": "You can install the Delta Lake component on Managed Service for Apache Spark clusters created with Managed Service for Apache Spark image version 2.2.46 and later image versions.",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/components/delta"
+        },
+        {
+          "feature": "hudi",
+          "applies_to": "2.0.54+, 2.1.2+, 2.2.31+",
+          "status": "supported",
+          "note": "Hudi is an optional component (0.12.3 on 2.1, 0.15.0 on 2.2 and 2.3).",
+          "quote": "You can install the Hudi component on Managed Service for Apache Spark clusters created with the following Managed Service for Apache Spark image versions: - 2.0.54+ - 2.1.2+ - 2.2.31+",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/components/hudi"
+        },
+        {
+          "feature": "hudi",
+          "applies_to": [
+            "image-3.0.3",
+            "image-3.0.4"
+          ],
+          "status": "supported",
+          "note": "Release notes add Hudi 1.2.0 to 3.0 images and the 3.0 component table lists it from 3.0.3, but the Hudi component page still says Hudi is not available on 3.0.",
+          "quote": "Apache Hudi: Added support for the Apache Hudi optional component in `3.0` images. Version `1.2.0` is available in `3.0` images.",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/release-notes#September_04_2026"
+        },
+        {
+          "feature": "java-21",
+          "applies_to": "image-3.0.0+ (3.0 line)",
+          "status": "supported",
+          "note": "Image 3.0 ships Java 21 (2.x images ship Java 11, image 4.0 ships Java 25).",
+          "quote": "Image version `3.0` is a lightweight image that contains the following pre-installed core components, reducing exposure to Common Vulnerabilities and Exposures (CVEs): ... Java 21",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/release-notes#July_15_2026"
+        },
+        {
+          "feature": "other:lakehouse-runtime-catalog",
+          "applies_to": "image-2.2+",
+          "status": "supported",
+          "note": "Auto-loading of the Lakehouse runtime catalog (Iceberg REST catalog, formerly BigLake metastore) is supported on 2.2 and later images.",
+          "quote": "Lakehouse catalog: Lakehouse catalog auto-loading is supported for image versions `2.2` and later.",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/release-notes#September_04_2026"
+        },
+        {
+          "feature": "aqe",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "Adaptive query execution has been enabled by default since image version 2.0.",
+          "quote": "Adaptive query execution (enabled by default in Managed Service for Apache Spark image version 2.0) provides Spark job performance improvements.",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/support/spark-job-tuning"
+        },
+        {
+          "feature": "structured-streaming",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "The Pub/Sub Lite connector supports Structured Streaming input in micro-batch and experimental continuous modes.",
+          "quote": "The Pub/Sub Lite Spark Connector supports Pub/Sub Lite as an input source to Apache Spark Structured Streaming in the default micro-batch processing and experimental continuous processing modes.",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/connectors/pubsub-lite"
+        },
+        {
+          "feature": "structured-streaming",
+          "applies_to": "all",
+          "status": "partial",
+          "note": "Cluster autoscaling is not compatible with Structured Streaming.",
+          "quote": "Autoscaling is not compatible with Spark Structured Streaming since Spark Structured Streaming does not support dynamic allocation.",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/configuring-clusters/autoscaling"
+        }
+      ],
+      "open_questions": [
+        "Product renamed: 'Managed Service for Apache Spark' is the new name for Dataproc on Compute Engine and Google Cloud Serverless for Apache Spark (old URLs redirect to docs.cloud.google.com/managed-spark/...).",
+        "Image 3.0.0: the 3.0 component table lists Spark 4.1.1, but the July 15, 2026 GA release note lists Apache Spark 4.1.2 for image 3.0.",
+        "Image 2.1 is still in the 'Supported' table but its 'Supported until' date is 2026/03/31 (available until 2026/12/31); unclear whether the vendor treats it as supported today.",
+        "Image 2.2.86 (2026-08-19) was rolled back on 2026-08-31; omitted from runtimes.",
+        "Version pages list only the latest five sub-minor releases per line; earlier sub-minors (and their Spark versions) are only in release notes and were not enumerated.",
+        "Hudi on 3.0: the Hudi component page says Hudi is not available in 3.0, while release notes (Sept 4, 2026) and the 3.0 component table list Hudi 1.2.0. Image 4.0's table lists no Hudi.",
+        "No documentation found for running a Spark Connect server on Compute Engine clusters; the key-concepts page mentions a Spark Connect Python connector to a 'remote ... cluster' without detail.",
+        "Lightning Engine on image 4.0 is labelled preview in the version list; the Lightning Engine guide's requirements do not mention 4.0 yet."
+      ]
+    },
+    {
+      "id": "gcp-managed-spark-serverless",
+      "name": "Managed Service for Apache Spark serverless (formerly Google Cloud Serverless for Apache Spark / Dataproc Serverless)",
+      "vendor": "Google Cloud",
+      "kind": "serverless",
+      "docs_url": "https://docs.cloud.google.com/managed-spark/docs/concepts/versions/serverless-versions",
+      "runtimes": [
+        {
+          "id": "runtime-4.0.0",
+          "label": "Spark runtime 4.0.0",
+          "spark": "4.2.0",
+          "spark_base": "4.2.0",
+          "scala": "2.13.17",
+          "java": "25",
+          "python": "3.13",
+          "released": "2026-11-09",
+          "status": "current",
+          "end_of_support": "2029-04-30",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-4.0"
+        },
+        {
+          "id": "runtime-3.0.14",
+          "label": "Spark runtime 3.0.14",
+          "spark": "4.0.1",
+          "spark_base": "4.0.1",
+          "scala": "2.13",
+          "java": "21",
+          "python": "3.12",
+          "released": "2026-08-25",
+          "status": "supported",
+          "end_of_support": "2027-01-31",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-3.0"
+        },
+        {
+          "id": "runtime-3.0.13",
+          "label": "Spark runtime 3.0.13",
+          "spark": "4.0.1",
+          "spark_base": "4.0.1",
+          "scala": "2.13",
+          "java": "21",
+          "python": "3.12",
+          "released": "2026-03-27",
+          "status": "supported",
+          "end_of_support": "2027-01-31",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-3.0"
+        },
+        {
+          "id": "runtime-3.0.12",
+          "label": "Spark runtime 3.0.12",
+          "spark": "4.0.1",
+          "spark_base": "4.0.1",
+          "scala": "2.13",
+          "java": "21",
+          "python": "3.12",
+          "released": "2026-03-20",
+          "status": "supported",
+          "end_of_support": "2027-01-31",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-3.0"
+        },
+        {
+          "id": "runtime-3.0.11",
+          "label": "Spark runtime 3.0.11",
+          "spark": "4.0.0",
+          "spark_base": "4.0.0",
+          "scala": "2.13",
+          "java": "21",
+          "python": "3.12",
+          "released": "2026-03-13",
+          "status": "supported",
+          "end_of_support": "2027-01-31",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-3.0"
+        },
+        {
+          "id": "runtime-3.0.10",
+          "label": "Spark runtime 3.0.10",
+          "spark": "4.0.0",
+          "spark_base": "4.0.0",
+          "scala": "2.13",
+          "java": "21",
+          "python": "3.12",
+          "released": "2026-03-06",
+          "status": "supported",
+          "end_of_support": "2027-01-31",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-3.0"
+        },
+        {
+          "id": "runtime-2.3.43",
+          "label": "Spark runtime 2.3.43 (2.3 LTS)",
+          "spark": "3.5.3",
+          "spark_base": "3.5.3",
+          "scala": "2.13",
+          "java": "17",
+          "python": "3.11",
+          "released": "2026-11-02",
+          "status": "supported",
+          "end_of_support": "2027-11-26",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-2.3"
+        },
+        {
+          "id": "runtime-2.3.42",
+          "label": "Spark runtime 2.3.42 (2.3 LTS)",
+          "spark": "3.5.3",
+          "spark_base": "3.5.3",
+          "scala": "2.13",
+          "java": "17",
+          "python": "3.11",
+          "released": "2026-09-23",
+          "status": "supported",
+          "end_of_support": "2027-11-26",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-2.3"
+        },
+        {
+          "id": "runtime-2.3.39",
+          "label": "Spark runtime 2.3.39 (2.3 LTS)",
+          "spark": "3.5.3",
+          "spark_base": "3.5.3",
+          "scala": "2.13",
+          "java": "17",
+          "python": "3.11",
+          "released": "2026-08-12",
+          "status": "supported",
+          "end_of_support": "2027-11-26",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-2.3"
+        },
+        {
+          "id": "runtime-2.3.38",
+          "label": "Spark runtime 2.3.38 (2.3 LTS)",
+          "spark": "3.5.3",
+          "spark_base": "3.5.3",
+          "scala": "2.13",
+          "java": "17",
+          "python": "3.11",
+          "released": "2026-08-07",
+          "status": "supported",
+          "end_of_support": "2027-11-26",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-2.3"
+        },
+        {
+          "id": "runtime-2.3.35",
+          "label": "Spark runtime 2.3.35 (2.3 LTS)",
+          "spark": "3.5.3",
+          "spark_base": "3.5.3",
+          "scala": "2.13",
+          "java": "17",
+          "python": "3.11",
+          "released": "2026-06-09",
+          "status": "supported",
+          "end_of_support": "2027-11-26",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-2.3"
+        },
+        {
+          "id": "runtime-2.2.90",
+          "label": "Spark runtime 2.2.90 (2.2 LTS, default)",
+          "spark": "3.5.3",
+          "spark_base": "3.5.3",
+          "scala": "2.13",
+          "java": "17",
+          "python": "3.12",
+          "released": "2026-11-02",
+          "status": "supported",
+          "end_of_support": "2027-03-31",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-2.2"
+        },
+        {
+          "id": "runtime-2.2.89",
+          "label": "Spark runtime 2.2.89 (2.2 LTS, default)",
+          "spark": "3.5.3",
+          "spark_base": "3.5.3",
+          "scala": "2.13",
+          "java": "17",
+          "python": "3.12",
+          "released": "2026-09-23",
+          "status": "supported",
+          "end_of_support": "2027-03-31",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-2.2"
+        },
+        {
+          "id": "runtime-2.2.86",
+          "label": "Spark runtime 2.2.86 (2.2 LTS, default)",
+          "spark": "3.5.3",
+          "spark_base": "3.5.3",
+          "scala": "2.13",
+          "java": "17",
+          "python": "3.12",
+          "released": "2026-08-12",
+          "status": "supported",
+          "end_of_support": "2027-03-31",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-2.2"
+        },
+        {
+          "id": "runtime-2.2.85",
+          "label": "Spark runtime 2.2.85 (2.2 LTS, default)",
+          "spark": "3.5.1",
+          "spark_base": "3.5.1",
+          "scala": "2.13",
+          "java": "17",
+          "python": "3.12",
+          "released": "2026-08-07",
+          "status": "supported",
+          "end_of_support": "2027-03-31",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-2.2"
+        },
+        {
+          "id": "runtime-2.2.82",
+          "label": "Spark runtime 2.2.82 (2.2 LTS, default)",
+          "spark": "3.5.1",
+          "spark_base": "3.5.1",
+          "scala": "2.13",
+          "java": "17",
+          "python": "3.12",
+          "released": "2026-06-09",
+          "status": "supported",
+          "end_of_support": "2027-03-31",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-2.2"
+        },
+        {
+          "id": "runtime-1.2.90",
+          "label": "Spark runtime 1.2.90 (1.2 LTS)",
+          "spark": "3.5.1",
+          "spark_base": "3.5.1",
+          "scala": "2.12",
+          "java": "17",
+          "python": "3.12",
+          "released": "2026-11-02",
+          "status": "supported",
+          "end_of_support": "2027-03-31",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-1.2"
+        },
+        {
+          "id": "runtime-1.2.89",
+          "label": "Spark runtime 1.2.89 (1.2 LTS)",
+          "spark": "3.5.1",
+          "spark_base": "3.5.1",
+          "scala": "2.12",
+          "java": "17",
+          "python": "3.12",
+          "released": "2026-09-23",
+          "status": "supported",
+          "end_of_support": "2027-03-31",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-1.2"
+        },
+        {
+          "id": "runtime-1.2.86",
+          "label": "Spark runtime 1.2.86 (1.2 LTS)",
+          "spark": "3.5.1",
+          "spark_base": "3.5.1",
+          "scala": "2.12",
+          "java": "17",
+          "python": "3.12",
+          "released": "2026-08-12",
+          "status": "supported",
+          "end_of_support": "2027-03-31",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-1.2"
+        },
+        {
+          "id": "runtime-1.2.85",
+          "label": "Spark runtime 1.2.85 (1.2 LTS)",
+          "spark": "3.5.1",
+          "spark_base": "3.5.1",
+          "scala": "2.12",
+          "java": "17",
+          "python": "3.12",
+          "released": "2026-08-07",
+          "status": "supported",
+          "end_of_support": "2027-03-31",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-1.2"
+        },
+        {
+          "id": "runtime-1.2.82",
+          "label": "Spark runtime 1.2.82 (1.2 LTS)",
+          "spark": "3.5.1",
+          "spark_base": "3.5.1",
+          "scala": "2.12",
+          "java": "17",
+          "python": "3.12",
+          "released": "2026-06-09",
+          "status": "supported",
+          "end_of_support": "2027-03-31",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-1.2"
+        },
+        {
+          "id": "runtime-2.1.50",
+          "label": "Spark runtime 2.1 (final 2.1.50)",
+          "spark": "3.4.0",
+          "spark_base": "3.4.0",
+          "scala": "2.13",
+          "java": "17",
+          "python": "3.11",
+          "status": "eol",
+          "end_of_support": "2024-05-30",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versions/serverless-versions"
+        },
+        {
+          "id": "runtime-2.0.85",
+          "label": "Spark runtime 2.0 (final 2.0.85)",
+          "spark": "3.3.4",
+          "spark_base": "3.3.4",
+          "scala": "2.13",
+          "java": "17",
+          "python": "3.10",
+          "released": "2022-10-21",
+          "status": "eol",
+          "end_of_support": "2024-08-22",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versions/serverless-versions"
+        },
+        {
+          "id": "runtime-1.1.111",
+          "label": "Spark runtime 1.1 (final 1.1.111)",
+          "spark": "3.3.4",
+          "spark_base": "3.3.4",
+          "scala": "2.12",
+          "java": "11",
+          "python": "3.10",
+          "released": "2023-01-27",
+          "status": "eol",
+          "end_of_support": "2025-07-31",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versions/serverless-versions"
+        }
+      ],
+      "claims": [
+        {
+          "feature": "spark-connect",
+          "applies_to": "runtime-2.3+",
+          "status": "supported",
+          "note": "Interactive Spark Connect sessions (used by BigQuery Studio notebooks) require runtime 2.3 or later.",
+          "quote": "The template must also specify the following settings: - Runtime version `2.3`+ - Notebook type: `Spark Connect`",
+          "source": "https://docs.cloud.google.com/bigquery/docs/use-spark"
+        },
+        {
+          "feature": "spark-connect",
+          "applies_to": "runtime-3.0+",
+          "status": "supported",
+          "note": "From runtime 3.0, Spark Connect sessions are the only interactive session type (Jupyter sessions removed); Google ships a google-cloud-spark-connect Python client.",
+          "quote": "Jupyter sessions are not supported. Instead, use Spark Connect sessions, the industry standard for interactive Spark development.",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-3.0"
+        },
+        {
+          "feature": "spark-connect-python-udf",
+          "applies_to": "runtime-2.3+",
+          "status": "supported",
+          "note": "The Spark Connect client can install PyPI packages on the remote session's driver and executors for use in PySpark UDFs.",
+          "quote": "To use third-party Python packages inside PySpark user-defined functions (UDFs) without building a custom container image or restarting the session, you can install PyPI packages directly onto the remote session's driver and executors:",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/guides/spark-connect-client"
+        },
+        {
+          "feature": "native-acceleration",
+          "applies_to": "runtime-2.3.x",
+          "status": "supported",
+          "note": "Lightning Engine (GA Oct 22, 2025) and Native Query Execution run on runtime 2.3, premium tier only; on by default for premium batches, opt-in for interactive sessions.",
+          "quote": "Lightning Engine and Native Query Execution are available for use with Managed Service for Apache Spark runtime `2.3`. Lightning Engine and Native Query Execution are not available in the `3.0` runtime.",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/guides/lightning-engine-serverless"
+        },
+        {
+          "feature": "native-acceleration",
+          "applies_to": "runtime-3.0.x",
+          "status": "unsupported",
+          "note": "Runtime 3.0 does not support Lightning Engine or Native Query Execution.",
+          "quote": "`3.0` runtimes don't support Lightning Engine and Native Query Execution.",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-3.0"
+        },
+        {
+          "feature": "native-acceleration",
+          "applies_to": [
+            "runtime-4.0.0"
+          ],
+          "status": "supported",
+          "note": "Runtime 4.0 runs batch workloads on the premium tier with Lightning Engine by default; interactive sessions must opt in, and NQE is enabled with spark.dataproc.lightningEngine.runtime=native.",
+          "quote": "Lightning Engine by default: Premium tier batch workloads use Lightning Engine by default. To opt out, set `spark.dataproc.engine=default`. Interactive sessions don't use Lightning Engine by default.",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-4.0"
+        },
+        {
+          "feature": "other:native-query-execution",
+          "applies_to": "runtime-2.3.x",
+          "status": "supported",
+          "note": "NQE on runtime 2.3 is Gluten-based; Gluten was upgraded to 1.6 in 2.3.38.",
+          "quote": "Apache Gluten upgraded to `1.6` in `2.3` runtime.",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/release-notes#August_07_2026"
+        },
+        {
+          "feature": "gpu-acceleration",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "GPU workloads get the NVIDIA cuDF for Apache Spark (RAPIDS) library on every supported runtime.",
+          "quote": "All Supported Managed Service for Apache Spark runtimes add the NVIDIA cuDF for Apache Spark library to each node of a GPU-accelerated workload.",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/guides/gpus-serverless"
+        },
+        {
+          "feature": "iceberg",
+          "applies_to": [
+            "runtime-4.0.0"
+          ],
+          "status": "supported",
+          "note": "Runtime 4.0 uses the Lakehouse runtime catalog (Iceberg) as the default Spark catalog.",
+          "quote": "Batch workloads and interactive sessions use the Lakehouse runtime catalog as the default Spark catalog, so you can create and query Apache Iceberg tables without configuring a catalog.",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/concepts/versions/spark-runtime-4.0"
+        },
+        {
+          "feature": "iceberg",
+          "applies_to": "runtime-2.3.42+",
+          "status": "supported",
+          "note": "Runtime 2.3 batches with Lightning Engine default to Iceberg 1.10.",
+          "quote": "Apache Iceberg 1.10: In the `2.3` runtime, Serverless `2.3` batches with Lightning Engine now use Apache Iceberg version `1.10` by default.",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/release-notes#September_23_2026"
+        },
+        {
+          "feature": "iceberg",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "Iceberg and Delta Lake are pre-installed default artifacts in serverless runtimes (removable with dataproc.artifacts.remove).",
+          "quote": "Added the `dataproc.artifacts.remove` property, which lets users remove default artifacts, such as `spark-bigquery-connector`, `iceberg`, and `delta-lake` from a Serverless for Apache Spark runtime.",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/release-notes#November_13_2025"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "runtime-1.2, runtime-2.2, runtime-2.3",
+          "status": "supported",
+          "note": "Delta Lake 3.2.1 in runtimes 1.2, 2.2 and 2.3 (pre-installed default artifact).",
+          "quote": "Serverless for Apache Spark 1.2, 2.2 and 2.3 runtime versions: - Updated Delta Lake version to 3.2.1.",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/release-notes#March_06_2026"
+        },
+        {
+          "feature": "other:vendor-backports",
+          "applies_to": "runtime-3.0.x",
+          "status": "supported",
+          "note": "Google applies upstream Spark patches to its runtimes ahead of an Apache release (SPARK-52601, SPARK-52614 in 3.0; SPARK-48292 in 1.2 and 2.2).",
+          "quote": "Applied patch for SPARK-52601. - Applied patch for SPARK-52614.",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/release-notes#March_06_2026"
+        },
+        {
+          "feature": "java-21",
+          "applies_to": "runtime-3.0.x",
+          "status": "supported",
+          "note": "Runtime 3.0 ships Java 21 (2.x runtimes ship Java 17, runtime 4.0 ships Java 25).",
+          "quote": "Announcing the Preview release of Serverless for Apache Spark 3.0.0-RC3 runtime: - Spark 4.0.0 ... - Java 21",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/release-notes"
+        },
+        {
+          "feature": "spark-connect-python",
+          "applies_to": "runtime-3.0+",
+          "status": "supported",
+          "note": "Google's Python client runs PySpark workloads on remote Managed Service for Apache Spark sessions over Spark Connect.",
+          "quote": "It lets your local applications, scripts, and notebooks run PySpark workloads on a remote Managed Service for Apache Spark session over the Spark Connect protocol.",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/guides/spark-connect-client"
+        },
+        {
+          "feature": "pyspark-client",
+          "applies_to": "runtime-3.0+",
+          "status": "supported",
+          "note": "The client extra installs the lightweight pyspark-client package without the full PySpark distribution.",
+          "quote": "With the [client] extra, it installs only the lightweight pyspark-client package instead of the full pyspark distribution, so you don't need to download Spark or install Java on your machine to run PySpark on Managed Service for Apache Spark.",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/guides/spark-connect-client"
+        },
+        {
+          "feature": "connect-artifacts",
+          "applies_to": "runtime-3.0+",
+          "status": "supported",
+          "note": "The managed Spark Connect client uses addArtifacts to install PyPI packages on the remote session.",
+          "quote": "In scripts or notebooks, pass pypi=True to spark.addArtifacts():",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/guides/spark-connect-client"
+        },
+        {
+          "feature": "connect-checkpoint",
+          "applies_to": "runtime-3.0+",
+          "status": "supported",
+          "note": "The managed Spark SQL magic exposes eager localCheckpoint on the remote session.",
+          "quote": "--eager or -e: computes the result immediately using localCheckpoint(eager=True).",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/guides/spark-connect-client"
+        },
+        {
+          "feature": "parameter-markers",
+          "applies_to": "runtime-3.0+",
+          "status": "supported",
+          "note": "The managed Spark SQL magic supports typed SQL literal bindings.",
+          "quote": "Typed SQL literal values can be bound with :name, table or column identifiers with IDENTIFIER(:name), and DataFrames in the notebook namespace with {df}:",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/guides/spark-connect-client"
+        },
+        {
+          "feature": "identifier-clause",
+          "applies_to": "runtime-3.0+",
+          "status": "supported",
+          "note": "The managed Spark SQL magic supports IDENTIFIER bindings for table and column identifiers.",
+          "quote": "Typed SQL literal values can be bound with :name, table or column identifiers with IDENTIFIER(:name), and DataFrames in the notebook namespace with {df}:",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/guides/spark-connect-client"
+        }
+      ],
+      "open_questions": [
+        "Runtime 2.1 'Released On' is listed as 2022/01/19 (same as runtime 1.0), which looks like a copy error; omitted.",
+        "Runtime 2.2.85: the component table lists Spark 3.5.1, but the August 7, 2026 release note says 'Apache Spark upgraded to 3.5.3 in 2.2 runtime' for 2.2.85.",
+        "Runtime 3.0.10 (2026/03/06) is listed with Spark 4.0.0, while the March 6, 2026 release note says the 3.0 runtime was updated to Spark 4.0.1.",
+        "Runtime 4.0 'Last updated' is blank and no sub-minor numbering beyond 4.0.0 is listed.",
+        "Weekly runtime releases 'may include subminor version upgrades of Spark'; runtime sub-minor pinning is not supported, so the sub-minor list is informational.",
+        "Only the latest five sub-minors per runtime line are listed on the runtime pages; earlier sub-minors were not enumerated.",
+        "No vendor statement found on real-time mode, transformWithState, Spark Declarative Pipelines, ANSI default, or other Spark 4.x features specific to runtimes 3.0 / 4.0.",
+        "Spark Connect for Scala/JVM clients: docs only describe the Python client (google-cloud-spark-connect).",
+        "The Spark Connect client guide demonstrates runtime 3.0; it does not explicitly state whether pyspark-client, addArtifacts, localCheckpoint, parameter binding, and IDENTIFIER binding have the same coverage on runtime 2.3."
+      ]
+    },
+    {
+      "id": "gcp-managed-spark-gke",
+      "name": "Managed Service for Apache Spark on GKE (formerly Dataproc on GKE)",
+      "vendor": "Google Cloud",
+      "kind": "cluster",
+      "docs_url": "https://docs.cloud.google.com/managed-spark/docs/guides/dpgke/gke-versions",
+      "runtimes": [
+        {
+          "id": "3.5-dataproc-28",
+          "label": "Spark engine 3.5-dataproc-28",
+          "spark": "3.5",
+          "spark_base": "3.5",
+          "released": "2026-07-30",
+          "status": "current",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/release-notes#July_30_2026"
+        },
+        {
+          "id": "3.5-dataproc-22",
+          "label": "Spark engine 3.5-dataproc-22",
+          "spark": "3.5.0",
+          "spark_base": "3.5.0",
+          "java": "11",
+          "python": "3.8.5",
+          "status": "supported",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/guides/dpgke/gke-versions"
+        },
+        {
+          "id": "3.5-dataproc-17",
+          "label": "Spark engine 3.5-dataproc-17",
+          "spark": "3.5.0",
+          "spark_base": "3.5.0",
+          "java": "11",
+          "python": "3.8.5",
+          "status": "supported",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/guides/dpgke/gke-versions"
+        }
+      ],
+      "claims": [],
+      "open_questions": [
+        "Product is still offered as 'Managed Service for Apache Spark on Google Kubernetes Engine' (formerly Dataproc on GKE); release notes announced 3.5-dataproc-28 on 2026-07-30 and it maps to the 3.5 and latest aliases, but the versions page does not list it or its exact Spark patch version (spark_base given as 3.5 from the alias).",
+        "The GKE versions page marks Spark engine 3.1 and 2.4 deprecated but states no status or end-of-support date for the 3.5 engine; 'supported' is used because it is not marked deprecated.",
+        "No Spark 4.x engine is listed for GKE."
+      ]
+    },
+    {
+      "id": "gcp-bigquery-studio-spark",
+      "name": "Spark in BigQuery Studio notebooks",
+      "vendor": "Google Cloud",
+      "kind": "notebook",
+      "docs_url": "https://docs.cloud.google.com/bigquery/docs/use-spark",
+      "runtimes": [],
+      "claims": [
+        {
+          "feature": "spark-connect",
+          "applies_to": "runtime-2.3+",
+          "status": "partial",
+          "note": "BigQuery Studio notebooks create a serverless Spark Connect session (runtime 2.3+); most DataFrame APIs work, SparkContext and RDD do not.",
+          "quote": "Your Spark Connect notebook session supports most PySpark APIs, including DataFrame, Functions, and Column, but does not support SparkContext and RDD and other PySpark APIs.",
+          "source": "https://docs.cloud.google.com/bigquery/docs/use-spark"
+        },
+        {
+          "feature": "spark-connect-python-udf",
+          "applies_to": "runtime-2.3+",
+          "status": "supported",
+          "note": "addArtifacts(..., pypi=True) installs packages on all nodes for UDFs.",
+          "quote": "This instructs the Spark Connect server to install packages and their dependencies on all cluster nodes, making them available to workers for your UDFs.",
+          "source": "https://docs.cloud.google.com/bigquery/docs/use-spark"
+        },
+        {
+          "feature": "other:ga",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "Spark sessions in BigQuery Studio notebooks went GA on May 28, 2025.",
+          "quote": "Announcing the General Availability release of Spark on BigQuery , which lets you create a serverless Spark session in a BigQuery Studio notebook.",
+          "source": "https://docs.cloud.google.com/managed-spark/docs/release-notes#May_28_2025"
+        }
+      ],
+      "open_questions": [
+        "Runs on serverless runtimes (2.3+ for Spark Connect); no separate runtime list. The page links to 'What is supported in Spark 3.5' for API coverage, but does not say which runtime the default session uses."
+      ]
+    },
+    {
+      "id": "gcp-bigquery-spark-procedures",
+      "name": "BigQuery stored procedures for Apache Spark",
+      "vendor": "Google Cloud",
+      "kind": "serverless",
+      "docs_url": "https://docs.cloud.google.com/bigquery/docs/spark-procedures",
+      "runtimes": [],
+      "claims": [
+        {
+          "feature": "other:runtime-versions",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "Spark stored procedures take a runtime_version option that maps to the serverless runtime list; docs examples use 2.2 and recommend an LTS version.",
+          "quote": "When you create a Spark procedure for production use, Google recommends specifying a runtime version. For a list of supported runtime versions, see Managed Service for Apache Spark runtime versions. We recommend using the Long-Term Support (LTS) version.",
+          "source": "https://docs.cloud.google.com/bigquery/docs/spark-procedures"
+        }
+      ],
+      "open_questions": [
+        "Uses the serverless runtime list via runtime_version; the page does not state which runtimes (e.g. 3.0, 4.0) are accepted or the default when runtime_version is omitted."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1890 @@
+{
+  "provider": "databricks",
+  "retrieved": "2026-11-22",
+  "platforms": [
+    {
+      "id": "databricks-runtime-classic",
+      "name": "Databricks Runtime (classic compute)",
+      "vendor": "Databricks",
+      "kind": "cluster",
+      "docs_url": "https://docs.databricks.com/aws/en/release-notes/runtime/",
+      "runtimes": [
+        {
+          "id": "dbr-19",
+          "label": "Databricks Runtime 19 (GA feature development phase; LTS transition date not yet set)",
+          "spark": "4.3.0",
+          "spark_base": "4.3.0",
+          "scala": "2.13.18",
+          "java": "21",
+          "python": "3.12.3",
+          "released": "2026-07-23",
+          "status": "current",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/19"
+        },
+        {
+          "id": "dbr-18lts",
+          "label": "Databricks Runtime 18 LTS (unified release; transitioned to LTS July 23, 2026)",
+          "spark": "4.1.0",
+          "spark_base": "4.1.0",
+          "scala": "2.13.16",
+          "java": "21",
+          "python": "3.12.3",
+          "released": "2026-06-10",
+          "status": "supported",
+          "end_of_support": "2029-06-10",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/18"
+        },
+        {
+          "id": "dbr-17.3lts",
+          "label": "Databricks Runtime 17.3 LTS (LTS)",
+          "spark": "4.0.0",
+          "spark_base": "4.0.0",
+          "scala": "2.13.16",
+          "java": "17",
+          "python": "3.12.3",
+          "released": "2025-10-22",
+          "status": "supported",
+          "end_of_support": "2028-10-22",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/17.3lts"
+        },
+        {
+          "id": "dbr-16.4lts",
+          "label": "Databricks Runtime 16.4 LTS (LTS)",
+          "spark": "3.5.2",
+          "spark_base": "3.5.2",
+          "scala": "2.12.15 or 2.13.10",
+          "java": "17",
+          "python": "3.12.3",
+          "released": "2025-05-09",
+          "status": "supported",
+          "end_of_support": "2028-05-09",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/16.4lts"
+        },
+        {
+          "id": "dbr-15.4lts",
+          "label": "Databricks Runtime 15.4 LTS (LTS)",
+          "spark": "3.5.0",
+          "spark_base": "3.5.0",
+          "scala": "2.12.15",
+          "java": "8",
+          "python": "3.11.11",
+          "released": "2024-08-19",
+          "status": "supported",
+          "end_of_support": "2027-08-19",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/15.4lts"
+        },
+        {
+          "id": "dbr-14.3lts",
+          "label": "Databricks Runtime 14.3 LTS (LTS)",
+          "spark": "3.5.0",
+          "spark_base": "3.5.0",
+          "scala": "2.12.15",
+          "java": "8",
+          "python": "3.10.12",
+          "released": "2024-02-01",
+          "status": "supported",
+          "end_of_support": "2027-02-01",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/14.3lts"
+        },
+        {
+          "id": "dbr-18.2",
+          "label": "Databricks Runtime 18.2 (end-of-support)",
+          "spark": "4.1.0",
+          "spark_base": "4.1.0",
+          "scala": "2.13.16",
+          "java": "21",
+          "python": "3.12.3",
+          "released": "2026-05-05",
+          "status": "deprecated",
+          "end_of_support": "2026-11-05",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/18.2"
+        },
+        {
+          "id": "dbr-18.1",
+          "label": "Databricks Runtime 18.1 (end-of-support)",
+          "spark": "4.1.0",
+          "spark_base": "4.1.0",
+          "scala": "2.13.16",
+          "java": "21",
+          "python": "3.12.3",
+          "released": "2026-03-11",
+          "status": "deprecated",
+          "end_of_support": "2026-09-11",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/18.1"
+        },
+        {
+          "id": "dbr-18.0",
+          "label": "Databricks Runtime 18.0 (end-of-support)",
+          "spark": "4.1.0",
+          "spark_base": "4.1.0",
+          "scala": "2.13.16",
+          "java": "21",
+          "python": "3.12.3",
+          "released": "2026-01-15",
+          "status": "deprecated",
+          "end_of_support": "2026-07-15",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/18.0"
+        },
+        {
+          "id": "dbr-17.2",
+          "label": "Databricks Runtime 17.2 (end-of-support)",
+          "spark": "4.0.0",
+          "spark_base": "4.0.0",
+          "scala": "2.13.16",
+          "java": "17",
+          "python": "3.12.3",
+          "released": "2025-09-16",
+          "status": "deprecated",
+          "end_of_support": "2026-03-16",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/17.2"
+        },
+        {
+          "id": "dbr-17.1",
+          "label": "Databricks Runtime 17.1 (end-of-support)",
+          "spark": "4.0.0",
+          "spark_base": "4.0.0",
+          "scala": "2.13.16",
+          "java": "17",
+          "python": "3.12.3",
+          "released": "2025-08-01",
+          "status": "deprecated",
+          "end_of_support": "2026-02-01",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/17.1"
+        },
+        {
+          "id": "dbr-17.0",
+          "label": "Databricks Runtime 17.0 (end-of-support)",
+          "spark": "4.0.0",
+          "spark_base": "4.0.0",
+          "scala": "2.13.16",
+          "java": "17",
+          "python": "3.12.3",
+          "released": "2025-06-24",
+          "status": "deprecated",
+          "end_of_support": "2025-12-23",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/17.0"
+        },
+        {
+          "id": "dbr-16.3",
+          "label": "Databricks Runtime 16.3 (end-of-support)",
+          "spark": "3.5.2",
+          "spark_base": "3.5.2",
+          "scala": "2.12.15",
+          "java": "17",
+          "python": "3.12.3",
+          "released": "2025-03-31",
+          "status": "deprecated",
+          "end_of_support": "2025-09-30",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/16.3"
+        },
+        {
+          "id": "dbr-16.2",
+          "label": "Databricks Runtime 16.2 (end-of-support)",
+          "spark": "3.5.2",
+          "spark_base": "3.5.2",
+          "scala": "2.12.15",
+          "java": "17",
+          "python": "3.12.3",
+          "released": "2025-02-05",
+          "status": "deprecated",
+          "end_of_support": "2025-08-05",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/16.2"
+        },
+        {
+          "id": "dbr-16.1",
+          "label": "Databricks Runtime 16.1 (end-of-support)",
+          "spark": "3.5.0",
+          "spark_base": "3.5.0",
+          "scala": "2.12.15",
+          "java": "17",
+          "python": "3.12.3",
+          "released": "2024-12-20",
+          "status": "deprecated",
+          "end_of_support": "2025-06-20",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/16.1"
+        },
+        {
+          "id": "dbr-16.0",
+          "label": "Databricks Runtime 16.0 (end-of-support)",
+          "spark": "3.5.0",
+          "spark_base": "3.5.0",
+          "scala": "2.12.15",
+          "java": "17",
+          "python": "3.12.3",
+          "released": "2024-11-11",
+          "status": "deprecated",
+          "end_of_support": "2025-05-11",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/16.0"
+        },
+        {
+          "id": "dbr-15.3",
+          "label": "Databricks Runtime 15.3 (end-of-support)",
+          "spark": "3.5.0",
+          "spark_base": "3.5.0",
+          "scala": "2.12.18",
+          "java": "8",
+          "python": "3.11.0",
+          "released": "2024-06-24",
+          "status": "deprecated",
+          "end_of_support": "2025-01-07",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/15.3"
+        },
+        {
+          "id": "dbr-15.2",
+          "label": "Databricks Runtime 15.2 (end-of-support)",
+          "spark": "3.5.0",
+          "spark_base": "3.5.0",
+          "scala": "2.12.15",
+          "java": "8",
+          "python": "3.11.0",
+          "released": "2024-05-22",
+          "status": "deprecated",
+          "end_of_support": "2025-01-07",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/15.2"
+        },
+        {
+          "id": "dbr-15.1",
+          "label": "Databricks Runtime 15.1 (end-of-support)",
+          "spark": "3.5.0",
+          "spark_base": "3.5.0",
+          "scala": "2.12.15",
+          "java": "8",
+          "python": "3.11.0",
+          "released": "2024-04-30",
+          "status": "deprecated",
+          "end_of_support": "2024-10-30",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/15.1"
+        },
+        {
+          "id": "dbr-15.0",
+          "label": "Databricks Runtime 15.0 (end-of-support)",
+          "spark": "3.5.0",
+          "spark_base": "3.5.0",
+          "scala": "2.12.15",
+          "java": "8",
+          "python": "3.11.0",
+          "released": "2024-03-22",
+          "status": "deprecated",
+          "end_of_support": "2024-05-31",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/15.0"
+        },
+        {
+          "id": "dbr-14.2",
+          "label": "Databricks Runtime 14.2 (end-of-support)",
+          "spark": "3.5.0",
+          "spark_base": "3.5.0",
+          "scala": "2.12.15",
+          "java": "8",
+          "python": "3.10.12",
+          "released": "2023-11-22",
+          "status": "deprecated",
+          "end_of_support": "2024-11-05",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/14.2"
+        },
+        {
+          "id": "dbr-14.1",
+          "label": "Databricks Runtime 14.1 (end-of-support)",
+          "spark": "3.5.0",
+          "spark_base": "3.5.0",
+          "scala": "2.12.15",
+          "java": "8",
+          "python": "3.10.12",
+          "released": "2023-10-11",
+          "status": "deprecated",
+          "end_of_support": "2025-02-12",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/14.1"
+        },
+        {
+          "id": "dbr-14.0",
+          "label": "Databricks Runtime 14.0 (end-of-support)",
+          "spark": "3.5.0",
+          "spark_base": "3.5.0",
+          "scala": "2.12.15",
+          "java": "8",
+          "python": "3.10.12",
+          "released": "2023-09-11",
+          "status": "deprecated",
+          "end_of_support": "2024-03-11",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/14.0"
+        },
+        {
+          "id": "dbr-13.3lts",
+          "label": "Databricks Runtime 13.3 LTS (LTS, end-of-support)",
+          "spark": "3.4.1",
+          "spark_base": "3.4.1",
+          "scala": "2.12.15",
+          "java": "8",
+          "python": "3.10.12",
+          "released": "2023-08-22",
+          "status": "deprecated",
+          "end_of_support": "2026-08-22",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/13.3lts"
+        },
+        {
+          "id": "dbr-13.2",
+          "label": "Databricks Runtime 13.2 (end-of-support)",
+          "spark": "3.4.0",
+          "spark_base": "3.4.0",
+          "scala": "2.12.15",
+          "java": "8",
+          "python": "3.10.12",
+          "released": "2023-07-06",
+          "status": "deprecated",
+          "end_of_support": "2024-01-06",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/13.2"
+        },
+        {
+          "id": "dbr-13.1",
+          "label": "Databricks Runtime 13.1 (end-of-support)",
+          "spark": "3.4.0",
+          "spark_base": "3.4.0",
+          "scala": "2.12.15",
+          "java": "8",
+          "python": "3.10.12",
+          "released": "2023-06-01",
+          "status": "deprecated",
+          "end_of_support": "2023-12-01",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/13.1"
+        },
+        {
+          "id": "dbr-13.0",
+          "label": "Databricks Runtime 13.0 (end-of-support)",
+          "spark": "3.4.0",
+          "spark_base": "3.4.0",
+          "scala": "2.12.15",
+          "java": "8",
+          "python": "3.10.6",
+          "released": "2023-04-14",
+          "status": "deprecated",
+          "end_of_support": "2023-10-14",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/13.0"
+        },
+        {
+          "id": "dbr-12.2lts",
+          "label": "Databricks Runtime 12.2 LTS (LTS, end-of-support)",
+          "spark": "3.3.2",
+          "spark_base": "3.3.2",
+          "scala": "2.12.15",
+          "java": "8",
+          "python": "3.9.21",
+          "released": "2023-03-01",
+          "status": "deprecated",
+          "end_of_support": "2026-03-01",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/12.2lts"
+        },
+        {
+          "id": "dbr-12.1",
+          "label": "Databricks Runtime 12.1 (end-of-support)",
+          "spark": "3.3.1",
+          "spark_base": "3.3.1",
+          "scala": "2.12.14",
+          "java": "8",
+          "python": "3.9.5",
+          "released": "2023-01-18",
+          "status": "deprecated",
+          "end_of_support": "2023-07-18",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/12.1"
+        },
+        {
+          "id": "dbr-12.0",
+          "label": "Databricks Runtime 12.0 (end-of-support)",
+          "spark": "3.3.1",
+          "spark_base": "3.3.1",
+          "scala": "2.12.14",
+          "java": "8",
+          "python": "3.9.5",
+          "released": "2022-12-14",
+          "status": "deprecated",
+          "end_of_support": "2023-06-15",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/12.0"
+        },
+        {
+          "id": "dbr-11.3lts",
+          "label": "Databricks Runtime 11.3 LTS (LTS, end-of-support)",
+          "spark": "3.3.0",
+          "spark_base": "3.3.0",
+          "scala": "2.12.14",
+          "java": "8",
+          "python": "3.9.21",
+          "released": "2022-10-19",
+          "status": "deprecated",
+          "end_of_support": "2025-10-19",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/11.3lts"
+        },
+        {
+          "id": "dbr-11.2",
+          "label": "Databricks Runtime 11.2 (end-of-support)",
+          "spark": "3.3.0",
+          "spark_base": "3.3.0",
+          "scala": "2.12.14",
+          "java": "8",
+          "python": "3.9.5",
+          "released": "2022-09-07",
+          "status": "deprecated",
+          "end_of_support": "2023-03-07",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/11.2"
+        },
+        {
+          "id": "dbr-11.1",
+          "label": "Databricks Runtime 11.1 (end-of-support)",
+          "spark": "3.3.0",
+          "spark_base": "3.3.0",
+          "scala": "2.12.14",
+          "java": "8",
+          "python": "3.9.5",
+          "released": "2022-07-27",
+          "status": "deprecated",
+          "end_of_support": "2023-01-27",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/11.1"
+        },
+        {
+          "id": "dbr-11.0",
+          "label": "Databricks Runtime 11.0 (end-of-support)",
+          "spark": "3.3.0",
+          "spark_base": "3.3.0",
+          "scala": "2.12.14",
+          "java": "8",
+          "python": "3.9.5",
+          "released": "2022-06-16",
+          "status": "deprecated",
+          "end_of_support": "2022-12-16",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/11.0"
+        }
+      ],
+      "open_questions": [
+        "DBR 16.3: the end-of-support history table lists Apache Spark 3.5.0, but the DBR 16.3 release notes page says 'powered by Apache Spark 3.5.2'; the per-version page value is used here.",
+        "DBR 19 is listed with Apache Spark 4.3.0 and GA on July 23, 2026 (Beta from June 15, 2026), which predates the Apache Spark 4.3.0 release (Oct 2026); the docs do not say whether DBR 19 tracked a 4.3.0 pre-release at GA.",
+        "No DBR line is listed with Apache Spark 4.2.x (DBR 18 is 4.1.0, DBR 19 is 4.3.0), although DBR 19 notes refer to 'Apache Spark 4.2.0' security controls.",
+        "No Beta DBR is currently listed on the versions page; the only Beta-to-GA history found is DBR 19 (Beta entries June 15 and June 26, 2026) and DBR 18.0 (Beta December 2025).",
+        "End-of-life dates are 'Not yet announced' for every end-of-support version listed back to 10.5; status 'deprecated' here means end-of-support (still creatable through the Create cluster API until end-of-life).",
+        "Each version has an ML variant (Databricks Runtime X for Machine Learning) with the same Apache Spark version; ML variants are not listed separately.",
+        "Structured Streaming real-time mode: Public Preview was announced July 22, 2025; the current setup and concepts pages carry no preview label, but no docs.databricks.com page states a GA version for the trigger (a databricks.com blog post announces GA, which is not a docs page). Claims keep preview for DBR 16.4 LTS through 18 and use the DBR 19 Kinesis-polling GA statement for DBR 19.",
+        "Collations: Public Preview in DBR 16.1; the SQL reference applies them to DBR 16.1+ with no preview label, but no GA announcement or version was found, so all DBRs from 16.1 stay preview.",
+        "Photon: the Photon page names no first Databricks Runtime version; the native-acceleration claim is limited to the currently supported DBRs.",
+        "Lakeflow pipelines run on channel-managed runtimes (CURRENT: Databricks Runtime 18, PREVIEW: Databricks Runtime 19), not a user-chosen DBR; pipeline claims apply only to those two.",
+        "Not documented with a DBR version on docs.databricks.com, so no claim: json-table (no JSON_TABLE page), asof-join (no ASOF JOIN page), dataframe-plot (the PySpark plot reference names no version), pyspark-client (DBR 18 notes only mention Python 3.14 support in the pyspark-client package), structured-logging (only Apache migration commits in release notes).",
+        "table-constraints: Databricks documents its own informational PK/FK/UNIQUE constraints (Unity Catalog only), filed as other:uc-informational-constraints; DBR 17.2 lists SPARK-51834 (table constraint management) among its Apache changes, but no doc page describes the Apache DSv2 feature, so no table-constraints claim was added.",
+        "unity-catalog-oss: no docs.databricks.com page reviewed describes the open source Unity Catalog, so no claim was added.",
+        "python-worker-logging: only the DBR 18.0 Apache change list mentions it; the spark.tvf.python_worker_logs() reference gives no version.",
+        "Apache applies_to parsing: 'dbr-18lts' sorts before 'dbr-18.0', so ranges written as 'dbr-18.0+' omit DBR 18 LTS; ranges here use 'dbr-18+' or list dbr-18lts explicitly."
+      ],
+      "claims": [
+        {
+          "feature": "spark-connect",
+          "applies_to": "dbr-13.3lts+",
+          "status": "supported",
+          "note": "On standard (formerly shared) access mode compute, Scala notebooks use Spark Connect from DBR 13.3 and Python notebooks from DBR 14.3.",
+          "quote": "Spark Connect is used in the following: Scala notebooks with Databricks Runtime version 13.3 and above, on standard compute; Python notebooks with Databricks Runtime version 14.3 and above, on standard compute; Serverless compute; Databricks Connect; Lakeflow pipelines with environment versions configured",
+          "source": "https://docs.databricks.com/aws/en/spark/connect-vs-classic"
+        },
+        {
+          "feature": "transform-with-state",
+          "applies_to": "dbr-19+",
+          "status": "supported",
+          "note": "Asynchronous (asyncio) processing for the row-based Python transformWithState API needs DBR 19 on classic compute; announced GA in October 2026.",
+          "quote": "The row-based transformWithState API supports asynchronous processing with asyncio for higher throughput. Asynchronous processing requires Databricks Runtime 19 and above on classic compute, or serverless compute with environment version 6 and above.",
+          "source": "https://docs.databricks.com/aws/en/stateful-applications/"
+        },
+        {
+          "feature": "transform-with-state",
+          "applies_to": "dbr-16.2+",
+          "status": "supported",
+          "note": "Available from DBR 16.2, which the vendor lists as based on Apache Spark 3.5.2 (an Apache Spark 3.5.x base).",
+          "quote": "Available in Databricks Runtime 16.2 and above. For real-time mode, use Databricks Runtime 17.3 LTS or above. See Real-time mode concepts. For standard access mode, Python is available in Databricks Runtime 16.3 and above, and Scala is available in Databricks Runtime 17.3 LTS and above.",
+          "source": "https://docs.databricks.com/aws/en/stateful-applications/"
+        },
+        {
+          "feature": "real-time-mode",
+          "applies_to": "dbr-19+",
+          "status": "supported",
+          "note": "DBR 19 makes Kinesis polling in real-time mode GA on classic compute and adds real-time watermark propagation (on by default for new queries), event-time timers and chained stateful operators; this GA statement is the first version-specific GA wording found for real-time mode.",
+          "quote": "Kinesis polling in real-time mode is generally available on classic compute: In Databricks Runtime 19 and above, Amazon Kinesis polling with real-time mode is generally available for Structured Streaming on classic compute.",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/19"
+        },
+        {
+          "feature": "real-time-mode",
+          "applies_to": "dbr-16.4lts, dbr-17, dbr-18",
+          "status": "preview",
+          "note": "Databricks real-time mode (RTM) trigger for Structured Streaming on classic compute, announced as Public Preview on July 22, 2025. The setup page requires Databricks Runtime 16.4 LTS and above (dedicated and standard access modes; standard is Python only) and no longer carries a preview label, but no docs.databricks.com page states a GA version for the trigger itself, so preview is kept for every DBR before 19. DBR 18.1 lists SPARK-53737 (Add Real-time Mode trigger) among its Apache Spark changes.",
+          "quote": "Real-time mode in Structured Streaming (Public Preview) July 22, 2025 You can now use real-time mode, a trigger type for Structured Streaming that enables sub-second latency data processing.",
+          "source": "https://docs.databricks.com/aws/en/release-notes/product/2025/july"
+        },
+        {
+          "feature": "other:lakeflow-pipelines-real-time-mode",
+          "applies_to": "dbr-18lts, dbr-19",
+          "status": "supported",
+          "note": "Real-time mode inside Databricks Lakeflow pipelines (Databricks-only), GA in October 2026 on classic and serverless pipeline compute. The docs give no first DBR version; applies_to is limited to the runtimes Lakeflow pipelines currently run on (CURRENT channel: Databricks Runtime 18; PREVIEW channel: Databricks Runtime 19, per the Lakeflow pipelines release notes).",
+          "quote": "Real-time mode in Lakeflow pipelines is now generally available on classic compute and serverless compute.",
+          "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/october"
+        },
+        {
+          "feature": "declarative-pipelines",
+          "applies_to": "dbr-18lts, dbr-19",
+          "status": "supported",
+          "note": "Databricks states that Lakeflow pipelines are built on Apache Spark Declarative Pipelines (SDP) and that pipeline code stays portable to other SDP runtimes; the pyspark.pipelines API (from pyspark import pipelines as dp) replaces import dlt. The docs give no first DBR version; applies_to is limited to the runtimes Lakeflow pipelines currently run on (CURRENT channel: Databricks Runtime 18; PREVIEW channel: Databricks Runtime 19, per the Lakeflow pipelines release notes).",
+          "quote": "Lakeflow pipelines are built on Apache Spark™ Declarative Pipelines (SDP). Lakeflow pipelines run on the performance-optimized Databricks Runtime, and are interoperable with SDP. Because pipelines build on SDP rather than proprietary APIs, the transformation code you write stays portable to other SDP runtimes.",
+          "source": "https://docs.databricks.com/aws/en/ldp/concepts/spark-declarative-pipelines"
+        },
+        {
+          "feature": "other:lakeflow-pipelines",
+          "applies_to": "dbr-18lts, dbr-19",
+          "status": "supported",
+          "note": "Lakeflow Spark Declarative Pipelines (formerly Delta Live Tables) is the Databricks product; Databricks-only additions over Apache SDP include AUTO CDC, expectations, a queryable event log, update flows, foreachBatch sinks and continuous mode. The docs give no first DBR version; applies_to is limited to the runtimes Lakeflow pipelines currently run on (CURRENT channel: Databricks Runtime 18; PREVIEW channel: Databricks Runtime 19, per the Lakeflow pipelines release notes).",
+          "quote": "Lakeflow pipelines share the same declarative authoring model as SDP and add production features such as AUTO CDC, data quality expectations, and a queryable event log.",
+          "source": "https://docs.databricks.com/aws/en/ldp/concepts/spark-declarative-pipelines"
+        },
+        {
+          "feature": "other:uc-metric-views",
+          "applies_to": "dbr-16.4lts+",
+          "status": "supported",
+          "note": "Unity Catalog metric views (Databricks implementation, part of Unity Catalog semantics). Creating needs DBR 16.4+; the docs examples need 17.3+; Public Preview announced May 2025; materialization GA July 2026; parameters GA November 2026 (querying needs DBR 18.2+).",
+          "quote": "Creating a metric view is supported on Databricks Runtime 16.4 and above. This page uses features that require Databricks Runtime 17.3 or above, so 17.3 is the minimum for the example.",
+          "source": "https://docs.databricks.com/aws/en/uc-semantics/metric-views/create"
+        },
+        {
+          "feature": "metric-views",
+          "applies_to": "dbr-19+",
+          "status": "supported",
+          "note": "DBR 19 allows CREATE METRIC VIEW on Data Source v2 catalogs, not only Unity Catalog.",
+          "quote": "CREATE METRIC VIEW on V2 catalogs: CREATE METRIC VIEW is now supported on Data Source v2 catalogs.",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/19"
+        },
+        {
+          "feature": "variant",
+          "applies_to": "dbr-15.3",
+          "status": "preview",
+          "note": "VARIANT type syntax and functions arrived as Public Preview in DBR 15.3 (Apache Spark 3.5.0 base).",
+          "quote": "Variant type syntax and functions in Public Preview. Native Apache Spark support for working with semi-structured data as VARIANT type is now available in Spark DataFrames and SQL.",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/15.3"
+        },
+        {
+          "feature": "variant",
+          "applies_to": "dbr-15.4lts+",
+          "status": "supported",
+          "note": "The current variant docs require DBR 15.4 or above; Variant and Variant shredding were announced GA on the platform in July 2026 (no DBR version named in the announcement).",
+          "quote": "The VARIANT data type is available in Databricks Runtime 15.4 and above.",
+          "source": "https://docs.databricks.com/aws/en/semi-structured/variant"
+        },
+        {
+          "feature": "collations",
+          "applies_to": "dbr-16.1+",
+          "status": "preview",
+          "note": "Collations arrived as Public Preview in DBR 16.1 (Apache Spark 3.5.0 base); trailing-blank-insensitive collations in 16.2, table/view default collation in 16.3, schema/catalog default collation in 17.1. The SQL reference ('Applies to: Databricks SQL Databricks Runtime 16.1 and above') carries no preview label, but no GA announcement or GA version was found, so preview is kept.",
+          "quote": "Support for collations in Apache Spark is in Public Preview",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/16.1"
+        },
+        {
+          "feature": "sql-scripting",
+          "applies_to": "dbr-16.3",
+          "status": "preview",
+          "note": "SQL scripting (ANSI SQL/PSM) arrived as Public Preview in DBR 16.3 (Apache Spark 3.5.2 base).",
+          "quote": "Write procedural SQL scripts based on ANSI SQL/PSM (Public Preview). You can now use scripting capabilities based on ANSI SQL/PSM to write procedural logic with SQL, including control flow statements, local variables, and exception handling.",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/16.3"
+        },
+        {
+          "feature": "sql-scripting",
+          "applies_to": "dbr-18+",
+          "status": "supported",
+          "note": "SQL scripting became GA in DBR 18.0; cursors and condition handlers need DBR 18.1+.",
+          "quote": "SQL scripting is now generally available. The SQL scripting feature is now generally available.",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/18.0"
+        },
+        {
+          "feature": "pipe-syntax",
+          "applies_to": "dbr-16.2+",
+          "status": "supported",
+          "note": "SQL pipe syntax (|>) from DBR 16.2 (Apache Spark 3.5.2 base); | accepted as an alternative token from DBR 18.0.",
+          "quote": "In Databricks Runtime 16.2 and above, you can compose SQL pipelines. A SQL pipeline structures a standard query, such as SELECT c2 FROM T WHERE c1 = 5, into a step-by-step sequence",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/16.2"
+        },
+        {
+          "feature": "python-data-source",
+          "applies_to": "dbr-15.2",
+          "status": "preview",
+          "note": "PySpark custom data sources (Python Data Source API) arrived as Public Preview in DBR 15.2 (Apache Spark 3.5.0 base); streaming read/write added in 15.3.",
+          "quote": "PySpark custom data sources are available in Public Preview. A PySpark DataSource can be created using the Python (PySpark) DataSource API, which enables reading from custom data sources and writing to custom data sinks in Apache Spark using Python.",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/15.2"
+        },
+        {
+          "feature": "python-data-source",
+          "applies_to": "dbr-15.4lts+",
+          "status": "supported",
+          "note": "Current requirement for PySpark custom data sources; filter pushdown added in 16.4 LTS.",
+          "quote": "PySpark custom data sources require Databricks Runtime 15.4 LTS and above, or serverless environment version 2.",
+          "source": "https://docs.databricks.com/aws/en/pyspark/datasources"
+        },
+        {
+          "feature": "python-udtf",
+          "applies_to": "dbr-14.0",
+          "status": "preview",
+          "note": "Python UDTFs arrived as Public Preview in DBR 14.0 (Apache Spark 3.5.0).",
+          "quote": "Public preview for user-defined table functions for Python. User-defined table functions (UDTFs) allow you to register functions that return tables instead of scalar values.",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/14.0"
+        },
+        {
+          "feature": "python-udtf",
+          "applies_to": "dbr-14.3lts+",
+          "status": "preview",
+          "note": "The current UDTF page still labels the feature Public Preview; Unity Catalog Python UDTFs (Databricks-only) need DBR 18+.",
+          "quote": "This feature is in Public Preview in Databricks Runtime 14.3 LTS and above.",
+          "source": "https://docs.databricks.com/aws/en/udf/python-udtf"
+        },
+        {
+          "feature": "ansi-default",
+          "applies_to": "dbr-17.0+",
+          "status": "supported",
+          "note": "ANSI SQL mode is on by default from DBR 17.0 (Apache Spark 4.0.0), matching Apache Spark 4.0.",
+          "quote": "Enabled by default in Apache Spark 4.0 and Databricks Runtime 17.0 and above.",
+          "source": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-ansi-compliance"
+        },
+        {
+          "feature": "native-acceleration",
+          "applies_to": "dbr-19, dbr-18lts, dbr-17.3lts, dbr-16.4lts, dbr-15.4lts, dbr-14.3lts",
+          "status": "supported",
+          "note": "Photon, the Databricks-native C++ vectorized engine, enabled by default on classic all-purpose, jobs and classic Lakeflow pipeline compute created in the UI (API-created compute must enable it explicitly). The Photon page names no first DBR version, so applies_to is limited to the DBR versions currently supported, which is what the present-tense quote covers.",
+          "quote": "For classic all-purpose compute, jobs compute, and classic Lakeflow pipelines, Databricks enables Photon by default.",
+          "source": "https://docs.databricks.com/aws/en/compute/photon"
+        },
+        {
+          "feature": "java-21",
+          "applies_to": "dbr-17.3lts",
+          "status": "preview",
+          "note": "JDK 21 offered as Public Preview on classic compute in DBR 17.3 LTS.",
+          "quote": "Java Development Kit (JDK) 21 is in public preview for classic compute.",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/17.3lts"
+        },
+        {
+          "feature": "java-21",
+          "applies_to": "dbr-18+",
+          "status": "supported",
+          "note": "JDK 21 is the default from DBR 18.0 (JDK 17 remains available as a fallback).",
+          "quote": "Databricks Runtime 18.0 uses JDK 21 as the default Java Development Kit. JDK 21 is generally available and is a long-term support (LTS) release. Previously, the default was JDK 17.",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/18.0"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-19",
+          "status": "supported",
+          "note": "Databricks Runtime 19 ships Delta Lake 4.2.0 (System environment section of its release notes).",
+          "quote": "Delta Lake: 4.2.0",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/19"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-18lts",
+          "status": "supported",
+          "note": "Databricks Runtime 18 LTS ships Delta Lake 4.2.0 (System environment section of its release notes).",
+          "quote": "Delta Lake: 4.2.0",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/18"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-17.3lts",
+          "status": "supported",
+          "note": "Databricks Runtime 17.3 LTS ships Delta Lake 4.0.0 (System environment section of its release notes).",
+          "quote": "Delta Lake: 4.0.0",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/17.3lts"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-16.4lts",
+          "status": "supported",
+          "note": "Databricks Runtime 16.4 LTS ships Delta Lake 3.3.1 (System environment section of its release notes).",
+          "quote": "Delta Lake: 3.3.1",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/16.4lts"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-15.4lts",
+          "status": "supported",
+          "note": "Databricks Runtime 15.4 LTS ships Delta Lake 3.2.0 (System environment section of its release notes).",
+          "quote": "Delta Lake: 3.2.0",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/15.4lts"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-14.3lts",
+          "status": "supported",
+          "note": "Databricks Runtime 14.3 LTS ships Delta Lake 3.1.0 (System environment section of its release notes).",
+          "quote": "Delta Lake: 3.1.0",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/14.3lts"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-18.2",
+          "status": "supported",
+          "note": "Databricks Runtime 18.2 ships Delta Lake 4.2.0 (System environment section of its release notes).",
+          "quote": "Delta Lake: 4.2.0",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/18.2"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-18.1",
+          "status": "supported",
+          "note": "Databricks Runtime 18.1 ships Delta Lake 4.1.0 (System environment section of its release notes).",
+          "quote": "Delta Lake: 4.1.0",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/18.1"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-18.0",
+          "status": "supported",
+          "note": "Databricks Runtime 18.0 ships Delta Lake 4.1.0 (System environment section of its release notes).",
+          "quote": "Delta Lake: 4.1.0",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/18.0"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-17.2",
+          "status": "supported",
+          "note": "Databricks Runtime 17.2 ships Delta Lake 4.0.0 (System environment section of its release notes).",
+          "quote": "Delta Lake: 4.0.0",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/17.2"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-17.1",
+          "status": "supported",
+          "note": "Databricks Runtime 17.1 ships Delta Lake 4.0.0 (System environment section of its release notes).",
+          "quote": "Delta Lake: 4.0.0",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/17.1"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-17.0",
+          "status": "supported",
+          "note": "Databricks Runtime 17.0 ships Delta Lake 4.0.0 (System environment section of its release notes).",
+          "quote": "Delta Lake: 4.0.0",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/17.0"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-16.3",
+          "status": "supported",
+          "note": "Databricks Runtime 16.3 ships Delta Lake 3.3.0 (System environment section of its release notes).",
+          "quote": "Delta Lake: 3.3.0",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/16.3"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-16.2",
+          "status": "supported",
+          "note": "Databricks Runtime 16.2 ships Delta Lake 3.3.0 (System environment section of its release notes).",
+          "quote": "Delta Lake: 3.3.0",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/16.2"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-16.1",
+          "status": "supported",
+          "note": "Databricks Runtime 16.1 ships Delta Lake 3.2.1 (System environment section of its release notes).",
+          "quote": "Delta Lake: 3.2.1",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/16.1"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-16.0",
+          "status": "supported",
+          "note": "Databricks Runtime 16.0 ships Delta Lake 3.2.1 (System environment section of its release notes).",
+          "quote": "Delta Lake: 3.2.1",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/16.0"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-15.3",
+          "status": "supported",
+          "note": "Databricks Runtime 15.3 ships Delta Lake 3.2.0 (System environment section of its release notes).",
+          "quote": "Delta Lake: 3.2.0",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/15.3"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-15.2",
+          "status": "supported",
+          "note": "Databricks Runtime 15.2 ships Delta Lake 3.2.0 (System environment section of its release notes).",
+          "quote": "Delta Lake: 3.2.0",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/15.2"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-15.1",
+          "status": "supported",
+          "note": "Databricks Runtime 15.1 ships Delta Lake 3.1.0 (System environment section of its release notes).",
+          "quote": "Delta Lake: 3.1.0",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/15.1"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-15.0",
+          "status": "supported",
+          "note": "Databricks Runtime 15.0 ships Delta Lake 3.1.0 (System environment section of its release notes).",
+          "quote": "Delta Lake: 3.1.0",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/15.0"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-14.2",
+          "status": "supported",
+          "note": "Databricks Runtime 14.2 ships Delta Lake 3.0.0 (System environment section of its release notes).",
+          "quote": "Delta Lake: 3.0.0",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/14.2"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-14.1",
+          "status": "supported",
+          "note": "Databricks Runtime 14.1 ships Delta Lake 3.0.0 (System environment section of its release notes).",
+          "quote": "Delta Lake: 3.0.0",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/14.1"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-14.0",
+          "status": "supported",
+          "note": "Databricks Runtime 14.0 ships Delta Lake 2.4.0 (System environment section of its release notes).",
+          "quote": "Delta Lake: 2.4.0",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/14.0"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-13.3lts",
+          "status": "supported",
+          "note": "Databricks Runtime 13.3 LTS ships Delta Lake 2.4.0 (System environment section of its release notes).",
+          "quote": "Delta Lake: 2.4.0",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/13.3lts"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-13.2",
+          "status": "supported",
+          "note": "Databricks Runtime 13.2 ships Delta Lake 2.4.0 (System environment section of its release notes).",
+          "quote": "Delta Lake: 2.4.0",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/13.2"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-13.1",
+          "status": "supported",
+          "note": "Databricks Runtime 13.1 ships Delta Lake 2.4.0 (System environment section of its release notes).",
+          "quote": "Delta Lake: 2.4.0",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/13.1"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-13.0",
+          "status": "supported",
+          "note": "Databricks Runtime 13.0 ships Delta Lake 2.3.0 (System environment section of its release notes).",
+          "quote": "Delta Lake: 2.3.0",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/13.0"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-12.2lts",
+          "status": "supported",
+          "note": "Databricks Runtime 12.2 LTS ships Delta Lake 2.2.0 (System environment section of its release notes).",
+          "quote": "Delta Lake: 2.2.0",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/12.2lts"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-12.1",
+          "status": "supported",
+          "note": "Databricks Runtime 12.1 ships Delta Lake 2.2.0 (System environment section of its release notes).",
+          "quote": "Delta Lake: 2.2.0",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/12.1"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-12.0",
+          "status": "supported",
+          "note": "Databricks Runtime 12.0 ships Delta Lake 2.2.0 (System environment section of its release notes).",
+          "quote": "Delta Lake: 2.2.0",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/12.0"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-11.3lts",
+          "status": "supported",
+          "note": "Databricks Runtime 11.3 LTS ships Delta Lake 2.1.0 (System environment section of its release notes).",
+          "quote": "Delta Lake: 2.1.0",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/11.3lts"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-11.2",
+          "status": "supported",
+          "note": "Databricks Runtime 11.2 ships Delta Lake 2.1.0 (System environment section of its release notes).",
+          "quote": "Delta Lake: 2.1.0",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/11.2"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-11.1",
+          "status": "supported",
+          "note": "Databricks Runtime 11.1 ships Delta Lake 1.2.1 (System environment section of its release notes).",
+          "quote": "Delta Lake: 1.2.1",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/11.1"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "dbr-11.0",
+          "status": "supported",
+          "note": "Databricks Runtime 11.0 ships Delta Lake 1.2.1 (System environment section of its release notes).",
+          "quote": "Delta Lake: 1.2.1",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/11.0"
+        },
+        {
+          "feature": "iceberg",
+          "applies_to": "dbr-16.4lts+",
+          "status": "supported",
+          "note": "Unity Catalog managed Iceberg tables and foreign Iceberg tables (read-only, through Lakehouse Federation) need a Unity Catalog workspace and DBR 16.4 LTS or above; managed tables also need serverless compute enabled for metadata maintenance. Both were announced GA on May 21, 2026; Iceberg spec versions 1, 2 and 3 are supported.",
+          "quote": "To use Apache Iceberg managed or foreign tables, you must meet the following requirements: Use a workspace with Unity Catalog enabled. Use Databricks Runtime 16.4 LTS or above.",
+          "source": "https://docs.databricks.com/aws/en/iceberg/"
+        },
+        {
+          "feature": "gpu-acceleration",
+          "applies_to": "all",
+          "status": "partial",
+          "note": "GPU-enabled Databricks Runtime ML (for example 15.4.x-gpu-ml-scala2.12) with Apache Spark GPU-aware scheduling preconfigured; the quote covers every listed DBR (all are Spark 3.3 or later). Photon is not supported on GPU instance types, and the docs describe no RAPIDS/cuDF SQL acceleration plugin, hence partial.",
+          "quote": "Databricks Runtime supports GPU-aware scheduling from Apache Spark 3.0. Databricks preconfigures it on GPU compute.",
+          "source": "https://docs.databricks.com/aws/en/compute/gpu"
+        },
+        {
+          "feature": "recursive-cte",
+          "applies_to": "dbr-17.0",
+          "status": "preview",
+          "note": "Recursive CTEs (WITH RECURSIVE) arrived as Public Preview in DBR 17.0 (Apache Spark 4.0.0).",
+          "quote": "Recursive common table expressions (Public Preview) Databricks now supports navigation of hierarchical data using recursive common table expressions (rCTEs). Use a self-referencing CTE with UNION ALL to follow the recursive relationship.",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/17.0"
+        },
+        {
+          "feature": "recursive-cte",
+          "applies_to": "dbr-17.1+",
+          "status": "supported",
+          "note": "Recursive CTEs became GA in DBR 17.1; LIMIT ALL to lift the 1,000,000-row result limit needs DBR 17.2+.",
+          "quote": "Recursive common table expressions (rCTEs) are now generally available. Use rCTEs to navigate hierarchical data with a self-referencing CTE and UNION ALL to follow recursive relationships.",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/17.1"
+        },
+        {
+          "feature": "qualify",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "The QUALIFY clause applies from DBR 10.4 LTS, so it covers every listed DBR (all are 11.0 or later). DBR 18 also lists QUALIFY among its Apache Spark changes.",
+          "quote": "QUALIFY clause Applies to: Databricks SQL Databricks Runtime 10.4 LTS and above.",
+          "source": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-qualify"
+        },
+        {
+          "feature": "time-type",
+          "applies_to": "dbr-18lts, dbr-19",
+          "status": "preview",
+          "note": "TIME type applies to Databricks Runtime 18 LTS and above (DBR 18 is newer than 18.0 to 18.2) and is labelled Beta.",
+          "quote": "Applies to: Databricks SQL Databricks Runtime 18 LTS and above ... Beta This feature is in Beta.",
+          "source": "https://docs.databricks.com/aws/en/sql/language-manual/data-types/time-type"
+        },
+        {
+          "feature": "geospatial",
+          "applies_to": "dbr-17.1+",
+          "status": "supported",
+          "note": "Built-in GEOMETRY and GEOGRAPHY types and 80+ ST_ spatial SQL expressions from DBR 17.1 (Apache Spark 4.0.0 base); H3 geospatial functions are older and separate.",
+          "quote": "You can now store geospatial data in built-in GEOMETRY and GEOGRAPHY columns for improved performance of spatial queries. This release adds more than 80 new spatial SQL expressions, including functions for importing, exporting, measuring, constructing, editing, validating, transforming, and determining topological relationships with spatial joins.",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/17.1"
+        },
+        {
+          "feature": "connect-ml",
+          "applies_to": "dbr-17.0+",
+          "status": "supported",
+          "note": "Spark ML in PySpark (pyspark.ml) on standard access mode compute, where Python notebooks run on Spark Connect, from DBR 17.0; the release notes list limitations for SparkML on standard clusters.",
+          "quote": "Standard access mode (formerly shared access mode) now supports Spark ML in PySpark (pyspark.ml) and MLflow for Spark (mlflow.spark). For hyperparameter tuning, Databricks recommends using Optuna and Joblib Spark on standard clusters.",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/17.0"
+        },
+        {
+          "feature": "python-worker-logging",
+          "applies_to": "dbr-18.0",
+          "status": "supported",
+          "note": "DBR 18.0 (Apache Spark 4.1.0) lists the Apache change that adds Python worker logging; the Databricks reference for spark.tvf.python_worker_logs() names no DBR version, so later DBRs are not claimed here.",
+          "quote": "Databricks Runtime 18.0 includes Apache Spark 4.1.0. ... SPARK-53975 Adds basic Python worker logging support",
+          "source": "https://docs.databricks.com/aws/en/release-notes/runtime/18.0"
+        },
+        {
+          "feature": "variant-shredding",
+          "applies_to": "dbr-17.3lts+",
+          "status": "supported",
+          "note": "Reading and writing shredded VARIANT Delta tables needs DBR 17.3+; shredding is on by default for new tables with VARIANT columns created with CREATE TABLE from 17.3; Databricks recommends 18.1+ for variant statistics and data skipping. Announced GA in July 2026.",
+          "quote": "Databricks Runtime 17.3 or above is required to read and write shredded VARIANT tables. For optimal query performance with variant statistics collection and data skipping, Databricks recommends Databricks Runtime 18.1 or above.",
+          "source": "https://docs.databricks.com/aws/en/delta/variant-shredding"
+        },
+        {
+          "feature": "sketches",
+          "applies_to": "dbr-18.0+, dbr-18lts",
+          "status": "supported",
+          "note": "Theta sketches (theta_sketch_agg) and KLL quantile sketches (kll_sketch_agg_*) need DBR 18.0+, alongside the older HLL sketches.",
+          "quote": "theta_sketch_agg aggregate function Applies to: Databricks SQL Databricks Runtime 18.0 and above",
+          "source": "https://docs.databricks.com/aws/en/sql/language-manual/functions/theta_sketch_agg"
+        },
+        {
+          "feature": "sketches",
+          "applies_to": "dbr-13.3lts, dbr-14, dbr-15, dbr-16, dbr-17",
+          "status": "partial",
+          "note": "HLL sketches only (hll_sketch_agg and related functions) from DBR 13.3 LTS; Theta and KLL sketches arrive in DBR 18.0.",
+          "quote": "hll_sketch_agg aggregate function Applies to: Databricks SQL Databricks Runtime 13.3 LTS and above",
+          "source": "https://docs.databricks.com/aws/en/sql/language-manual/functions/hll_sketch_agg"
+        },
+        {
+          "feature": "state-data-source",
+          "applies_to": "dbr-14.3lts+",
+          "status": "supported",
+          "note": "Read Structured Streaming state (format(\"statestore\") / read_statestore) from DBR 14.3 LTS on dedicated or no isolation access mode, and DBR 16.3+ on standard access mode; readChangeFeed needs 16.4 LTS+. Not available on serverless compute.",
+          "quote": "Databricks Runtime 16.3 and above on compute configured with standard access mode. Databricks Runtime 14.3 LTS and above on compute configured with dedicated or no isolation access mode.",
+          "source": "https://docs.databricks.com/aws/en/structured-streaming/read-state"
+        },
+        {
+          "feature": "other:uc-informational-constraints",
+          "applies_to": "dbr-11.3lts+",
+          "status": "supported",
+          "note": "Databricks-only: informational (not enforced) PRIMARY KEY and FOREIGN KEY constraints on Unity Catalog tables from DBR 11.3 LTS, UNIQUE from DBR 18.2; CHECK constraints on Delta tables via ALTER TABLE. Not the Apache Spark DSv2 table-constraints feature.",
+          "quote": "PRIMARY KEY ( key_column [ TIMESERIES ] [, …] ) [ constraint_option […] ] Applies to: Databricks SQL Databricks Runtime 11.3 LTS and above Unity Catalog only Adds an informational primary key constraint to the table or materialized view.",
+          "source": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-table-constraint"
+        },
+        {
+          "feature": "other:lakeflow-auto-cdc",
+          "applies_to": "dbr-18lts, dbr-19",
+          "status": "supported",
+          "note": "AUTO CDC (SCD Type 1/2 and from snapshot) is a Lakeflow pipelines feature that the Databricks comparison table marks as absent from Apache SDP; applies_to is the runtimes Lakeflow pipelines currently run on (CURRENT: DBR 18, PREVIEW: DBR 19).",
+          "quote": "Lakeflow pipelines share the same declarative authoring model as SDP and add production features such as AUTO CDC, data quality expectations, and a queryable event log. This table compares the capabilities that Lakeflow pipelines share with SDP and the production features that Databricks adds on top.",
+          "source": "https://docs.databricks.com/aws/en/ldp/concepts/spark-declarative-pipelines"
+        }
+      ]
+    },
+    {
+      "id": "databricks-serverless",
+      "name": "Databricks serverless compute for notebooks and jobs",
+      "vendor": "Databricks",
+      "kind": "serverless",
+      "docs_url": "https://docs.databricks.com/aws/en/release-notes/serverless/",
+      "runtimes": [
+        {
+          "id": "serverless-dbr19-updates",
+          "label": "Serverless compute, weekly releases since August 17, 2026 (include updates from Databricks Runtime 19)",
+          "released": "2026-08-17",
+          "status": "current",
+          "source": "https://docs.databricks.com/aws/en/release-notes/serverless/",
+          "spark_from": "dbr-19",
+          "spark_from_quote": "include updates from Databricks Runtime 19",
+          "spark_from_source": "https://docs.databricks.com/aws/en/release-notes/serverless/"
+        },
+        {
+          "id": "serverless-dbr18-updates",
+          "label": "Serverless compute release of July 6, 2026 (includes updates from Databricks Runtime 18)",
+          "released": "2026-07-06",
+          "source": "https://docs.databricks.com/aws/en/release-notes/serverless/",
+          "spark_from": "dbr-18lts",
+          "spark_from_quote": "includes updates from Databricks Runtime 18",
+          "spark_from_source": "https://docs.databricks.com/aws/en/release-notes/serverless/"
+        },
+        {
+          "id": "serverless-18.2",
+          "label": "Serverless compute version 18.2 (roughly corresponds to Databricks Runtime 18.2)",
+          "spark_from": "dbr-18.2",
+          "spark_from_quote": "This serverless compute release roughly corresponds to Databricks Runtime 18.2.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/release-notes/serverless/",
+          "released": "2026-05-13",
+          "source": "https://docs.databricks.com/aws/en/release-notes/serverless/"
+        },
+        {
+          "id": "serverless-18.1",
+          "label": "Serverless compute version 18.1 (roughly corresponds to Databricks Runtime 18.1)",
+          "spark_from": "dbr-18.1",
+          "spark_from_quote": "This serverless compute release roughly corresponds to Databricks Runtime 18.1.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/release-notes/serverless/",
+          "released": "2026-04-20",
+          "source": "https://docs.databricks.com/aws/en/release-notes/serverless/"
+        },
+        {
+          "id": "serverless-18.0",
+          "label": "Serverless compute version 18.0 (roughly corresponds to Databricks Runtime 18.0)",
+          "spark_from": "dbr-18.0",
+          "spark_from_quote": "This serverless compute release roughly corresponds to Databricks Runtime 18.0.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/release-notes/serverless/",
+          "released": "2026-02-27",
+          "source": "https://docs.databricks.com/aws/en/release-notes/serverless/"
+        },
+        {
+          "id": "serverless-17.3",
+          "label": "Serverless compute version 17.3 (roughly corresponds to Databricks Runtime 17.3 LTS)",
+          "spark_from": "dbr-17.3lts",
+          "spark_from_quote": "This serverless compute release roughly corresponds to Databricks Runtime 17.3 LTS.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/release-notes/serverless/",
+          "released": "2025-10-28",
+          "source": "https://docs.databricks.com/aws/en/release-notes/serverless/"
+        },
+        {
+          "id": "serverless-17.2",
+          "label": "Serverless compute version 17.2 (roughly corresponds to Databricks Runtime 17.2)",
+          "spark_from": "dbr-17.2",
+          "spark_from_quote": "This serverless compute release roughly corresponds to Databricks Runtime 17.2.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/release-notes/serverless/",
+          "released": "2025-09-25",
+          "source": "https://docs.databricks.com/aws/en/release-notes/serverless/"
+        },
+        {
+          "id": "serverless-17.1",
+          "label": "Serverless compute version 17.1 (roughly corresponds to Databricks Runtime 17.1)",
+          "spark_from": "dbr-17.1",
+          "spark_from_quote": "This serverless compute release roughly corresponds to Databricks Runtime 17.1.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/release-notes/serverless/",
+          "released": "2025-08-19",
+          "source": "https://docs.databricks.com/aws/en/release-notes/serverless/"
+        },
+        {
+          "id": "serverless-17.0",
+          "label": "Serverless compute version 17.0 (roughly corresponds to Databricks Runtime 17.0)",
+          "spark_from": "dbr-17.0",
+          "spark_from_quote": "This serverless compute release roughly corresponds to Databricks Runtime 17.0.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/release-notes/serverless/",
+          "released": "2025-07-24",
+          "source": "https://docs.databricks.com/aws/en/release-notes/serverless/"
+        },
+        {
+          "id": "serverless-16.4",
+          "label": "Serverless compute version 16.4 (roughly corresponds to Databricks Runtime 16.4 LTS)",
+          "spark_from": "dbr-16.4lts",
+          "spark_from_quote": "This serverless compute release roughly corresponds to Databricks Runtime 16.4 LTS.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/release-notes/serverless/",
+          "released": "2025-05-28",
+          "source": "https://docs.databricks.com/aws/en/release-notes/serverless/"
+        },
+        {
+          "id": "serverless-16.3",
+          "label": "Serverless compute version 16.3 (roughly corresponds to Databricks Runtime 16.3)",
+          "spark_from": "dbr-16.3",
+          "spark_from_quote": "This serverless compute release roughly corresponds to Databricks Runtime 16.3.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/release-notes/serverless/",
+          "released": "2025-04-09",
+          "source": "https://docs.databricks.com/aws/en/release-notes/serverless/"
+        },
+        {
+          "id": "serverless-16.2",
+          "label": "Serverless compute version 16.2 (roughly corresponds to Databricks Runtime 16.2)",
+          "spark_from": "dbr-16.2",
+          "spark_from_quote": "This serverless compute release roughly corresponds to Databricks Runtime 16.2.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/release-notes/serverless/",
+          "released": "2025-03-13",
+          "source": "https://docs.databricks.com/aws/en/release-notes/serverless/"
+        },
+        {
+          "id": "serverless-16.1",
+          "label": "Serverless compute version 16.1 (roughly corresponds to Databricks Runtime 16.0 and Databricks Runtime 16.1)",
+          "spark_from": "dbr-16.1",
+          "spark_from_quote": "This serverless compute release roughly corresponds to Databricks Runtime 16.0 and Databricks Runtime 16.1.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/release-notes/serverless/",
+          "released": "2025-02-05",
+          "source": "https://docs.databricks.com/aws/en/release-notes/serverless/"
+        },
+        {
+          "id": "serverless-15.4",
+          "label": "Serverless compute version 15.4 (roughly corresponds to Databricks Runtime 15.4)",
+          "spark_from": "dbr-15.4lts",
+          "spark_from_quote": "This serverless compute release roughly corresponds to Databricks Runtime 15.4",
+          "spark_from_source": "https://docs.databricks.com/aws/en/release-notes/serverless/",
+          "released": "2024-10-28",
+          "source": "https://docs.databricks.com/aws/en/release-notes/serverless/"
+        },
+        {
+          "id": "serverless-15.1",
+          "label": "Serverless compute version 15.1 (roughly corresponds to Databricks Runtime 15.1)",
+          "spark_from": "dbr-15.1",
+          "spark_from_quote": "This serverless compute release roughly corresponds to Databricks Runtime 15.1",
+          "spark_from_source": "https://docs.databricks.com/aws/en/release-notes/serverless/",
+          "released": "2024-07-23",
+          "source": "https://docs.databricks.com/aws/en/release-notes/serverless/"
+        },
+        {
+          "id": "serverless-14.3",
+          "label": "Serverless compute version 14.3 (roughly corresponds to Databricks Runtime 14.3)",
+          "spark_from": "dbr-14.3lts",
+          "spark_from_quote": "This is the initial serverless compute version. This version roughly corresponds to Databricks Runtime 14.3 with some modifications that remove support for some non-serverless and legacy features.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/release-notes/serverless/",
+          "released": "2024-04-15",
+          "source": "https://docs.databricks.com/aws/en/release-notes/serverless/"
+        },
+        {
+          "id": "serverless-env-6",
+          "label": "Serverless environment version 6 (client API: Databricks Connect 19)",
+          "spark_from": "dbr-19",
+          "spark_from_quote": "Databricks Connect: 19 (Databricks Connect is continuously updated in the latest environment version. Run pip list to confirm the exact version in your current environment.)",
+          "spark_from_source": "https://docs.databricks.com/aws/en/release-notes/serverless/environment-version/six",
+          "scala": "2.13.18",
+          "java": "17",
+          "python": "3.12.3",
+          "released": "2026-09-03",
+          "status": "supported",
+          "end_of_support": "2029-09-03",
+          "source": "https://docs.databricks.com/aws/en/release-notes/serverless/environment-version/"
+        },
+        {
+          "id": "serverless-env-5",
+          "label": "Serverless environment version 5 (client API: Databricks Connect 18)",
+          "spark_from": "dbr-18lts",
+          "spark_from_quote": "Databricks Connect: 18 (Databricks Connect is continuously updated in the latest environment version. Run pip list to confirm the exact version in your current environment.)",
+          "spark_from_source": "https://docs.databricks.com/aws/en/release-notes/serverless/environment-version/five",
+          "scala": "2.13.16",
+          "java": "17",
+          "python": "3.12.3",
+          "released": "2026-02-25",
+          "status": "supported",
+          "end_of_support": "2029-02-25",
+          "source": "https://docs.databricks.com/aws/en/release-notes/serverless/environment-version/"
+        },
+        {
+          "id": "serverless-env-4",
+          "label": "Serverless environment version 4 (client API: Databricks Connect 17.3.2)",
+          "spark_from": "dbr-17.3lts",
+          "spark_from_quote": "Databricks Connect: 17.3.2",
+          "spark_from_source": "https://docs.databricks.com/aws/en/release-notes/serverless/environment-version/",
+          "scala": "2.13.16",
+          "java": "17",
+          "python": "3.12.3",
+          "released": "2025-08-13",
+          "status": "supported",
+          "end_of_support": "2028-08-13",
+          "source": "https://docs.databricks.com/aws/en/release-notes/serverless/environment-version/"
+        },
+        {
+          "id": "serverless-env-3",
+          "label": "Serverless environment version 3 (client API: Databricks Connect 16.4.2)",
+          "spark_from": "dbr-16.4lts",
+          "spark_from_quote": "Databricks Connect: 16.4.23",
+          "spark_from_source": "https://docs.databricks.com/aws/en/release-notes/serverless/environment-version/three",
+          "python": "3.12.3",
+          "released": "2025-06-13",
+          "status": "supported",
+          "end_of_support": "2028-06-13",
+          "source": "https://docs.databricks.com/aws/en/release-notes/serverless/environment-version/"
+        },
+        {
+          "id": "serverless-env-2",
+          "label": "Serverless environment version 2 (client API: Databricks Connect 15.4.5)",
+          "spark_from": "dbr-15.4lts",
+          "spark_from_quote": "Databricks Connect: 15.4.26",
+          "spark_from_source": "https://docs.databricks.com/aws/en/release-notes/serverless/environment-version/two",
+          "python": "3.11.10",
+          "released": "2024-11-21",
+          "status": "supported",
+          "end_of_support": "2027-11-21",
+          "source": "https://docs.databricks.com/aws/en/release-notes/serverless/environment-version/"
+        },
+        {
+          "id": "serverless-env-1",
+          "label": "Serverless environment version 1 (client API: Databricks Connect 14.3.7)",
+          "spark_from": "dbr-14.3lts",
+          "spark_from_quote": "Databricks Connect: 14.3.23",
+          "spark_from_source": "https://docs.databricks.com/aws/en/release-notes/serverless/environment-version/one",
+          "python": "3.10.12",
+          "released": "2024-03-12",
+          "status": "supported",
+          "end_of_support": "2027-03-12",
+          "source": "https://docs.databricks.com/aws/en/release-notes/serverless/environment-version/"
+        }
+      ],
+      "open_questions": [
+        "Serverless release notes never state an Apache Spark version; each server version only 'roughly corresponds' to a Databricks Runtime version, recorded as spark_from (the DBR's Spark version is on the classic runtime list). Serverless version 16.1 corresponds to both DBR 16.0 and 16.1 (both Apache Spark 3.5.0); spark_from names dbr-16.1.",
+        "The weekly releases since July 6, 2026 say they 'include updates from Databricks Runtime 18' (July 6) or 'Databricks Runtime 19' (August 17 onward) rather than naming a corresponding DBR; the matrix reads that as tracking DBR 18 LTS and DBR 19, and serverless-specific claims override what they inherit.",
+        "Environment versions state a Databricks Connect client version but no Spark version; spark_from follows that Connect version to its DBR via the Connect requirements page ('Databricks Connect version numbers correspond to Databricks Runtime version numbers'). The per-version pages list newer Connect patch releases than the index (e.g. version 1: 14.3.23 vs 14.3.7), and the version 4 page says only 'Databricks Connect: 17' while the index says 17.3.2; the index value is used for version 4. Connect 18 (environment version 5) maps to Databricks Runtime 18 (dbr-18lts).",
+        "Serverless compute always runs the most recently released version, so superseded server versions have no stated status; only the current releases (which include updates from DBR 19) are marked current.",
+        "The environment version index lists no end-of-support version; all six are within their three-year support window.",
+        "Iceberg on serverless notebooks and jobs: the Iceberg page requires serverless compute for managed-table maintenance and names Databricks Runtime and Databricks SQL as authoring surfaces, but does not state serverless notebook/job support; no claim added."
+      ],
+      "claims": [
+        {
+          "feature": "spark-connect",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "Serverless notebooks and jobs run on Spark Connect; environment versions pin a Spark Connect-based client API (a Databricks Connect version) while Databricks upgrades the server independently.",
+          "quote": "Environment versions provide a stable client API based on Spark Connect to ensure application compatibility. This allows Databricks to upgrade the server independently, delivering performance improvements, security enhancements, and bug fixes without requiring any code changes to workloads.",
+          "source": "https://docs.databricks.com/aws/en/release-notes/serverless/environment-version/"
+        },
+        {
+          "feature": "real-time-mode",
+          "applies_to": "all",
+          "status": "unsupported",
+          "note": "Direct Structured Streaming real-time mode queries are not supported in serverless notebooks and jobs; real-time mode on serverless is only available through Lakeflow pipelines.",
+          "quote": "Serverless notebooks and jobs | Not supported for direct Structured Streaming real-time queries",
+          "source": "https://docs.databricks.com/aws/en/structured-streaming/real-time/reference"
+        },
+        {
+          "feature": "other:lakeflow-pipelines-real-time-mode",
+          "applies_to": "serverless-dbr19-updates",
+          "status": "supported",
+          "note": "Real-time mode in Lakeflow pipelines (Databricks-only) was announced GA on serverless pipeline compute in October 2026; applies_to is limited to the serverless release current at that announcement (the announcement names no serverless version).",
+          "quote": "Real-time mode in Lakeflow pipelines is now generally available on classic compute and serverless compute.",
+          "source": "https://docs.databricks.com/aws/en/release-notes/product/2026/october"
+        },
+        {
+          "feature": "transform-with-state",
+          "applies_to": "serverless-env-6+",
+          "status": "supported",
+          "note": "Asynchronous processing in the row-based Python transformWithState API needs environment version 6 on serverless.",
+          "quote": "Asynchronous processing requires Databricks Runtime 19 and above on classic compute, or serverless compute with environment version 6 and above.",
+          "source": "https://docs.databricks.com/aws/en/stateful-applications/"
+        },
+        {
+          "feature": "python-data-source",
+          "applies_to": "serverless-env-2+",
+          "status": "supported",
+          "note": "PySpark custom data sources need serverless environment version 2 or above.",
+          "quote": "PySpark custom data sources require Databricks Runtime 15.4 LTS and above, or serverless environment version 2.",
+          "source": "https://docs.databricks.com/aws/en/pyspark/datasources"
+        },
+        {
+          "feature": "arrow-optimized-udf",
+          "applies_to": "serverless-env-5+",
+          "status": "supported",
+          "note": "Arrow optimization is on by default for Python UDFs from environment version 5.",
+          "quote": "In environment version 5, Arrow optimization is enabled by default for Python UDFs, significantly improving UDF execution performance.",
+          "source": "https://docs.databricks.com/aws/en/release-notes/serverless/environment-version/five"
+        },
+        {
+          "feature": "collations",
+          "applies_to": "serverless-16.1+",
+          "status": "preview",
+          "note": "Collations Public Preview on serverless arrived with serverless version 16.1.",
+          "quote": "Support for collations in Apache Spark is in Public Preview: You can now assign language-aware, case-insensitive, and access-insensitive collations to STRING columns and expressions.",
+          "source": "https://docs.databricks.com/aws/en/release-notes/serverless/"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "Delta Lake is the default table format for all operations on Databricks; no Delta Lake version is stated for serverless.",
+          "quote": "Delta Lake is the default format for all operations on Databricks. Unless otherwise specified, all tables on Databricks are Delta Lake tables.",
+          "source": "https://docs.databricks.com/aws/en/delta/"
+        },
+        {
+          "feature": "native-acceleration",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "Photon is enabled on serverless compute (no serverless version named).",
+          "quote": "Photon is enabled on serverless compute, SQL warehouses, and serverless Lakeflow pipelines.",
+          "source": "https://docs.databricks.com/aws/en/compute/photon"
+        },
+        {
+          "feature": "connect-ml",
+          "applies_to": "serverless-env-4+",
+          "status": "supported",
+          "note": "Spark ML in PySpark (pyspark.ml) on serverless compute, which runs on Spark Connect, from environment version 4.",
+          "quote": "Serverless compute now supports Spark ML in PySpark (pyspark.ml) and MLflow for Spark (mlflow.spark) in environment version 4.",
+          "source": "https://docs.databricks.com/aws/en/release-notes/serverless/environment-version/four"
+        },
+        {
+          "feature": "state-data-source",
+          "applies_to": "all",
+          "status": "unsupported",
+          "note": "Querying Structured Streaming state information is not available on serverless compute.",
+          "quote": "You cannot query state information for Lakeflow pipelines, streaming tables, or materialized views. You cannot query state information using serverless compute or compute configured with standard access mode.",
+          "source": "https://docs.databricks.com/aws/en/structured-streaming/read-state"
+        }
+      ]
+    },
+    {
+      "id": "databricks-sql-warehouse",
+      "name": "Databricks SQL warehouses",
+      "vendor": "Databricks",
+      "kind": "sql-warehouse",
+      "docs_url": "https://docs.databricks.com/aws/en/sql/release-notes/",
+      "runtimes": [],
+      "open_questions": [
+        "Databricks SQL warehouse channel versions (Current: Databricks SQL version 2026.46; Preview: 2026.47, per the release notes on 2026-11-22) do not state an Apache Spark or Databricks Runtime version; the SQL release notes index, the 2025 and 2026 release-note pages and the SQL warehouse pages were checked, so no runtimes are listed. Claims therefore apply to no runtime in the matrix.",
+        "SQL reference 'Applies to: Databricks SQL' lines do not name a Databricks SQL version, so SQL warehouse claims carry applies_to 'all'."
+      ],
+      "claims": [
+        {
+          "feature": "native-acceleration",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "Photon is the default engine for all SQL warehouses.",
+          "quote": "SQL analytics and BI: Photon is the default engine for all SQL warehouses, powering dashboards, ad hoc queries, and scheduled reports.",
+          "source": "https://docs.databricks.com/aws/en/compute/photon"
+        },
+        {
+          "feature": "ansi-default",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "The ANSI_MODE parameter defaults to TRUE for accounts created on or after October 19, 2022.",
+          "quote": "For accounts created on or after October 19, 2022, the system default is TRUE.",
+          "source": "https://docs.databricks.com/aws/en/sql/language-manual/parameters/ansi_mode"
+        },
+        {
+          "feature": "sql-scripting",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "SQL scripting applies to Databricks SQL as well as DBR 16.3+.",
+          "quote": "Applies to: Databricks SQL Databricks Runtime 16.3 and above",
+          "source": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-scripting"
+        },
+        {
+          "feature": "pipe-syntax",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "SQL pipe syntax applies to Databricks SQL as well as DBR 16.2+.",
+          "quote": "Applies to: Databricks SQL Databricks Runtime 16.2 and above",
+          "source": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-pipeline"
+        },
+        {
+          "feature": "collations",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "Collation support applies to Databricks SQL as well as DBR 16.1+.",
+          "quote": "Applies to: Databricks SQL Databricks Runtime 16.1 and above",
+          "source": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-collation"
+        },
+        {
+          "feature": "other:uc-metric-views",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "Unity Catalog metric views (Databricks-only) can be queried from SQL warehouses; semantic metadata needed Databricks SQL 2025.30+ (Preview channel at the time).",
+          "quote": "To use semantic metadata, your metric view must use YAML specification version 1.1 or higher. On a SQL warehouse, use Databricks SQL version 2025.30 or above, available in the Preview channel.",
+          "source": "https://docs.databricks.com/aws/en/sql/release-notes/2025"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "Delta Lake is the default table format for all operations on Databricks; no Delta Lake version is stated for SQL warehouses.",
+          "quote": "Delta Lake is the default format for all operations on Databricks. Unless otherwise specified, all tables on Databricks are Delta Lake tables.",
+          "source": "https://docs.databricks.com/aws/en/delta/"
+        },
+        {
+          "feature": "iceberg",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "Managed Iceberg tables in Unity Catalog can be created from Databricks SQL; GA announced May 21, 2026.",
+          "quote": "Iceberg tables that you create in Unity Catalog are managed Iceberg tables. You can create these tables using: Databricks Runtime or Databricks SQL",
+          "source": "https://docs.databricks.com/aws/en/iceberg/"
+        },
+        {
+          "feature": "recursive-cte",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "WITH RECURSIVE applies to Databricks SQL as well as DBR 17.0+.",
+          "quote": "RECURSIVE Applies to: Databricks SQL Databricks Runtime 17.0 and later",
+          "source": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-cte"
+        },
+        {
+          "feature": "qualify",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "QUALIFY applies to Databricks SQL as well as DBR 10.4 LTS+.",
+          "quote": "QUALIFY clause Applies to: Databricks SQL Databricks Runtime 10.4 LTS and above.",
+          "source": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-qualify"
+        },
+        {
+          "feature": "time-type",
+          "applies_to": "all",
+          "status": "preview",
+          "note": "TIME type applies to Databricks SQL and is labelled Beta.",
+          "quote": "Applies to: Databricks SQL Databricks Runtime 18 LTS and above ... Beta This feature is in Beta.",
+          "source": "https://docs.databricks.com/aws/en/sql/language-manual/data-types/time-type"
+        },
+        {
+          "feature": "geospatial",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "GEOMETRY and GEOGRAPHY types apply to Databricks SQL as well as DBR 17.1+.",
+          "quote": "GEOMETRY type Applies to: Databricks SQL Databricks Runtime 17.1 and above",
+          "source": "https://docs.databricks.com/aws/en/sql/language-manual/data-types/geometry-type"
+        },
+        {
+          "feature": "sketches",
+          "applies_to": "all",
+          "status": "partial",
+          "note": "HLL and Theta sketch aggregates apply to Databricks SQL; the KLL sketch pages list only Databricks Runtime 18.0 and later, not Databricks SQL.",
+          "quote": "theta_sketch_agg aggregate function Applies to: Databricks SQL Databricks Runtime 18.0 and above",
+          "source": "https://docs.databricks.com/aws/en/sql/language-manual/functions/theta_sketch_agg"
+        },
+        {
+          "feature": "other:uc-informational-constraints",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "Databricks-only informational PRIMARY KEY / FOREIGN KEY constraints on Unity Catalog tables apply to Databricks SQL.",
+          "quote": "PRIMARY KEY ( key_column [ TIMESERIES ] [, …] ) [ constraint_option […] ] Applies to: Databricks SQL Databricks Runtime 11.3 LTS and above Unity Catalog only Adds an informational primary key constraint to the table or materialized view.",
+          "source": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-table-constraint"
+        }
+      ]
+    },
+    {
+      "id": "databricks-connect",
+      "name": "Databricks Connect",
+      "vendor": "Databricks",
+      "kind": "connect-endpoint",
+      "docs_url": "https://docs.databricks.com/aws/en/dev-tools/databricks-connect/",
+      "runtimes": [
+        {
+          "id": "dbconnect-19",
+          "label": "Databricks Connect 19 (latest Python release 19.3.0; pairs with Databricks Runtime 19)",
+          "spark_from": "dbr-19",
+          "spark_from_quote": "The following table shows supported Databricks Connect and compatible language versions. Databricks Connect version numbers correspond to Databricks Runtime version numbers.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/dev-tools/databricks-connect/requirements",
+          "scala": "2.13.16",
+          "java": "21",
+          "python": "3.12",
+          "released": "2026-10-23",
+          "status": "current",
+          "source": "https://docs.databricks.com/aws/en/release-notes/dbconnect/"
+        },
+        {
+          "id": "dbconnect-18",
+          "label": "Databricks Connect 18 (latest Python release 18.3.7; pairs with Databricks Runtime 18)",
+          "spark_from": "dbr-18lts",
+          "spark_from_quote": "The following table shows supported Databricks Connect and compatible language versions. Databricks Connect version numbers correspond to Databricks Runtime version numbers.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/dev-tools/databricks-connect/requirements",
+          "scala": "2.13.16",
+          "java": "21",
+          "python": "3.12",
+          "released": "2026-10-23",
+          "status": "supported",
+          "source": "https://docs.databricks.com/aws/en/release-notes/dbconnect/"
+        },
+        {
+          "id": "dbconnect-18.2",
+          "label": "Databricks Connect 18.2 (latest Python release 18.2.8; pairs with Databricks Runtime 18.2)",
+          "spark_from": "dbr-18.2",
+          "spark_from_quote": "The following table shows supported Databricks Connect and compatible language versions. Databricks Connect version numbers correspond to Databricks Runtime version numbers.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/dev-tools/databricks-connect/requirements",
+          "scala": "2.13.16",
+          "java": "21",
+          "python": "3.12",
+          "released": "2026-10-23",
+          "status": "supported",
+          "source": "https://docs.databricks.com/aws/en/release-notes/dbconnect/"
+        },
+        {
+          "id": "dbconnect-18.1",
+          "label": "Databricks Connect 18.1 (latest Python release 18.1.10; pairs with Databricks Runtime 18.1)",
+          "spark_from": "dbr-18.1",
+          "spark_from_quote": "The following table shows supported Databricks Connect and compatible language versions. Databricks Connect version numbers correspond to Databricks Runtime version numbers.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/dev-tools/databricks-connect/requirements",
+          "scala": "2.13.16",
+          "java": "21",
+          "python": "3.12",
+          "released": "2026-09-18",
+          "status": "supported",
+          "source": "https://docs.databricks.com/aws/en/release-notes/dbconnect/"
+        },
+        {
+          "id": "dbconnect-18.0",
+          "label": "Databricks Connect 18.0 (latest Python release 18.0.9; pairs with Databricks Runtime 18.0)",
+          "spark_from": "dbr-18.0",
+          "spark_from_quote": "The following table shows supported Databricks Connect and compatible language versions. Databricks Connect version numbers correspond to Databricks Runtime version numbers.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/dev-tools/databricks-connect/requirements",
+          "scala": "2.13.16",
+          "java": "21",
+          "python": "3.12",
+          "released": "2026-06-23",
+          "status": "supported",
+          "source": "https://docs.databricks.com/aws/en/release-notes/dbconnect/"
+        },
+        {
+          "id": "dbconnect-17.3lts",
+          "label": "Databricks Connect 17.3 LTS (latest Python release 17.3.15; pairs with Databricks Runtime 17.3 LTS)",
+          "spark_from": "dbr-17.3lts",
+          "spark_from_quote": "The following table shows supported Databricks Connect and compatible language versions. Databricks Connect version numbers correspond to Databricks Runtime version numbers.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/dev-tools/databricks-connect/requirements",
+          "scala": "2.13.16",
+          "java": "17",
+          "python": "3.12",
+          "released": "2026-10-23",
+          "status": "supported",
+          "source": "https://docs.databricks.com/aws/en/release-notes/dbconnect/"
+        },
+        {
+          "id": "dbconnect-17.2",
+          "label": "Databricks Connect 17.2 (latest Python release 17.2.10; pairs with Databricks Runtime 17.2)",
+          "spark_from": "dbr-17.2",
+          "spark_from_quote": "The following table shows supported Databricks Connect and compatible language versions. Databricks Connect version numbers correspond to Databricks Runtime version numbers.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/dev-tools/databricks-connect/requirements",
+          "scala": "2.13.16",
+          "java": "17",
+          "python": "3.12",
+          "released": "2026-03-03",
+          "status": "deprecated",
+          "source": "https://docs.databricks.com/aws/en/release-notes/dbconnect/"
+        },
+        {
+          "id": "dbconnect-17.1",
+          "label": "Databricks Connect 17.1 (latest Python release 17.1.10; pairs with Databricks Runtime 17.1)",
+          "spark_from": "dbr-17.1",
+          "spark_from_quote": "The following table shows supported Databricks Connect and compatible language versions. Databricks Connect version numbers correspond to Databricks Runtime version numbers.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/dev-tools/databricks-connect/requirements",
+          "python": "3.12",
+          "released": "2026-01-27",
+          "status": "deprecated",
+          "source": "https://docs.databricks.com/aws/en/release-notes/dbconnect/"
+        },
+        {
+          "id": "dbconnect-17.0",
+          "label": "Databricks Connect 17.0 (latest Python release 17.0.10; pairs with Databricks Runtime 17.0)",
+          "spark_from": "dbr-17.0",
+          "spark_from_quote": "The following table shows supported Databricks Connect and compatible language versions. Databricks Connect version numbers correspond to Databricks Runtime version numbers.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/dev-tools/databricks-connect/requirements",
+          "python": "3.12",
+          "released": "2025-11-05",
+          "status": "deprecated",
+          "source": "https://docs.databricks.com/aws/en/release-notes/dbconnect/"
+        },
+        {
+          "id": "dbconnect-16.4lts",
+          "label": "Databricks Connect 16.4 LTS (latest Python release 16.4.23; pairs with Databricks Runtime 16.4 LTS)",
+          "spark_from": "dbr-16.4lts",
+          "spark_from_quote": "The following table shows supported Databricks Connect and compatible language versions. Databricks Connect version numbers correspond to Databricks Runtime version numbers.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/dev-tools/databricks-connect/requirements",
+          "scala": "2.12.18",
+          "java": "17",
+          "python": "3.12",
+          "released": "2026-10-23",
+          "status": "supported",
+          "source": "https://docs.databricks.com/aws/en/release-notes/dbconnect/"
+        },
+        {
+          "id": "dbconnect-16.3",
+          "label": "Databricks Connect 16.3 (latest Python release 16.3.5; pairs with Databricks Runtime 16.3)",
+          "spark_from": "dbr-16.3",
+          "spark_from_quote": "The following table shows supported Databricks Connect and compatible language versions. Databricks Connect version numbers correspond to Databricks Runtime version numbers.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/dev-tools/databricks-connect/requirements",
+          "scala": "2.12.18",
+          "java": "17",
+          "python": "3.12",
+          "released": "2025-07-11",
+          "status": "deprecated",
+          "source": "https://docs.databricks.com/aws/en/release-notes/dbconnect/"
+        },
+        {
+          "id": "dbconnect-16.2",
+          "label": "Databricks Connect 16.2 (latest Python release 16.2.6; pairs with Databricks Runtime 16.2)",
+          "spark_from": "dbr-16.2",
+          "spark_from_quote": "The following table shows supported Databricks Connect and compatible language versions. Databricks Connect version numbers correspond to Databricks Runtime version numbers.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/dev-tools/databricks-connect/requirements",
+          "scala": "2.12.18",
+          "java": "17",
+          "python": "3.12",
+          "released": "2025-07-11",
+          "status": "deprecated",
+          "source": "https://docs.databricks.com/aws/en/release-notes/dbconnect/"
+        },
+        {
+          "id": "dbconnect-16.1",
+          "label": "Databricks Connect 16.1 (latest Python release 16.1.6; pairs with Databricks Runtime 16.1)",
+          "spark_from": "dbr-16.1",
+          "spark_from_quote": "The following table shows supported Databricks Connect and compatible language versions. Databricks Connect version numbers correspond to Databricks Runtime version numbers.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/dev-tools/databricks-connect/requirements",
+          "scala": "2.12.18",
+          "java": "17",
+          "python": "3.12",
+          "released": "2025-06-12",
+          "status": "deprecated",
+          "source": "https://docs.databricks.com/aws/en/release-notes/dbconnect/"
+        },
+        {
+          "id": "dbconnect-16.0",
+          "label": "Databricks Connect 16.0 (latest Python release 16.0.4; pairs with Databricks Runtime 16.0)",
+          "spark_from": "dbr-16.0",
+          "spark_from_quote": "The following table shows supported Databricks Connect and compatible language versions. Databricks Connect version numbers correspond to Databricks Runtime version numbers.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/dev-tools/databricks-connect/requirements",
+          "scala": "2.12.18",
+          "java": "17",
+          "python": "3.12",
+          "released": "2025-05-20",
+          "status": "deprecated",
+          "source": "https://docs.databricks.com/aws/en/release-notes/dbconnect/"
+        },
+        {
+          "id": "dbconnect-15.4lts",
+          "label": "Databricks Connect 15.4 LTS (latest Python release 15.4.26; pairs with Databricks Runtime 15.4 LTS)",
+          "spark_from": "dbr-15.4lts",
+          "spark_from_quote": "The following table shows supported Databricks Connect and compatible language versions. Databricks Connect version numbers correspond to Databricks Runtime version numbers.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/dev-tools/databricks-connect/requirements",
+          "scala": "2.12.18",
+          "java": "8",
+          "python": "3.11",
+          "released": "2026-08-14",
+          "status": "supported",
+          "source": "https://docs.databricks.com/aws/en/release-notes/dbconnect/"
+        },
+        {
+          "id": "dbconnect-15.3",
+          "label": "Databricks Connect 15.3 (latest Python release 15.3.6; pairs with Databricks Runtime 15.3)",
+          "spark_from": "dbr-15.3",
+          "spark_from_quote": "The following table shows supported Databricks Connect and compatible language versions. Databricks Connect version numbers correspond to Databricks Runtime version numbers.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/dev-tools/databricks-connect/requirements",
+          "scala": "2.12.18",
+          "java": "8",
+          "python": "3.11",
+          "released": "2025-01-08",
+          "status": "deprecated",
+          "source": "https://docs.databricks.com/aws/en/release-notes/dbconnect/"
+        },
+        {
+          "id": "dbconnect-15.2",
+          "label": "Databricks Connect 15.2 (latest Python release 15.2.5; pairs with Databricks Runtime 15.2)",
+          "spark_from": "dbr-15.2",
+          "spark_from_quote": "The following table shows supported Databricks Connect and compatible language versions. Databricks Connect version numbers correspond to Databricks Runtime version numbers.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/dev-tools/databricks-connect/requirements",
+          "scala": "2.12.18",
+          "java": "8",
+          "python": "3.11",
+          "released": "2024-09-26",
+          "status": "deprecated",
+          "source": "https://docs.databricks.com/aws/en/release-notes/dbconnect/"
+        },
+        {
+          "id": "dbconnect-15.1",
+          "label": "Databricks Connect 15.1 (latest Python release 15.1.3; pairs with Databricks Runtime 15.1)",
+          "spark_from": "dbr-15.1",
+          "spark_from_quote": "The following table shows supported Databricks Connect and compatible language versions. Databricks Connect version numbers correspond to Databricks Runtime version numbers.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/dev-tools/databricks-connect/requirements",
+          "scala": "2.12.18",
+          "java": "8",
+          "python": "3.11",
+          "released": "2024-09-13",
+          "status": "deprecated",
+          "source": "https://docs.databricks.com/aws/en/release-notes/dbconnect/"
+        },
+        {
+          "id": "dbconnect-14.3lts",
+          "label": "Databricks Connect 14.3 LTS (latest Python release 14.3.23; pairs with Databricks Runtime 14.3 LTS)",
+          "spark_from": "dbr-14.3lts",
+          "spark_from_quote": "The following table shows supported Databricks Connect and compatible language versions. Databricks Connect version numbers correspond to Databricks Runtime version numbers.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/dev-tools/databricks-connect/requirements",
+          "scala": "2.12.15",
+          "java": "8",
+          "python": "3.10",
+          "released": "2026-08-14",
+          "status": "supported",
+          "source": "https://docs.databricks.com/aws/en/release-notes/dbconnect/"
+        },
+        {
+          "id": "dbconnect-14.2",
+          "label": "Databricks Connect 14.2 (latest Python release 14.2.1; pairs with Databricks Runtime 14.2)",
+          "spark_from": "dbr-14.2",
+          "spark_from_quote": "The following table shows supported Databricks Connect and compatible language versions. Databricks Connect version numbers correspond to Databricks Runtime version numbers.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/dev-tools/databricks-connect/requirements",
+          "scala": "2.12.15",
+          "java": "8",
+          "python": "3.10",
+          "released": "2024-01-12",
+          "status": "deprecated",
+          "source": "https://docs.databricks.com/aws/en/release-notes/dbconnect/"
+        },
+        {
+          "id": "dbconnect-14.1",
+          "label": "Databricks Connect 14.1 (latest Python release 14.1.1; pairs with Databricks Runtime 14.1)",
+          "spark_from": "dbr-14.1",
+          "spark_from_quote": "The following table shows supported Databricks Connect and compatible language versions. Databricks Connect version numbers correspond to Databricks Runtime version numbers.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/dev-tools/databricks-connect/requirements",
+          "scala": "2.12.15",
+          "java": "8",
+          "python": "3.10",
+          "released": "2024-01-12",
+          "status": "deprecated",
+          "source": "https://docs.databricks.com/aws/en/release-notes/dbconnect/"
+        },
+        {
+          "id": "dbconnect-14.0",
+          "label": "Databricks Connect 14.0 (latest Python release 14.0.2; pairs with Databricks Runtime 14.0)",
+          "spark_from": "dbr-14.0",
+          "spark_from_quote": "The following table shows supported Databricks Connect and compatible language versions. Databricks Connect version numbers correspond to Databricks Runtime version numbers.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/dev-tools/databricks-connect/requirements",
+          "scala": "2.12.15",
+          "java": "8",
+          "python": "3.10",
+          "released": "2024-01-12",
+          "status": "deprecated",
+          "source": "https://docs.databricks.com/aws/en/release-notes/dbconnect/"
+        },
+        {
+          "id": "dbconnect-13.3lts",
+          "label": "Databricks Connect 13.3 LTS (latest Python release 13.3.14; pairs with Databricks Runtime 13.3 LTS)",
+          "spark_from": "dbr-13.3lts",
+          "spark_from_quote": "The following table shows supported Databricks Connect and compatible language versions. Databricks Connect version numbers correspond to Databricks Runtime version numbers.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/dev-tools/databricks-connect/requirements",
+          "scala": "2.12.15",
+          "java": "8",
+          "python": "3.10",
+          "released": "2026-09-18",
+          "status": "deprecated",
+          "source": "https://docs.databricks.com/aws/en/release-notes/dbconnect/"
+        },
+        {
+          "id": "dbconnect-13.2",
+          "label": "Databricks Connect 13.2 (latest Python release 13.2.1; pairs with Databricks Runtime 13.2)",
+          "spark_from": "dbr-13.2",
+          "spark_from_quote": "The following table shows supported Databricks Connect and compatible language versions. Databricks Connect version numbers correspond to Databricks Runtime version numbers.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/dev-tools/databricks-connect/requirements",
+          "python": "3.10",
+          "released": "2023-08-22",
+          "status": "deprecated",
+          "source": "https://docs.databricks.com/aws/en/release-notes/dbconnect/"
+        },
+        {
+          "id": "dbconnect-12.2lts",
+          "label": "Databricks Connect 12.2 LTS, legacy client (latest release 12.2.54; pairs with Databricks Runtime 12.2 LTS; predates the Spark Connect-based client)",
+          "spark_from": "dbr-12.2lts",
+          "spark_from_quote": "The following table shows supported Databricks Connect and compatible language versions. Databricks Connect version numbers correspond to Databricks Runtime version numbers.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/dev-tools/databricks-connect/requirements",
+          "released": "2025-08-11",
+          "status": "deprecated",
+          "source": "https://docs.databricks.com/aws/en/release-notes/dbconnect/"
+        },
+        {
+          "id": "dbconnect-11.3lts",
+          "label": "Databricks Connect 11.3 LTS, legacy client (latest release 11.3.61; pairs with Databricks Runtime 11.3 LTS; predates the Spark Connect-based client)",
+          "spark_from": "dbr-11.3lts",
+          "spark_from_quote": "The following table shows supported Databricks Connect and compatible language versions. Databricks Connect version numbers correspond to Databricks Runtime version numbers.",
+          "spark_from_source": "https://docs.databricks.com/aws/en/dev-tools/databricks-connect/requirements",
+          "released": "2025-08-11",
+          "status": "deprecated",
+          "source": "https://docs.databricks.com/aws/en/release-notes/dbconnect/"
+        }
+      ],
+      "open_questions": [
+        "Databricks Connect pages state the paired Databricks Runtime version ('Databricks Connect version numbers correspond to Databricks Runtime version numbers'), recorded as spark_from, but not an Apache Spark version, so spark/spark_base are omitted; see the classic runtime list for each DBR's Spark version.",
+        "The 'released' date on each Connect line is the date of its latest Python release, not the line's first release.",
+        "Status follows the requirements page tables (supported vs end-of-support); 13.3 LTS appears only in the end-of-support tables. The legacy (pre-Spark Connect) 12.2 LTS and 11.3 LTS clients follow their DBR's end-of-support ('Databricks Connect follows the Databricks Runtime support lifecycles').",
+        "Scala and JDK requirements are not listed for Databricks Connect 17.0, 17.1 and 13.2."
+      ],
+      "claims": [
+        {
+          "feature": "spark-connect",
+          "applies_to": "dbconnect-13.3lts+",
+          "status": "supported",
+          "note": "Relationship between Databricks Connect and Apache Spark Connect as documented.",
+          "quote": "For Databricks Runtime 13.3 LTS and above, Databricks Connect is an extension of Spark Connect with additions and modifications to support working with Databricks compute modes and Unity Catalog.",
+          "source": "https://docs.databricks.com/aws/en/dev-tools/databricks-connect/"
+        },
+        {
+          "feature": "spark-connect",
+          "applies_to": "dbconnect-13.0+",
+          "status": "supported",
+          "note": "From DBR 13.0 Databricks Connect is built on open-source Spark Connect, as an extension with Databricks additions for compute access modes and Unity Catalog; 13.0 was Public Preview and 13.1 was GA for Python.",
+          "quote": "Beginning with Databricks Runtime 13.0, Databricks Connect builds upon Spark Connect, enabling developers to use the power of Databricks and their IDE of choice to interactively develop and debug their code in any Databricks workspace.",
+          "source": "https://docs.databricks.com/aws/en/release-notes/dbconnect/"
+        },
+        {
+          "feature": "other:dbconnect-oss-spark-server",
+          "applies_to": "dbconnect-15.4lts, dbconnect-16.4lts",
+          "status": "unsupported",
+          "note": "Databricks Connect 15.4 and 16.4 cannot connect to open-source Apache Spark 3.5.x Spark Connect servers because of a json4s version difference.",
+          "quote": "Databricks Connect 16.4 is not compatible with open source Apache Spark 3.5.x servers due to a version difference of the json4s library.",
+          "source": "https://docs.databricks.com/aws/en/release-notes/dbconnect/"
+        },
+        {
+          "feature": "other:dbconnect-serverless",
+          "applies_to": "dbconnect-15.4lts+",
+          "status": "supported",
+          "note": "Serverless compute targets are supported from Databricks Connect for Python 15.4.10; the client version must be less than or equal to the DBR version (or serverless release) it connects to.",
+          "quote": "Serverless compute is supported starting with version 15.4.10 of Databricks Connect for Python.",
+          "source": "https://docs.databricks.com/aws/en/dev-tools/databricks-connect/requirements"
+        }
+      ]
+    }
+  ]
+}

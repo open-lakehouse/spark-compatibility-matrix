@@ -1,0 +1,49 @@
+name: Data correction
+description: Correct or update a platform's data in the matrix
+title: "[data] <platform>: <feature>"
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every cell in the matrix must be backed by a public source. Please include a verbatim quote and a stable URL so the correction can be verified.
+  - type: input
+    id: platform
+    attributes:
+      label: Platform / runtime
+      placeholder: e.g. Amazon EMR on EC2 (emr-7.x)
+    validations:
+      required: true
+  - type: input
+    id: feature
+    attributes:
+      label: Feature
+      placeholder: e.g. Spark Connect
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Correct status
+      options: [Available, Partial, Not available, Unknown]
+    validations:
+      required: true
+  - type: textarea
+    id: quote
+    attributes:
+      label: Verbatim quote from the source
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source URL
+      placeholder: https://docs...
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+    validations:
+      required: false

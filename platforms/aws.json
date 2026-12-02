@@ -1,0 +1,1757 @@
+{
+  "provider": "aws",
+  "retrieved": "2026-12-02",
+  "platforms": [
+    {
+      "id": "aws-emr-ec2",
+      "name": "Amazon EMR on EC2",
+      "vendor": "AWS",
+      "kind": "cluster",
+      "docs_url": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark.html",
+      "runtimes": [
+        {
+          "id": "emr-spark-8.2.0",
+          "label": "EMR Spark 8.2.0 (AWS runtime for Apache Spark)",
+          "spark": "4.1.3-amzn-0",
+          "spark_base": "4.1.3",
+          "scala": "2.13.17",
+          "java": "17",
+          "python": "3.11, 3.13",
+          "released": "2026-11-18",
+          "status": "current",
+          "end_of_support": "2029-11-17",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark820-release.html"
+        },
+        {
+          "id": "emr-spark-8.1.0",
+          "label": "EMR Spark 8.1.0 (AWS runtime for Apache Spark)",
+          "spark": "4.1.1-amzn-0",
+          "spark_base": "4.1.1",
+          "scala": "2.13.17",
+          "java": "17",
+          "python": "3.11, 3.13",
+          "released": "2026-09-08",
+          "status": "supported",
+          "end_of_support": "2029-09-07",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark810-release.html"
+        },
+        {
+          "id": "emr-spark-8.0.0",
+          "label": "EMR Spark 8.0.0 (AWS runtime for Apache Spark)",
+          "spark": "4.0.2-amzn-0",
+          "spark_base": "4.0.2",
+          "scala": "2.13.16",
+          "java": "17",
+          "python": "3.11, 3.13",
+          "released": "2026-05-21",
+          "status": "supported",
+          "end_of_support": "2028-05-20",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark800-release.html"
+        },
+        {
+          "id": "emr-7.14.0",
+          "label": "EMR 7.14.0",
+          "spark": "3.5.8-amzn-0",
+          "spark_base": "3.5.8",
+          "scala": "2.12.18",
+          "java": "17",
+          "python": "3.9, 3.11",
+          "released": "2026-09-08",
+          "status": "current",
+          "end_of_support": "2028-09-08",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/Spark-release-history.html"
+        },
+        {
+          "id": "emr-7.13.0",
+          "label": "EMR 7.13.0",
+          "spark": "3.5.6-amzn-2",
+          "spark_base": "3.5.6",
+          "scala": "2.12.18",
+          "java": "17",
+          "python": "3.9, 3.11",
+          "released": "2026-04-21",
+          "status": "supported",
+          "end_of_support": "2028-04-20",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/Spark-release-history.html"
+        },
+        {
+          "id": "emr-7.12.0",
+          "label": "EMR 7.12.0",
+          "spark": "3.5.6-amzn-1",
+          "spark_base": "3.5.6",
+          "scala": "2.12.18",
+          "java": "17",
+          "python": "3.9, 3.11",
+          "released": "2025-11-21",
+          "status": "supported",
+          "end_of_support": "2027-11-21",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/Spark-release-history.html"
+        },
+        {
+          "id": "emr-7.11.0",
+          "label": "EMR 7.11.0",
+          "spark": "3.5.6-amzn-0",
+          "spark_base": "3.5.6",
+          "scala": "2.12.18",
+          "java": "17",
+          "python": "3.9, 3.11",
+          "released": "2025-11-03",
+          "status": "supported",
+          "end_of_support": "2027-11-03",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/Spark-release-history.html"
+        },
+        {
+          "id": "emr-7.10.0",
+          "label": "EMR 7.10.0",
+          "spark": "3.5.5-amzn-1",
+          "spark_base": "3.5.5",
+          "scala": "2.12.18",
+          "java": "17",
+          "python": "3.9, 3.11",
+          "released": "2025-08-15",
+          "status": "supported",
+          "end_of_support": "2027-08-31",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/Spark-release-history.html"
+        },
+        {
+          "id": "emr-7.9.0",
+          "label": "EMR 7.9.0",
+          "spark": "3.5.5-amzn-0",
+          "spark_base": "3.5.5",
+          "scala": "2.12.18",
+          "java": "17",
+          "python": "3.9, 3.11",
+          "released": "2025-05-19",
+          "status": "supported",
+          "end_of_support": "2027-08-31",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/Spark-release-history.html"
+        },
+        {
+          "id": "emr-7.8.0",
+          "label": "EMR 7.8.0",
+          "spark": "3.5.4-amzn-0",
+          "spark_base": "3.5.4",
+          "scala": "2.12.18",
+          "java": "17",
+          "python": "3.9, 3.11",
+          "released": "2025-03-07",
+          "status": "supported",
+          "end_of_support": "2027-08-31",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/Spark-release-history.html"
+        },
+        {
+          "id": "emr-7.7.0",
+          "label": "EMR 7.7.0",
+          "spark": "3.5.3-amzn-1",
+          "spark_base": "3.5.3",
+          "scala": "2.12.18",
+          "java": "17",
+          "python": "3.9, 3.11",
+          "released": "2025-02-06",
+          "status": "supported",
+          "end_of_support": "2027-08-31",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/Spark-release-history.html"
+        },
+        {
+          "id": "emr-7.6.0",
+          "label": "EMR 7.6.0",
+          "spark": "3.5.3-amzn-0",
+          "spark_base": "3.5.3",
+          "scala": "2.12.18",
+          "java": "17",
+          "python": "3.9, 3.11",
+          "released": "2025-01-10",
+          "status": "supported",
+          "end_of_support": "2027-08-31",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/Spark-release-history.html"
+        },
+        {
+          "id": "emr-7.5.0",
+          "label": "EMR 7.5.0",
+          "spark": "3.5.2-amzn-1",
+          "spark_base": "3.5.2",
+          "scala": "2.12.18",
+          "java": "17",
+          "python": "3.9, 3.11",
+          "released": "2024-11-21",
+          "status": "supported",
+          "end_of_support": "2027-08-31",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/Spark-release-history.html"
+        },
+        {
+          "id": "emr-7.4.0",
+          "label": "EMR 7.4.0",
+          "spark": "3.5.2-amzn-0",
+          "spark_base": "3.5.2",
+          "scala": "2.12.18",
+          "java": "17",
+          "python": "3.9, 3.11",
+          "released": "2024-11-13",
+          "status": "supported",
+          "end_of_support": "2027-08-31",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/Spark-release-history.html"
+        },
+        {
+          "id": "emr-7.3.0",
+          "label": "EMR 7.3.0",
+          "spark": "3.5.1-amzn-1",
+          "spark_base": "3.5.1",
+          "scala": "2.12.18",
+          "java": "17",
+          "python": "3.9, 3.11",
+          "released": "2024-10-16",
+          "status": "supported",
+          "end_of_support": "2027-08-31",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/Spark-release-history.html"
+        },
+        {
+          "id": "emr-7.2.0",
+          "label": "EMR 7.2.0",
+          "spark": "3.5.1-amzn-0",
+          "spark_base": "3.5.1",
+          "scala": "2.12.17",
+          "java": "17",
+          "python": "3.9, 3.11",
+          "released": "2024-07-25",
+          "status": "supported",
+          "end_of_support": "2027-08-31",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/Spark-release-history.html"
+        },
+        {
+          "id": "emr-7.1.0",
+          "label": "EMR 7.1.0",
+          "spark": "3.5.0-amzn-1",
+          "spark_base": "3.5.0",
+          "scala": "2.12.17",
+          "java": "17",
+          "python": "3.9, 3.11",
+          "released": "2024-04-23",
+          "status": "supported",
+          "end_of_support": "2027-08-31",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/Spark-release-history.html"
+        },
+        {
+          "id": "emr-7.0.0",
+          "label": "EMR 7.0.0",
+          "spark": "3.5.0-amzn-0",
+          "spark_base": "3.5.0",
+          "scala": "2.12.17",
+          "java": "17",
+          "python": "3.9",
+          "released": "2023-12-19",
+          "status": "supported",
+          "end_of_support": "2027-08-31",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/Spark-release-history.html"
+        },
+        {
+          "id": "emr-6.15.0",
+          "label": "EMR 6.15.0",
+          "spark": "3.4.1-amzn-2",
+          "spark_base": "3.4.1",
+          "scala": "2.12.15",
+          "java": "8",
+          "python": "2.7, 3.7",
+          "released": "2023-11-13",
+          "status": "supported",
+          "end_of_support": "2027-06-30",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/Spark-release-history.html"
+        },
+        {
+          "id": "emr-6.14.0",
+          "label": "EMR 6.14.0",
+          "spark": "3.4.1-amzn-1",
+          "spark_base": "3.4.1",
+          "scala": "2.12.15",
+          "java": "8",
+          "python": "2.7, 3.7",
+          "released": "2023-10-04",
+          "status": "supported",
+          "end_of_support": "2027-06-30",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/Spark-release-history.html"
+        },
+        {
+          "id": "emr-6.13.0",
+          "label": "EMR 6.13.0",
+          "spark": "3.4.1-amzn-0",
+          "spark_base": "3.4.1",
+          "scala": "2.12.15",
+          "java": "8",
+          "python": "2.7, 3.7",
+          "released": "2023-09-23",
+          "status": "supported",
+          "end_of_support": "2027-06-30",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/Spark-release-history.html"
+        },
+        {
+          "id": "emr-6.12.0",
+          "label": "EMR 6.12.0",
+          "spark": "3.4.0-amzn-0",
+          "spark_base": "3.4.0",
+          "scala": "2.12.15",
+          "java": "8",
+          "python": "2.7, 3.7",
+          "released": "2023-07-21",
+          "status": "supported",
+          "end_of_support": "2027-06-30",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/Spark-release-history.html"
+        },
+        {
+          "id": "emr-6.11.1",
+          "label": "EMR 6.11.1",
+          "spark": "3.3.2-amzn-0.1",
+          "spark_base": "3.3.2",
+          "scala": "2.12.15",
+          "python": "2.7, 3.7",
+          "status": "supported",
+          "end_of_support": "2027-06-30",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/Spark-release-history.html"
+        },
+        {
+          "id": "emr-6.11.0",
+          "label": "EMR 6.11.0",
+          "spark": "3.3.2-amzn-0",
+          "spark_base": "3.3.2",
+          "scala": "2.12.15",
+          "python": "2.7, 3.7",
+          "released": "2023-05-16",
+          "status": "supported",
+          "end_of_support": "2027-06-30",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/Spark-release-history.html"
+        },
+        {
+          "id": "emr-6.10.1",
+          "label": "EMR 6.10.1",
+          "spark": "3.3.1-amzn-0.1",
+          "spark_base": "3.3.1",
+          "scala": "2.12.15",
+          "python": "2.7, 3.7",
+          "status": "supported",
+          "end_of_support": "2027-06-30",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/Spark-release-history.html"
+        },
+        {
+          "id": "emr-6.10.0",
+          "label": "EMR 6.10.0",
+          "spark": "3.3.1-amzn-0",
+          "spark_base": "3.3.1",
+          "scala": "2.12.15",
+          "python": "2.7, 3.7",
+          "released": "2023-02-27",
+          "status": "supported",
+          "end_of_support": "2027-06-30",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/Spark-release-history.html"
+        },
+        {
+          "id": "emr-6.9.1",
+          "label": "EMR 6.9.1",
+          "spark": "3.3.0-amzn-1.1",
+          "spark_base": "3.3.0",
+          "scala": "2.12.15",
+          "python": "2.7, 3.7",
+          "status": "supported",
+          "end_of_support": "2027-06-30",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/Spark-release-history.html"
+        },
+        {
+          "id": "emr-6.9.0",
+          "label": "EMR 6.9.0",
+          "spark": "3.3.0-amzn-1",
+          "spark_base": "3.3.0",
+          "scala": "2.12.15",
+          "python": "2.7, 3.7",
+          "released": "2022-11-14",
+          "status": "supported",
+          "end_of_support": "2027-06-30",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/Spark-release-history.html"
+        },
+        {
+          "id": "emr-6.8.1",
+          "label": "EMR 6.8.1",
+          "spark": "3.3.0-amzn-0.1",
+          "spark_base": "3.3.0",
+          "scala": "2.12.15",
+          "python": "2.7, 3.7",
+          "status": "supported",
+          "end_of_support": "2027-06-30",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/Spark-release-history.html"
+        },
+        {
+          "id": "emr-6.8.0",
+          "label": "EMR 6.8.0",
+          "spark": "3.3.0-amzn-0",
+          "spark_base": "3.3.0",
+          "scala": "2.12.15",
+          "python": "2.7, 3.7",
+          "released": "2022-08-31",
+          "status": "supported",
+          "end_of_support": "2027-06-30",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/Spark-release-history.html"
+        }
+      ],
+      "claims": [
+        {
+          "feature": "spark-connect",
+          "applies_to": "emr-spark-8.0.0+",
+          "status": "supported",
+          "note": "Spark Connect interactive sessions on EC2 clusters need emr-spark-8.0.0 or later with SessionEnabled; no 7.x release is listed.",
+          "quote": "Spark Connect is supported with Amazon EMR release `emr-spark-8.0.0` and later.",
+          "source": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-spark-connect-sessions.html"
+        },
+        {
+          "feature": "spark-connect",
+          "applies_to": "emr-spark-8.0.0+",
+          "status": "partial",
+          "note": "Spark Connect sessions support only the PySpark DataFrame and SQL APIs; Lake Formation FGAC and trusted identity propagation are not supported for sessions.",
+          "quote": "Spark Connect supports DataFrame and SQL APIs in PySpark. RDD-based APIs are not supported. ... Trusted Identity Propagation (TIP) is not supported for Spark Connect sessions. Fine-grained access control (FGAC) through Lake Formation is not supported for Spark Connect sessions in this release.",
+          "source": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-spark-connect-sessions.html"
+        },
+        {
+          "feature": "spark-connect-python-udf",
+          "applies_to": "emr-spark-8.0.0+",
+          "status": "partial",
+          "note": "Python UDFs over Spark Connect need a matching local Python minor version and may need PYTHONPATH set on executors.",
+          "quote": "Python UDFs (`@udf`, `spark.udf.register`) additionally require the local Python minor version to match the Python version on the cluster workers, or they fail with `PYTHON_VERSION_MISMATCH`. ... Python UDFs may fail with a `No module named 'pyspark'` error because the Python worker process spawned by the executor JVM starts without `pyspark` on its `PYTHONPATH`.",
+          "source": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-spark-connect-sessions.html"
+        },
+        {
+          "feature": "other:spark-connect-multi-primary",
+          "applies_to": "emr-spark-8.2.0+",
+          "status": "supported",
+          "note": "The 8.2.0 release notes add Spark Connect on multi-primary clusters; the Spark Connect sessions guide still lists multi-primary HA clusters as unsupported.",
+          "quote": "Spark Connect on multi-primary clusters — Amazon EMR now supports Spark Connect sessions on multi-primary clusters running emr-spark-8.2.0 and later.",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark820-release.html"
+        },
+        {
+          "feature": "ansi-mode",
+          "applies_to": "emr-spark-8.0.0+",
+          "status": "supported",
+          "note": "ANSI SQL mode is on by default in the Spark 4 release train.",
+          "quote": "ANSI SQL Mode — Stricter type handling enabled by default, improving SQL correctness and compatibility with standard SQL behavior.",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark800-release.html"
+        },
+        {
+          "feature": "sql-pipe-syntax",
+          "applies_to": "emr-spark-8.0.0+",
+          "status": "supported",
+          "note": "Listed as new in emr-spark-8.0.0.",
+          "quote": "SQL PIPE Syntax — New |> operator for chaining SQL operations in a more readable, pipeline-style syntax.",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark800-release.html"
+        },
+        {
+          "feature": "variant",
+          "applies_to": "emr-spark-8.0.0+",
+          "status": "supported",
+          "note": "VARIANT type listed as new in emr-spark-8.0.0; native FGAC is not available for Iceberg tables with VARIANT columns.",
+          "quote": "VARIANT Data Type — Native support for semi-structured JSON data using the VARIANT type, enabling schema-on-read patterns without explicit schema definitions. ... Native Fine-grained Access Control (FGAC) is not available for Iceberg tables that use the VARIANT data type.",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark800-release.html"
+        },
+        {
+          "feature": "sql-scripting",
+          "applies_to": "emr-spark-8.0.0+",
+          "status": "supported",
+          "note": "Listed as new in emr-spark-8.0.0.",
+          "quote": "SQL Scripting — Control flow statements (IF/ELSE, WHILE, FOR) and session variables for procedural SQL logic within Spark SQL.",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark800-release.html"
+        },
+        {
+          "feature": "transform-with-state",
+          "applies_to": "emr-spark-8.0.0+",
+          "status": "supported",
+          "note": "Listed as a streaming enhancement in emr-spark-8.0.0.",
+          "quote": "Streaming Enhancements — Arbitrary Stateful Processing API v2 with transformWithState operator and enhanced RocksDB changelog checkpointing.",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark800-release.html"
+        },
+        {
+          "feature": "declarative-pipelines",
+          "applies_to": "emr-spark-8.2.0+",
+          "status": "supported",
+          "note": "The 8.2.0 notes describe storing SDP materialized views as Glue Iceberg materialized views (opt-in); this is the only SDP mention found in the EMR docs.",
+          "quote": "Spark Declarative Pipelines — Materialized views defined in Spark Declarative Pipelines can now be stored as Iceberg materialized views in the AWS Glue Data Catalog. ... To opt in, set `spark.sql.pipelines.materializedView.implWithGlueIcebergMVMode` to `GLUE_ICEBERG_MV_PREFERRED`.",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark820-release.html"
+        },
+        {
+          "feature": "java-21",
+          "applies_to": "emr-spark-8.0.0+",
+          "status": "supported",
+          "note": "Corretto 17 is the default JVM; JDK 21 is available.",
+          "quote": "JDK 17 Default — Amazon Corretto 17 is the default JVM; JDK 21 is also available.",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark800-release.html"
+        },
+        {
+          "feature": "python-version",
+          "applies_to": "emr-spark-8.0.0+",
+          "status": "supported",
+          "note": "Python 3.11 is the PySpark default from emr-spark-8.0.0; the AL2023 system Python 3.9 is not supported for PySpark.",
+          "quote": "Python 3.11 default — Python 3.9 is no longer the default for PySpark. ... AL2023 ships Python 3.9 as the system Python, but it is not supported for PySpark workloads.",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark800-release.html"
+        },
+        {
+          "feature": "python-version",
+          "applies_to": "emr-spark-8.2.0",
+          "status": "partial",
+          "note": "Known issue on EC2 only: Python 3.11 libraries are installed outside the python3.11 search path; a bootstrap action is the workaround.",
+          "quote": "On Amazon EMR on EC2, `emr-spark-8.2.0` installs the Python 3.11 libraries (for example, `boto3` and `cycler`) outside the search path of `/usr/bin/python3.11`, so PySpark can't import them.",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark820-release.html"
+        },
+        {
+          "feature": "python-version",
+          "applies_to": [
+            "emr-7.1.0",
+            "emr-7.2.0",
+            "emr-7.3.0",
+            "emr-7.4.0",
+            "emr-7.5.0",
+            "emr-7.6.0",
+            "emr-7.7.0",
+            "emr-7.8.0",
+            "emr-7.9.0",
+            "emr-7.10.0",
+            "emr-7.11.0",
+            "emr-7.12.0",
+            "emr-7.13.0",
+            "emr-7.14.0"
+          ],
+          "status": "supported",
+          "note": "The 7.x application version table lists Python 3.9 and 3.11 for 7.1.0 through 7.14.0 (3.9 only for 7.0.0).",
+          "quote": "| Python | 3.9, 3.11 | 3.9, 3.11 | 3.9, 3.11 | 3.9, 3.11 | 3.9, 3.11 | 3.9, 3.11 | 3.9, 3.11 | 3.9, 3.11 | 3.9, 3.11 | 3.9, 3.11 | 3.9, 3.11 | 3.9, 3.11 | 3.9, 3.11 | 3.9, 3.11 | 3.9 |",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-release-app-versions-7.x.html"
+        },
+        {
+          "feature": "iceberg",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "Iceberg is a component installed with Spark in every listed release (Iceberg 1.11.0-amzn-0 in emr-spark-8.2.0, 1.10.1-amzn-1 in emr-7.14.0); 8.x adds Iceberg v3 support.",
+          "quote": "Apache Iceberg v3 Support — VARIANT data type support in Iceberg tables, AWS S3 Tables integration.",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark800-release.html"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "emr-6.9.0+",
+          "status": "supported",
+          "note": "Delta is a component installed with Spark from emr-6.9.0 (Delta 2.1.0) on; emr-spark-8.2.0 ships Delta 4.2.0-amzn-0 and adds concurrent multi-cluster writes on S3 without DynamoDB.",
+          "quote": "Concurrent Delta Lake writes on Amazon S3 from multiple clusters — You can now write to the same Delta Lake table on Amazon S3 from multiple Spark jobs or clusters at the same time, without the Amazon DynamoDB-based log store.",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark820-release.html"
+        },
+        {
+          "feature": "hudi",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "Hudi and hudi-spark are components installed with Spark in every listed release (Hudi 1.1.1-amzn-0 in emr-spark-8.2.0).",
+          "quote": "emr-7.14.0 | 3.5.8-amzn-0 | delta, emrfs, emr-goodies, emr-ddb, emr-s3-select, hadoop-client, hadoop-hdfs-datanode, hadoop-hdfs-library, hadoop-hdfs-namenode, hadoop-hdfs-zkfc, hadoop-httpfs-server, hadoop-kms-server, hadoop-yarn-nodemanager, hadoop-yarn-resourcemanager, hadoop-yarn-timeline-server, hudi, hudi-spark, iceberg, livy-server, nginx, r, spark-client, spark-history-server, spark-on-yarn, spark-yarn-slave",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/Spark-release-history.html"
+        },
+        {
+          "feature": "gpu-acceleration",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "NVIDIA cuDF (RAPIDS) plugin on GPU instances from EMR 6.2.0; emr-spark-8.2.0 ships plugin 26.08.1-amzn-0.",
+          "quote": "With Amazon EMR release 6.2.0 and later, you can use the cuDF Plugin for Apache Spark by NVIDIA to accelerate Spark using EC2 graphics processing unit (GPU) instance types.",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark-cudf.html"
+        },
+        {
+          "feature": "native-acceleration",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "The EMR runtime for Apache Spark (AWS performance-optimized Spark build) has been on by default since EMR 5.28.",
+          "quote": "The runtime is on by default starting in EMR release 5.28.",
+          "source": "https://aws.amazon.com/about-aws/whats-new/2019/11/announcing-emr-runtime-for-apache-spark"
+        },
+        {
+          "feature": "other:iceberg-geospatial",
+          "applies_to": "emr-spark-8.1.0+",
+          "status": "disabled-by-default",
+          "note": "Geospatial SQL functions for Iceberg v3 workloads need spark.sql.geospatial.enabled=true.",
+          "quote": "Set `spark.sql.geospatial.enabled` to `true` in your Spark configuration to enable geospatial functions. Apache Spark 4.1 supports SRID 0, 3857, and 4326 only.",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark810-release.html"
+        },
+        {
+          "feature": "aqe",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "Amazon EMR has provided adaptive query execution optimizations since EMR 5.30.0, before the tracked runtime range.",
+          "quote": "Starting with Amazon EMR 5.30.0, the following adaptive query execution optimizations from Apache Spark 3 are available on Apache Amazon EMR Runtime for Spark 2.",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark-performance.html"
+        },
+        {
+          "feature": "structured-streaming",
+          "applies_to": "emr-7.1.0+",
+          "status": "supported",
+          "note": "EMR 7.1.0 and later include the Kinesis Data Streams connector for Spark Structured Streaming.",
+          "quote": "Amazon EMR releases 7.1.0 and higher include a spark structured streaming Amazon Kinesis Data Streams connector in the release image.",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark-structured-streaming-kinesis.html"
+        },
+        {
+          "feature": "timestamp-nanos",
+          "applies_to": "emr-spark-8.1.0+",
+          "status": "partial",
+          "note": "Nanosecond-precision timestamps are documented for Iceberg v3 tables.",
+          "quote": "Iceberg v3 tables support nanosecond-precision timestamp columns (TIMESTAMP(9) and TIMESTAMP_NTZ(9)).",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark810-release.html"
+        },
+        {
+          "feature": "timestamp-ntz",
+          "applies_to": "emr-spark-8.1.0+",
+          "status": "partial",
+          "note": "TIMESTAMP_NTZ(9) is documented for Iceberg v3 tables.",
+          "quote": "Iceberg v3 tables support nanosecond-precision timestamp columns (TIMESTAMP(9) and TIMESTAMP_NTZ(9)).",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark810-release.html"
+        },
+        {
+          "feature": "variant-shredding",
+          "applies_to": "emr-spark-8.1.0+",
+          "status": "supported",
+          "note": "EMR documents variant shredding for Iceberg v3 tables.",
+          "quote": "Variant shredding — Iceberg v3 tables support variant shredding.",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark810-release.html"
+        }
+      ],
+      "open_questions": [
+        "Release dates are the minor-version initial release dates from the EMR standard support table; patch releases (6.8.1, 6.9.1, 6.10.1, 6.11.1) have no date there and are left without one.",
+        "end_of_support is the last supported day from the support lifecycle table (extended support end where one exists: 2027-08-31 for 7.0-7.10, 2027-06-30 for 6.6-6.15); 6.x extended support is best-effort critical security fixes only.",
+        "Default Java per release: verified as 17 (bold) on the 7.14.0 and 8.x pages and as 8 (bold) on 6.12-6.15; other 6.x pages were not checked so java is omitted for 6.8-6.11. The 7.x value relies on the support page statement that the 7.x line uses Corretto 17 as default.",
+        "Python column for 6.x is copied from the application versions table ('2.7, 3.7'); which Python PySpark actually uses by default on 6.x is not stated there.",
+        "The Spark Connect sessions guide lists multi-primary HA clusters as unsupported, while emr-spark-8.2.0 release notes say multi-primary is supported from 8.2.0; the guide may be stale.",
+        "No EMR doc found for real-time mode, Python data sources, collations, metric views, Unity Catalog OSS, pandas API on Spark or MLlib on Connect.",
+        "A future multi-engine emr-8.0.0 is announced but not released; emr-spark-8.x is a Spark-only train."
+      ]
+    },
+    {
+      "id": "aws-emr-eks",
+      "name": "Amazon EMR on EKS",
+      "vendor": "AWS",
+      "kind": "cluster",
+      "docs_url": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-releases.html",
+      "runtimes": [
+        {
+          "id": "emr-spark-8.2.0",
+          "label": "EMR Spark 8.2.0 on EKS",
+          "spark": "4.1.3-amzn-0",
+          "spark_base": "4.1.3",
+          "status": "current",
+          "end_of_support": "2029-11-17",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-spark-8.2.0.html"
+        },
+        {
+          "id": "emr-spark-8.1.0",
+          "label": "EMR Spark 8.1.0 on EKS",
+          "spark": "4.1.1-amzn-0",
+          "spark_base": "4.1.1",
+          "status": "supported",
+          "end_of_support": "2029-09-07",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-spark-8.1.0.html"
+        },
+        {
+          "id": "emr-spark-8.0.0",
+          "label": "EMR Spark 8.0.0 on EKS",
+          "spark": "4.0.2-amzn-0",
+          "spark_base": "4.0.2",
+          "python": "3.11, 3.12, 3.13",
+          "status": "supported",
+          "end_of_support": "2028-05-20",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-spark-8.0.0.html"
+        },
+        {
+          "id": "emr-7.14.0",
+          "label": "EMR 7.14.0 on EKS",
+          "spark": "3.5.8-amzn-0",
+          "spark_base": "3.5.8",
+          "status": "current",
+          "end_of_support": "2028-09-08",
+          "source": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-7140-release.html"
+        },
+        {
+          "id": "emr-7.13.0",
+          "label": "EMR 7.13.0 on EKS",
+          "spark": "3.5.6-amzn-2",
+          "spark_base": "3.5.6",
+          "status": "supported",
+          "end_of_support": "2028-04-20",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-7.13.0.html"
+        },
+        {
+          "id": "emr-7.12.0",
+          "label": "EMR 7.12.0 on EKS",
+          "spark": "3.5.6-amzn-1",
+          "spark_base": "3.5.6",
+          "status": "supported",
+          "end_of_support": "2027-11-21",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-7.12.0.html"
+        },
+        {
+          "id": "emr-7.11.0",
+          "label": "EMR 7.11.0 on EKS",
+          "spark": "3.5.6-amzn-0",
+          "spark_base": "3.5.6",
+          "status": "supported",
+          "end_of_support": "2027-11-03",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-7.11.0.html"
+        },
+        {
+          "id": "emr-7.10.0",
+          "label": "EMR 7.10.0 on EKS",
+          "spark": "3.5.5-amzn-1",
+          "spark_base": "3.5.5",
+          "status": "supported",
+          "end_of_support": "2027-08-31",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-7.10.0.html"
+        },
+        {
+          "id": "emr-7.9.0",
+          "label": "EMR 7.9.0 on EKS",
+          "spark": "3.5.5",
+          "spark_base": "3.5.5",
+          "status": "supported",
+          "end_of_support": "2027-08-31",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-7.9.0.html"
+        },
+        {
+          "id": "emr-7.8.0",
+          "label": "EMR 7.8.0 on EKS",
+          "spark": "3.5.4",
+          "spark_base": "3.5.4",
+          "status": "supported",
+          "end_of_support": "2027-08-31",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-7.8.0.html"
+        },
+        {
+          "id": "emr-7.7.0",
+          "label": "EMR 7.7.0 on EKS",
+          "spark": "3.5.3-amzn-0",
+          "spark_base": "3.5.3",
+          "status": "supported",
+          "end_of_support": "2027-08-31",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-7.7.0.html"
+        },
+        {
+          "id": "emr-7.6.0",
+          "label": "EMR 7.6.0 on EKS",
+          "spark": "3.5.3-amzn-0",
+          "spark_base": "3.5.3",
+          "status": "supported",
+          "end_of_support": "2027-08-31",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-7.6.0.html"
+        },
+        {
+          "id": "emr-7.5.0",
+          "label": "EMR 7.5.0 on EKS",
+          "spark": "3.5.2-amzn-1",
+          "spark_base": "3.5.2",
+          "status": "supported",
+          "end_of_support": "2027-08-31",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-7.5.0.html"
+        },
+        {
+          "id": "emr-7.4.0",
+          "label": "EMR 7.4.0 on EKS",
+          "spark": "3.5.2-amzn-0",
+          "spark_base": "3.5.2",
+          "status": "supported",
+          "end_of_support": "2027-08-31",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-7.4.0.html"
+        },
+        {
+          "id": "emr-7.3.0",
+          "label": "EMR 7.3.0 on EKS",
+          "spark": "3.5.1-amzn-1",
+          "spark_base": "3.5.1",
+          "status": "supported",
+          "end_of_support": "2027-08-31",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-7.3.0.html"
+        },
+        {
+          "id": "emr-7.2.0",
+          "label": "EMR 7.2.0 on EKS",
+          "spark": "3.5.1-amzn-1",
+          "spark_base": "3.5.1",
+          "status": "supported",
+          "end_of_support": "2027-08-31",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-7.2.0.html"
+        },
+        {
+          "id": "emr-7.1.0",
+          "label": "EMR 7.1.0 on EKS",
+          "spark": "3.5.0-amzn-1",
+          "spark_base": "3.5.0",
+          "status": "supported",
+          "end_of_support": "2027-08-31",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-7.1.0.html"
+        },
+        {
+          "id": "emr-7.0.0",
+          "label": "EMR 7.0.0 on EKS",
+          "spark": "3.5.0-amzn-0",
+          "spark_base": "3.5.0",
+          "status": "supported",
+          "end_of_support": "2027-08-31",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-7.0.0.html"
+        },
+        {
+          "id": "emr-6.15.0",
+          "label": "EMR 6.15.0 on EKS",
+          "spark": "3.4.1-amzn-2",
+          "spark_base": "3.4.1",
+          "status": "supported",
+          "end_of_support": "2027-06-30",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-6.15.0.html"
+        },
+        {
+          "id": "emr-6.14.0",
+          "label": "EMR 6.14.0 on EKS",
+          "spark": "3.4.1-amzn-1",
+          "spark_base": "3.4.1",
+          "status": "supported",
+          "end_of_support": "2027-06-30",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-6.14.0.html"
+        },
+        {
+          "id": "emr-6.13.0",
+          "label": "EMR 6.13.0 on EKS",
+          "spark": "3.4.1-amzn-0",
+          "spark_base": "3.4.1",
+          "status": "supported",
+          "end_of_support": "2027-06-30",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-6.13.0.html"
+        },
+        {
+          "id": "emr-6.12.0",
+          "label": "EMR 6.12.0 on EKS",
+          "spark": "3.4.0-amzn-0",
+          "spark_base": "3.4.0",
+          "status": "supported",
+          "end_of_support": "2027-06-30",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-6.12.0.html"
+        },
+        {
+          "id": "emr-6.11.0",
+          "label": "EMR 6.11.0 on EKS",
+          "spark": "3.3.2-amzn-0",
+          "spark_base": "3.3.2",
+          "status": "supported",
+          "end_of_support": "2027-06-30",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-6.11.0.html"
+        },
+        {
+          "id": "emr-6.10.0",
+          "label": "EMR 6.10.0 on EKS",
+          "spark": "3.3.1-amzn-0",
+          "spark_base": "3.3.1",
+          "status": "supported",
+          "end_of_support": "2027-06-30",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-6.10.0.html"
+        },
+        {
+          "id": "emr-6.9.0",
+          "label": "EMR 6.9.0 on EKS",
+          "spark": "3.3.0-amzn-1",
+          "spark_base": "3.3.0",
+          "status": "supported",
+          "end_of_support": "2027-06-30",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-6.9.0.html"
+        },
+        {
+          "id": "emr-6.8.0",
+          "label": "EMR 6.8.0 on EKS",
+          "spark": "3.3.0-amzn-0",
+          "spark_base": "3.3.0",
+          "status": "supported",
+          "end_of_support": "2027-06-30",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-6.8.0.html"
+        }
+      ],
+      "claims": [
+        {
+          "feature": "spark-connect",
+          "applies_to": [
+            "emr-7.14.0",
+            "emr-spark-8.1.0+"
+          ],
+          "status": "supported",
+          "note": "Managed Spark Connect endpoints with token auth on EMR on EKS from emr-7.14.0 (7.x) and emr-spark-8.1.0 (8.x); not listed for emr-spark-8.0.0.",
+          "quote": "With Amazon EMR on EKS release `emr-7.14.0` and later (or `emr-spark-8.1.0` and later), you can connect to a managed Spark Connect endpoint from self-managed PySpark clients such as VS Code, PyCharm, and Jupyter notebooks.",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-spark-connect.html"
+        },
+        {
+          "feature": "spark-connect",
+          "applies_to": [
+            "emr-7.14.0",
+            "emr-spark-8.1.0+"
+          ],
+          "status": "partial",
+          "note": "Only PySpark DataFrame and SQL APIs; no RDD APIs.",
+          "quote": "Spark Connect supports DataFrame and SQL APIs in PySpark. Spark Connect doesn't support RDD-based APIs.",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-spark-connect.html"
+        },
+        {
+          "feature": "spark-connect-python-udf",
+          "applies_to": [
+            "emr-7.14.0",
+            "emr-spark-8.1.0+"
+          ],
+          "status": "partial",
+          "note": "Python UDFs need the local Python minor version to match the workers.",
+          "quote": "Python UDFs (`@udf`, `spark.udf.register`) require the local Python minor version to match the remote worker version, or they fail with `PYTHON_VERSION_MISMATCH`.",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-spark-connect.html"
+        },
+        {
+          "feature": "python-version",
+          "applies_to": "emr-spark-8.0.0",
+          "status": "supported",
+          "note": "Python 3.11 is the default on EKS; 3.12 and 3.13 are also available.",
+          "quote": "Python 3.11 default – Python 3.11 is the default for PySpark and Spark workloads. Python 3.12 and 3.13 are also available.",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-spark-8.0.0.html"
+        },
+        {
+          "feature": "ansi-mode",
+          "applies_to": "emr-spark-8.0.0+",
+          "status": "supported",
+          "note": "The EKS 8.0.0 notes list ANSI SQL mode, pipe syntax, VARIANT and SQL scripting as part of Spark 4.0.2 GA.",
+          "quote": "Apache Spark 4.0.2 GA – First production-ready release of Spark 4.x on Amazon EMR on EKS, featuring ANSI SQL mode, SQL PIPE syntax, VARIANT data type, SQL scripting, and streaming enhancements.",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-spark-8.0.0.html"
+        },
+        {
+          "feature": "iceberg",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "Iceberg, Hudi and Delta Lake are bundled (8.2.0: Hudi 1.1.1-amzn-0, Iceberg 1.11.0-amzn-0, Delta 4.2.0-amzn-0).",
+          "quote": "Supported applications ‐ AWS SDK for Java 2.x 2.55.8, Apache Spark 4.1.3-amzn-0, Apache Hudi 1.1.1-amzn-0, Apache Iceberg 1.11.0-amzn-0, Delta Lake 4.2.0-amzn-0, Apache Spark RAPIDS 26.08.1-amzn-0",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-spark-8.2.0.html"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "emr-6.9.0+",
+          "status": "supported",
+          "note": "Delta appears in EKS supported applications from 6.9.0 (Delta 2.1.0).",
+          "quote": "Supported applications ‐ AWS SDK for Java 1.12.331, Spark 3.3.0-amzn-1, Hudi 0.12.1-amzn-0, Iceberg 0.14.1-amzn-0, Delta 2.1.0.",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-6.9.0.html"
+        },
+        {
+          "feature": "hudi",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "Hudi is listed in supported applications for every listed EKS release.",
+          "quote": "Supported applications ‐ AWS SDK for Java 2.x 2.55.8, Apache Spark 4.1.3-amzn-0, Apache Hudi 1.1.1-amzn-0, Apache Iceberg 1.11.0-amzn-0, Delta Lake 4.2.0-amzn-0, Apache Spark RAPIDS 26.08.1-amzn-0",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-spark-8.2.0.html"
+        },
+        {
+          "feature": "gpu-acceleration",
+          "applies_to": "emr-spark-8.2.0",
+          "status": "supported",
+          "note": "RAPIDS image tags (emr-spark-8.2.0-rapids-latest) are published for EKS; earlier releases also list Spark RAPIDS.",
+          "quote": "emr-spark-8.2.0-rapids-latest",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks-spark-8.2.0.html"
+        }
+      ],
+      "open_questions": [
+        "The EKS 7.14.0 page does not state the Spark version; the value 3.5.8-amzn-0 comes from the EMR Release Guide 7.14.0 page it links to.",
+        "Several EKS pages write a different Spark build than the EC2 Release Guide for the same release: 7.2.0 (EKS 3.5.1-amzn-1 vs EC2 3.5.1-amzn-0), 7.7.0 (EKS 3.5.3-amzn-0 vs EC2 3.5.3-amzn-1), 7.8.0 and 7.9.0 (EKS writes plain 3.5.4 / 3.5.5). Values here are copied from the EKS pages.",
+        "end_of_support uses the shared EMR support lifecycle table, which says it applies to all deployment models; EKS-specific release dates are not stated, so released is omitted.",
+        "EKS pages do not state default Java or Python per release, except emr-spark-8.0.0 (Python 3.11 default).",
+        "No EKS doc found for real-time mode, declarative pipelines or Python data sources.",
+        "The EMR EC2 documentation for adaptive query execution and the Kinesis Structured Streaming connector does not explicitly state that the same scope applies to EMR on EKS."
+      ]
+    },
+    {
+      "id": "aws-emr-serverless",
+      "name": "Amazon EMR Serverless",
+      "vendor": "AWS",
+      "kind": "serverless",
+      "docs_url": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-versions.html",
+      "runtimes": [
+        {
+          "id": "emr-spark-8.2.0",
+          "label": "EMR Spark 8.2.0 (Serverless)",
+          "spark": "4.1.3-amzn-0",
+          "spark_base": "4.1.3",
+          "status": "current",
+          "end_of_support": "2029-11-17",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-emr-spark-8.2.0.html"
+        },
+        {
+          "id": "emr-spark-8.1.0",
+          "label": "EMR Spark 8.1.0 (Serverless)",
+          "spark": "4.1.1-amzn-0",
+          "spark_base": "4.1.1",
+          "status": "supported",
+          "end_of_support": "2029-09-07",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-emr-spark-8.1.0.html"
+        },
+        {
+          "id": "emr-spark-8.0.0",
+          "label": "EMR Spark 8.0.0 (Serverless)",
+          "spark": "4.0.2-amzn-0",
+          "spark_base": "4.0.2",
+          "java": "17",
+          "status": "supported",
+          "end_of_support": "2028-05-20",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-emr-spark-8.0.0.html"
+        },
+        {
+          "id": "emr-spark-8.0-preview",
+          "label": "EMR Spark 8.0 preview (Serverless)",
+          "spark": "4.0.1-amzn-0",
+          "spark_base": "4.0.1",
+          "scala": "2.13.16",
+          "java": "17",
+          "python": "3.9, 3.11, 3.12",
+          "status": "preview",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-emr-spark-8.0-preview.html"
+        },
+        {
+          "id": "emr-7.14.0",
+          "label": "EMR Serverless 7.14.0",
+          "spark": "3.5.8",
+          "spark_base": "3.5.8",
+          "status": "current",
+          "end_of_support": "2028-09-08",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-7140.html"
+        },
+        {
+          "id": "emr-7.13.0",
+          "label": "EMR Serverless 7.13.0",
+          "spark": "3.5.6",
+          "spark_base": "3.5.6",
+          "status": "supported",
+          "end_of_support": "2028-04-20",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-7130.html"
+        },
+        {
+          "id": "emr-7.12.0",
+          "label": "EMR Serverless 7.12.0",
+          "spark": "3.5.6",
+          "spark_base": "3.5.6",
+          "status": "supported",
+          "end_of_support": "2027-11-21",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-7120.html"
+        },
+        {
+          "id": "emr-7.11.0",
+          "label": "EMR Serverless 7.11.0",
+          "spark": "3.5.6",
+          "spark_base": "3.5.6",
+          "status": "supported",
+          "end_of_support": "2027-11-03",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-7110.html"
+        },
+        {
+          "id": "emr-7.10.0",
+          "label": "EMR Serverless 7.10.0",
+          "spark": "3.5.5",
+          "spark_base": "3.5.5",
+          "status": "supported",
+          "end_of_support": "2027-08-31",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-7100.html"
+        },
+        {
+          "id": "emr-7.9.0",
+          "label": "EMR Serverless 7.9.0",
+          "spark": "3.5.5",
+          "spark_base": "3.5.5",
+          "status": "supported",
+          "end_of_support": "2027-08-31",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-790.html"
+        },
+        {
+          "id": "emr-7.8.0",
+          "label": "EMR Serverless 7.8.0",
+          "spark": "3.5.4",
+          "spark_base": "3.5.4",
+          "status": "supported",
+          "end_of_support": "2027-08-31",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-780.html"
+        },
+        {
+          "id": "emr-7.7.0",
+          "label": "EMR Serverless 7.7.0",
+          "spark": "3.5.3",
+          "spark_base": "3.5.3",
+          "status": "supported",
+          "end_of_support": "2027-08-31",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-770.html"
+        },
+        {
+          "id": "emr-7.6.0",
+          "label": "EMR Serverless 7.6.0",
+          "spark": "3.5.3",
+          "spark_base": "3.5.3",
+          "status": "supported",
+          "end_of_support": "2027-08-31",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-760.html"
+        },
+        {
+          "id": "emr-7.5.0",
+          "label": "EMR Serverless 7.5.0",
+          "spark": "3.5.2",
+          "spark_base": "3.5.2",
+          "status": "supported",
+          "end_of_support": "2027-08-31",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-750.html"
+        },
+        {
+          "id": "emr-7.4.0",
+          "label": "EMR Serverless 7.4.0",
+          "spark": "3.5.2",
+          "spark_base": "3.5.2",
+          "status": "supported",
+          "end_of_support": "2027-08-31",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-740.html"
+        },
+        {
+          "id": "emr-7.3.0",
+          "label": "EMR Serverless 7.3.0",
+          "spark": "3.5.1",
+          "spark_base": "3.5.1",
+          "status": "supported",
+          "end_of_support": "2027-08-31",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-730.html"
+        },
+        {
+          "id": "emr-7.2.0",
+          "label": "EMR Serverless 7.2.0",
+          "spark": "3.5.1",
+          "spark_base": "3.5.1",
+          "status": "supported",
+          "end_of_support": "2027-08-31",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-720.html"
+        },
+        {
+          "id": "emr-7.1.0",
+          "label": "EMR Serverless 7.1.0",
+          "spark": "3.5.0",
+          "spark_base": "3.5.0",
+          "status": "supported",
+          "end_of_support": "2027-08-31",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-710.html"
+        },
+        {
+          "id": "emr-7.0.0",
+          "label": "EMR Serverless 7.0.0",
+          "spark": "3.5.0",
+          "spark_base": "3.5.0",
+          "status": "supported",
+          "end_of_support": "2027-08-31",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-700.html"
+        },
+        {
+          "id": "emr-6.15.0",
+          "label": "EMR Serverless 6.15.0",
+          "spark": "3.4.1",
+          "spark_base": "3.4.1",
+          "status": "supported",
+          "end_of_support": "2027-06-30",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-6150.html"
+        },
+        {
+          "id": "emr-6.14.0",
+          "label": "EMR Serverless 6.14.0",
+          "spark": "3.4.1",
+          "spark_base": "3.4.1",
+          "status": "supported",
+          "end_of_support": "2027-06-30",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-6140.html"
+        },
+        {
+          "id": "emr-6.13.0",
+          "label": "EMR Serverless 6.13.0",
+          "spark": "3.4.1",
+          "spark_base": "3.4.1",
+          "status": "supported",
+          "end_of_support": "2027-06-30",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-6130.html"
+        },
+        {
+          "id": "emr-6.12.0",
+          "label": "EMR Serverless 6.12.0",
+          "spark": "3.4.0",
+          "spark_base": "3.4.0",
+          "status": "supported",
+          "end_of_support": "2027-06-30",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-6120.html"
+        },
+        {
+          "id": "emr-6.11.0",
+          "label": "EMR Serverless 6.11.0",
+          "spark": "3.3.2",
+          "spark_base": "3.3.2",
+          "status": "supported",
+          "end_of_support": "2027-06-30",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-6110.html"
+        },
+        {
+          "id": "emr-6.10.0",
+          "label": "EMR Serverless 6.10.0",
+          "spark": "3.3.1",
+          "spark_base": "3.3.1",
+          "status": "supported",
+          "end_of_support": "2027-06-30",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-6100.html"
+        },
+        {
+          "id": "emr-6.9.0",
+          "label": "EMR Serverless 6.9.0",
+          "spark": "3.3.0",
+          "spark_base": "3.3.0",
+          "status": "supported",
+          "end_of_support": "2027-06-30",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-690.html"
+        },
+        {
+          "id": "emr-6.8.0",
+          "label": "EMR Serverless 6.8.0",
+          "spark": "3.3.0",
+          "spark_base": "3.3.0",
+          "status": "supported",
+          "end_of_support": "2027-06-30",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-680.html"
+        }
+      ],
+      "claims": [
+        {
+          "feature": "spark-connect",
+          "applies_to": [
+            "emr-7.13.0+",
+            "emr-spark-8.0.0+"
+          ],
+          "status": "supported",
+          "note": "Spark Connect interactive sessions via the EMR Serverless session APIs from emr-7.13.0.",
+          "quote": "With Amazon EMR release `emr-7.13.0` and later, you can connect to an Amazon EMR Serverless application from self-managed PySpark clients such as VS Code, PyCharm, and Jupyter notebooks using the EMR Serverless session APIs with Apache Spark Connect.",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/spark-connect.html"
+        },
+        {
+          "feature": "spark-connect",
+          "applies_to": [
+            "emr-7.13.0+",
+            "emr-spark-8.0.0+"
+          ],
+          "status": "partial",
+          "note": "Only PySpark DataFrame and SQL APIs; serverless storage is not supported for sessions.",
+          "quote": "Spark Connect supports DataFrame and SQL APIs in PySpark. RDD-based APIs are not supported. ... Serverless storage on EMR Serverless is not supported for interactive sessions with Spark Connect.",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/spark-connect.html"
+        },
+        {
+          "feature": "spark-connect",
+          "applies_to": "emr-spark-8.0-preview",
+          "status": "unsupported",
+          "note": "The Spark 4.0.1 preview excluded Spark Connect.",
+          "quote": "Interactive and Integration Features: SageMaker Unified Studio, EMR Studio integration, Spark Connect, Livy, and JupyterEnterpriseGateway are not supported.",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-emr-spark-8.0-preview.html"
+        },
+        {
+          "feature": "spark-connect-python-udf",
+          "applies_to": [
+            "emr-7.13.0+",
+            "emr-spark-8.0.0+"
+          ],
+          "status": "partial",
+          "note": "Python UDFs need the local Python minor version to match the worker.",
+          "quote": "Python UDFs (`@udf`, `spark.udf.register`) also require the local Python minor version to match the worker, or they fail with `PYTHON_VERSION_MISMATCH`.",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/spark-connect.html"
+        },
+        {
+          "feature": "other:spark-connect-lake-formation-fgac",
+          "applies_to": [
+            "emr-7.14.0",
+            "emr-spark-8.1.0+"
+          ],
+          "status": "supported",
+          "note": "Lake Formation FGAC for Spark Connect sessions from emr-7.14.0 and emr-spark-8.1.0; 8.0.0 lists it as unavailable.",
+          "quote": "Fine-grained access control for Spark Connect sessions — AWS Lake Formation fine-grained access control is now supported for interactive PySpark sessions that you run through Apache Spark Connect.",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-emr-spark-8.1.0.html"
+        },
+        {
+          "feature": "python-version",
+          "applies_to": [
+            "emr-spark-8.0.0",
+            "emr-spark-8.1.0"
+          ],
+          "status": "supported",
+          "note": "Python 3.12 support called out for 8.0.0 and 8.1.0.",
+          "quote": "Python 3.12 support — Amazon EMR Serverless with `emr-spark-8.1.0` supports Python 3.12 for Apache Spark applications.",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-emr-spark-8.1.0.html"
+        },
+        {
+          "feature": "ansi-mode",
+          "applies_to": "emr-spark-8.0-preview",
+          "status": "preview",
+          "note": "Spark 4 SQL features were offered for testing in the preview, not for production.",
+          "quote": "SQL Features: ANSI SQL mode with stricter type handling, SQL PIPE syntax (|>) for chaining operations, VARIANT data type for semi-structured JSON data, SQL scripting with control flow statements and session variables, and SQL user-defined functions.",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-emr-spark-8.0-preview.html"
+        },
+        {
+          "feature": "transform-with-state",
+          "applies_to": "emr-spark-8.0-preview",
+          "status": "preview",
+          "note": "Listed as a preview capability.",
+          "quote": "Streaming Enhancements: Arbitrary Stateful Processing API v2 with transformWithState operator, State Data Source Reader for queryable streaming state (experimental), and enhanced state store with improved RocksDB changelog checkpointing.",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-emr-spark-8.0-preview.html"
+        },
+        {
+          "feature": "hudi",
+          "applies_to": "emr-spark-8.0-preview",
+          "status": "unsupported",
+          "note": "Hudi was excluded from the preview; 8.0.0 GA and later ship Hudi.",
+          "quote": "Table Formats and Access Control: Hudi, Delta Universal Format, and fine-grained access control (FGAC) with row-level or column-level filtering and DDL/DML operators are not supported.",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-emr-spark-8.0-preview.html"
+        },
+        {
+          "feature": "iceberg",
+          "applies_to": "emr-spark-8.0.0+",
+          "status": "supported",
+          "note": "8.x Serverless releases list Iceberg, Delta and Hudi versions (8.2.0: Iceberg 1.11.0-amzn-0, Delta 4.2.0-amzn-0, Hudi 1.1.1-amzn-0).",
+          "quote": "| Iceberg | 1.11.0-amzn-0 |",
+          "source": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/release-version-emr-spark-8.2.0.html"
+        }
+      ],
+      "open_questions": [
+        "Serverless 7.x/6.x release pages write the Spark version without the -amzn suffix (e.g. 3.5.8); it is copied as written.",
+        "emr-spark-8.0-preview is still listed among release versions but 8.0.0 notes say it is superseded; its current availability is not stated.",
+        "end_of_support uses the shared EMR support lifecycle table (stated to apply to all deployment models); Serverless-specific release dates are not stated.",
+        "Default Python and Java are not stated on most Serverless release pages.",
+        "Iceberg/Delta/Hudi versions are not listed on Serverless 7.x/6.x release pages (only Spark, Hive, Tez).",
+        "SageMaker Unified Studio notebooks can use EMR Serverless (emr-7.13.0+) as a Spark Connect runtime; SMUS docs do not state a Spark version of their own.",
+        "The EMR EC2 documentation for adaptive query execution and the Kinesis Structured Streaming connector does not explicitly state that the same scope applies to EMR Serverless."
+      ]
+    },
+    {
+      "id": "aws-glue",
+      "name": "AWS Glue (Spark jobs)",
+      "vendor": "AWS",
+      "kind": "serverless",
+      "docs_url": "https://docs.aws.amazon.com/glue/latest/dg/release-notes.html",
+      "runtimes": [
+        {
+          "id": "glue-6.0",
+          "label": "AWS Glue 6.0",
+          "spark": "4.1.1",
+          "spark_base": "4.1.1",
+          "scala": "2.13.17",
+          "java": "17",
+          "python": "3.13",
+          "released": "2026-08-12",
+          "status": "current",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/release-notes.html"
+        },
+        {
+          "id": "glue-5.1",
+          "label": "AWS Glue 5.1",
+          "spark": "3.5.6",
+          "spark_base": "3.5.6",
+          "scala": "2.12.18",
+          "java": "17",
+          "python": "3.11",
+          "released": "2025-11-26",
+          "status": "supported",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/release-notes.html"
+        },
+        {
+          "id": "glue-5.0",
+          "label": "AWS Glue 5.0",
+          "spark": "3.5.4",
+          "spark_base": "3.5.4",
+          "scala": "2.12.18",
+          "java": "17",
+          "python": "3.11",
+          "released": "2024-12-03",
+          "status": "supported",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/release-notes.html"
+        },
+        {
+          "id": "glue-4.0",
+          "label": "AWS Glue 4.0",
+          "spark": "3.3.0",
+          "spark_base": "3.3.0",
+          "java": "8",
+          "python": "3.10",
+          "released": "2022-11-28",
+          "status": "supported",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/release-notes.html"
+        },
+        {
+          "id": "glue-3.0",
+          "label": "AWS Glue 3.0",
+          "spark": "3.1.1",
+          "spark_base": "3.1.1",
+          "java": "8",
+          "python": "3.7",
+          "released": "2021-08-18",
+          "status": "supported",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/release-notes.html"
+        }
+      ],
+      "claims": [
+        {
+          "feature": "spark-connect",
+          "applies_to": "glue-5.1+",
+          "status": "supported",
+          "note": "Spark Connect for Glue interactive sessions from Glue 5.1 (the release notes list it as a 6.0 feature too).",
+          "quote": "Spark Connect is supported natively in AWS Glue version 5.1 and above.",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/interactive-sessions-spark-connect.html"
+        },
+        {
+          "feature": "spark-connect",
+          "applies_to": "glue-5.1+",
+          "status": "partial",
+          "note": "Not in Glue Studio; no statement APIs; no Lake Formation FGAC.",
+          "quote": "Spark Connect is not supported on AWS Glue Studio. ... Fine-grained access control through Lake Formation is not supported for Spark Connect sessions.",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/interactive-sessions-spark-connect.html"
+        },
+        {
+          "feature": "declarative-pipelines",
+          "applies_to": "glue-6.0+",
+          "status": "supported",
+          "note": "SDP in Glue 6.0; materialized views always fully recompute and inline expectations are not supported.",
+          "quote": "SDP is available in AWS Glue version 6.0 and later. ... Materialized views always fully recompute. Incremental refresh is not supported.",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/spark-declarative-pipelines.html"
+        },
+        {
+          "feature": "real-time-mode",
+          "applies_to": "glue-6.0",
+          "status": "partial",
+          "note": "Opt-in RTM for Scala Structured Streaming jobs reading Kafka, stateless only, Update output mode, no auto-scaling.",
+          "quote": "Job language must be Scala (`--job-language scala`). PySpark RTM support is not available until Spark 4.2. Kafka source only. Amazon Kinesis is not supported for RTM in AWS Glue 6.0. Stateless operations only (select, filter, project, map).",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/streaming-chapter.html"
+        },
+        {
+          "feature": "structured-streaming",
+          "applies_to": "glue-3.0+",
+          "status": "supported",
+          "note": "Streaming jobs are supported on Glue 3.0 and later versions.",
+          "quote": "Streaming jobs are supported on AWS Glue 3.0.",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/release-notes.html"
+        },
+        {
+          "feature": "arrow-python-udf",
+          "applies_to": "glue-6.0+",
+          "status": "supported",
+          "note": "Arrow-native Python UDFs and UDTFs are listed as a Glue 6.0 feature.",
+          "quote": "Arrow-native Python UDFs/UDTFs — Improved performance for Python user-defined functions using Apache Arrow columnar format natively.",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/migrating-version-60.html"
+        },
+        {
+          "feature": "python-udtf",
+          "applies_to": "glue-6.0+",
+          "status": "supported",
+          "note": "Listed together with Arrow-native Python UDFs in Glue 6.0.",
+          "quote": "Arrow-native Python UDFs and UDTFs",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/release-notes.html"
+        },
+        {
+          "feature": "ansi-mode",
+          "applies_to": "glue-6.0+",
+          "status": "supported",
+          "note": "ANSI mode is on by default in Glue 6.0 (Spark 4.1).",
+          "quote": "ANSI mode is enabled by default in Spark 4.1. Operations that previously returned NULL on overflow (for example, integer arithmetic, cast operations) now throw exceptions. Set `spark.sql.ansi.enabled=false` to restore previous behavior.",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/migrating-version-60.html"
+        },
+        {
+          "feature": "variant",
+          "applies_to": "glue-6.0+",
+          "status": "supported",
+          "note": "VARIANT via Iceberg v3; FGAC is not supported with VARIANT columns.",
+          "quote": "Iceberg format version 3 with VARIANT data type, deletion vectors, row lineage tracking, nanosecond timestamps, and geo types",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/release-notes.html"
+        },
+        {
+          "feature": "iceberg",
+          "applies_to": "glue-4.0+",
+          "status": "supported",
+          "note": "Native Hudi, Delta Lake and Iceberg support from Glue 4.0; Glue 6.0 ships Hudi 1.1.1, Iceberg 1.11.0, Delta Lake 4.2.0.",
+          "quote": "Native support for open-data lake frameworks with Apache Hudi, Delta Lake, and Apache Iceberg.",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/release-notes.html"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "glue-4.0+",
+          "status": "supported",
+          "note": "Native support from Glue 4.0; Delta Lake 4.2.0 in Glue 6.0.",
+          "quote": "Native support for open-data lake frameworks with Apache Hudi, Delta Lake, and Apache Iceberg.",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/release-notes.html"
+        },
+        {
+          "feature": "hudi",
+          "applies_to": "glue-4.0+",
+          "status": "supported",
+          "note": "Native support from Glue 4.0; Hudi 1.1.1 in Glue 6.0.",
+          "quote": "Native support for open-data lake frameworks with Apache Hudi, Delta Lake, and Apache Iceberg.",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/release-notes.html"
+        },
+        {
+          "feature": "python-version",
+          "applies_to": "glue-6.0",
+          "status": "supported",
+          "note": "Glue 6.0 moves to Python 3.13 and adds customer-managed virtual environments.",
+          "quote": "Python upgrade from 3.11 to 3.13.",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/migrating-version-60.html"
+        },
+        {
+          "feature": "merge-into",
+          "applies_to": "glue-5.0+",
+          "status": "partial",
+          "note": "MERGE INTO is available with Lake Formation Full Table Access on Apache Hive and Iceberg tables.",
+          "quote": "This capability enables Data Manipulation Language (DML) operations including CREATE, ALTER, DELETE, UPDATE, and MERGE INTO statements on Apache Hive and Iceberg tables.",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/security-access-control-fta.html"
+        },
+        {
+          "feature": "lateral-column-alias",
+          "applies_to": "glue-5.0+",
+          "status": "supported",
+          "note": "Glue 5.0 lists lateral column alias references among its Spark enhancements.",
+          "quote": "Support \"Lateral Column Alias References\" (SPARK-27561).",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/migrating-version-50.html"
+        },
+        {
+          "feature": "async-progress-tracking",
+          "applies_to": "glue-5.0+",
+          "status": "supported",
+          "note": "Glue 5.0 lists asynchronous progress tracking among its Structured Streaming enhancements.",
+          "quote": "Async Progress Tracking in Structured Streaming (SPARK-39591).",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/migrating-version-50.html"
+        },
+        {
+          "feature": "pandas-api",
+          "applies_to": "glue-5.0+",
+          "status": "supported",
+          "note": "Glue 5.0 documents pandas API coverage improvements.",
+          "quote": "Pandas API coverage improvements (SPARK-42882) and NumPy input support in PySpark (SPARK-39405).",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/migrating-version-50.html"
+        },
+        {
+          "feature": "python-udf-memory-profiler",
+          "applies_to": "glue-5.0+",
+          "status": "supported",
+          "note": "Glue 5.0 documents the PySpark UDF memory profiler.",
+          "quote": "Provide a memory profiler for PySpark user-defined functions (SPARK-40281).",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/migrating-version-50.html"
+        },
+        {
+          "feature": "sketches",
+          "applies_to": "glue-5.0+",
+          "status": "partial",
+          "note": "Glue 5.0 explicitly documents HllSketch, but not Theta or KLL sketches.",
+          "quote": "Add support for Datasketches HllSketch (SPARK-16484).",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/migrating-version-50.html"
+        },
+        {
+          "feature": "identifier-clause",
+          "applies_to": "glue-5.0+",
+          "status": "supported",
+          "note": "Glue 5.0 lists the IDENTIFIER clause among its Spark enhancements.",
+          "quote": "IDENTIFIER clause (SPARK-43205).",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/migrating-version-50.html"
+        },
+        {
+          "feature": "named-arguments",
+          "applies_to": "glue-5.0+",
+          "status": "supported",
+          "note": "Glue 5.0 documents named arguments for SQL functions.",
+          "quote": "Add named argument support for SQL functions (SPARK-43922).",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/migrating-version-50.html"
+        },
+        {
+          "feature": "rocksdb-changelog",
+          "applies_to": "glue-5.0+",
+          "status": "supported",
+          "note": "Glue 5.0 documents changelog checkpointing for the RocksDB state store.",
+          "quote": "Implement changelog checkpointing for RocksDB state store (SPARK-43421).",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/migrating-version-50.html"
+        },
+        {
+          "feature": "drop-duplicates-within-watermark",
+          "applies_to": "glue-5.0+",
+          "status": "supported",
+          "note": "Glue 5.0 lists dropDuplicatesWithinWatermark among its Spark enhancements.",
+          "quote": "Introduce dropDuplicatesWithinWatermark (SPARK-42931).",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/migrating-version-50.html"
+        },
+        {
+          "feature": "variant-shredding",
+          "applies_to": "glue-6.0",
+          "status": "supported",
+          "note": "Glue 6.0 documents variant shredding through Iceberg format version 3.",
+          "quote": "VARIANT data type with variant shredding for simplified semi-structured data management and faster reads.",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/migrating-version-60.html"
+        },
+        {
+          "feature": "timestamp-nanos",
+          "applies_to": "glue-6.0",
+          "status": "partial",
+          "note": "Glue 6.0 documents nanosecond-precision timestamps through Iceberg format version 3.",
+          "quote": "Nanosecond-precision timestamps.",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/migrating-version-60.html"
+        },
+        {
+          "feature": "geospatial",
+          "applies_to": "glue-6.0",
+          "status": "partial",
+          "note": "Glue 6.0 documents Geometry and Geography through Iceberg format version 3.",
+          "quote": "Geospatial data types (Geometry and Geography).",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/migrating-version-60.html"
+        },
+        {
+          "feature": "arrow-udtf",
+          "applies_to": "glue-6.0",
+          "status": "supported",
+          "note": "Glue 6.0 documents Arrow-native Python UDTFs.",
+          "quote": "Arrow-native Python UDFs/UDTFs — Improved performance for Python user-defined functions using Apache Arrow columnar format natively.",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/migrating-version-60.html"
+        },
+        {
+          "feature": "pipelines-python",
+          "applies_to": "glue-6.0",
+          "status": "supported",
+          "note": "Glue SDP transformations can be defined in Python.",
+          "quote": "With SDP, you define what your data should look like using SQL or Python, and the framework automatically determines the execution plan, resolves dependencies between datasets, and runs independent branches in parallel.",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/spark-declarative-pipelines.html"
+        },
+        {
+          "feature": "pipelines-sql",
+          "applies_to": "glue-6.0",
+          "status": "supported",
+          "note": "Glue SDP transformations can be defined in SQL.",
+          "quote": "With SDP, you define what your data should look like using SQL or Python, and the framework automatically determines the execution plan, resolves dependencies between datasets, and runs independent branches in parallel.",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/spark-declarative-pipelines.html"
+        },
+        {
+          "feature": "pipelines-append-flow",
+          "applies_to": "glue-6.0",
+          "status": "supported",
+          "note": "Glue documents append flows for Python streaming tables.",
+          "quote": "For streaming tables in Python, use dp.create_streaming_table() combined with @dp.append_flow(target=...).",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/spark-declarative-pipelines.html"
+        },
+        {
+          "feature": "pipelines-temporary-views",
+          "applies_to": "glue-6.0",
+          "status": "supported",
+          "note": "Glue SDP supports session-scoped temporary views.",
+          "quote": "Session-scoped and not persisted or cataloged. Use temporary views for intermediate transformations and staging logic.",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/spark-declarative-pipelines.html"
+        },
+        {
+          "feature": "pipelines-dry-run",
+          "applies_to": "glue-6.0",
+          "status": "supported",
+          "note": "Glue SDP supports a validation mode that performs a dry run without writing data.",
+          "quote": "VALIDATE: Performs a dry run that checks YAML syntax, dependency resolution, and SQL/Python compilation without writing any data.",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/spark-declarative-pipelines.html"
+        },
+        {
+          "feature": "pipelines-selective-refresh",
+          "applies_to": "glue-6.0",
+          "status": "supported",
+          "note": "Glue SDP can refresh only a named dataset.",
+          "quote": "--refresh <dataset> Refreshes only the specified dataset.",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/spark-declarative-pipelines.html"
+        }
+      ],
+      "open_questions": [
+        "released dates are the dates of the 'Support for AWS Glue version X' entries in the Glue documentation history, not stated GA dates.",
+        "Glue does not publish end-of-support dates for 3.0, 4.0, 5.x or 6.0; the support policy table lists only 0.9, 1.0 and 2.0 (EOL 2026-04-01). Glue 3.0 (Spark 3.1.1) is below the Spark 3.3 cut-off but included because it is still listed.",
+        "Glue 5.0: the release notes say Spark 3.5.4, while the doc-history entry for 5.0 says 'Apache Spark update to 3.52'; 3.5.4 is used.",
+        "Glue Spark versions are written without a vendor build suffix; Scala is not stated for Glue 3.0/4.0.",
+        "Glue Spark Connect: the interactive sessions guide says 5.1 and above; the release notes list it only under 6.0.",
+        "No Glue doc found for transformWithState, Python data sources, collations, SQL scripting or pipe syntax.",
+        "No Glue documentation was found for Spark Connect ML, checkpoint, or catalog-parity behavior.",
+        "The documented SDP batch-connector sink requires Glue 6.1, which is not represented in this runtime list."
+      ]
+    },
+    {
+      "id": "aws-athena-spark",
+      "name": "Amazon Athena for Apache Spark",
+      "vendor": "AWS",
+      "kind": "notebook",
+      "docs_url": "https://docs.aws.amazon.com/athena/latest/ug/notebooks-spark.html",
+      "runtimes": [
+        {
+          "id": "athena-spark-3.5",
+          "label": "Apache Spark version 3.5",
+          "spark": "3.5.6",
+          "spark_base": "3.5.6",
+          "python": "3.11",
+          "status": "current",
+          "source": "https://docs.aws.amazon.com/athena/latest/ug/notebooks-spark-release-versions.html"
+        },
+        {
+          "id": "athena-pyspark-engine-3",
+          "label": "PySpark engine version 3",
+          "spark": "3.2.1",
+          "spark_base": "3.2.1",
+          "status": "supported",
+          "source": "https://docs.aws.amazon.com/athena/latest/ug/notebooks-spark-release-versions.html"
+        }
+      ],
+      "claims": [
+        {
+          "feature": "spark-connect",
+          "applies_to": "athena-spark-3.5",
+          "status": "supported",
+          "note": "Spark Connect is exposed as an authenticated AWS endpoint through GetSessionEndpoint from the Spark 3.5 release version.",
+          "quote": "From Apache Spark version 3.5 release version onward, Athena supports Spark Connect as an AWS endpoint accessible using the `GetSessionEndpoint` API.",
+          "source": "https://docs.aws.amazon.com/athena/latest/ug/notebooks-spark-connect.html"
+        },
+        {
+          "feature": "other:based-on-emr",
+          "applies_to": "athena-spark-3.5",
+          "status": "supported",
+          "note": "The Athena Spark 3.5 release is built from EMR 7.12.",
+          "quote": "Apache Spark version 3.5 is based on Amazon EMR 7.12 and packages Apache Spark version 3.5.6.",
+          "source": "https://docs.aws.amazon.com/athena/latest/ug/notebooks-spark-release-versions.html"
+        },
+        {
+          "feature": "python-version",
+          "applies_to": "athena-spark-3.5",
+          "status": "supported",
+          "note": "Default Spark properties point PySpark at Python 3.11.",
+          "quote": "| `spark.pyspark.python` | `/usr/bin/python3.11` | Python path for executor. |",
+          "source": "https://docs.aws.amazon.com/athena/latest/ug/notebooks-spark-release-versions.html"
+        },
+        {
+          "feature": "arrow-python-udf",
+          "applies_to": "athena-spark-3.5",
+          "status": "supported",
+          "note": "Arrow-based JVM/Python transfer is on by default (spark.sql.execution.arrow.pyspark.enabled=TRUE); this is not the same as Arrow-optimized Python UDFs.",
+          "quote": "| `spark.sql.execution.arrow.pyspark.enabled` | `TRUE` | Enables the use of Apache Arrow to optimize data transfer between the JVM and Python processes in PySpark. |",
+          "source": "https://docs.aws.amazon.com/athena/latest/ug/notebooks-spark-release-versions.html"
+        },
+        {
+          "feature": "mllib-on-connect",
+          "applies_to": "athena-pyspark-engine-3",
+          "status": "unsupported",
+          "note": "MLlib and pyspark.ml are not supported in PySpark engine version 3.",
+          "quote": "MLlib (Apache Spark machine learning library) and the `pyspark.ml` package are not supported.",
+          "source": "https://docs.aws.amazon.com/athena/latest/ug/notebooks-spark-considerations-and-limitations.html"
+        },
+        {
+          "feature": "iceberg",
+          "applies_to": "athena-pyspark-engine-3",
+          "status": "supported",
+          "note": "Iceberg 1.2.1, Hudi 0.13 and Delta Lake 2.0.2 on PySpark engine version 3, one non-Hive format per notebook; Spark 3.5 uses the EMR 7.12 table format versions.",
+          "quote": "| Apache Iceberg | 1.2.1 |",
+          "source": "https://docs.aws.amazon.com/athena/latest/ug/notebooks-spark-table-formats.html"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "athena-pyspark-engine-3",
+          "status": "supported",
+          "note": "Delta Lake 2.0.2.",
+          "quote": "| Linux Foundation Delta Lake | 2.0.2 |",
+          "source": "https://docs.aws.amazon.com/athena/latest/ug/notebooks-spark-table-formats.html"
+        },
+        {
+          "feature": "hudi",
+          "applies_to": "athena-pyspark-engine-3",
+          "status": "supported",
+          "note": "Hudi 0.13.",
+          "quote": "| Apache Hudi | 0.13 |",
+          "source": "https://docs.aws.amazon.com/athena/latest/ug/notebooks-spark-table-formats.html"
+        }
+      ],
+      "open_questions": [
+        "Athena does not state release dates, end-of-support dates, Java or Scala versions for either release version.",
+        "PySpark engine version 3 (Spark 3.2.1) is below the Spark 3.3 cut-off but included because Athena still lists it; its support status is not stated (marked supported).",
+        "The Spark 3.5 release version is the default Spark runtime in SageMaker Unified Studio notebooks; SMUS docs give no Spark version of their own, so SMUS is not listed as a separate platform.",
+        "Athena Spark 3.5 does not support in-console notebooks or calculation APIs; workgroups cannot be upgraded from PySpark engine version 3.",
+        "No Athena for Apache Spark documentation was found for Structured Streaming, Spark Connect artifact/checkpoint/catalog APIs, or Spark 4.x features."
+      ]
+    }
+  ]
+}

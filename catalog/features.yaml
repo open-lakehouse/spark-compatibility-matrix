@@ -1,0 +1,1388 @@
+# Headline features of Apache Spark.
+#
+# This file names features and says how to recognise each one in Spark's source tree. It never says which
+# release a feature arrived in: the build evaluates every `evidence` rule against every release tag and
+# computes `since` from the tags. A rule that matches nothing at the newest tag fails the build.
+#
+# Evidence rule kinds (all patterns are Python regular expressions):
+#   file:     a path in the tree matches            {file: "sql/pipelines/"}
+#   grep:     a file's content matches              {grep: "class RealTimeTrigger", in: "Triggers.scala$"}
+#   config:   a public config key exists            {config: "spark.sql.streaming.realTimeMode.minBatchDuration"}
+#   function: a built-in SQL function exists        {function: "parse_json"}
+#   syntax:   a parser label or rule exists         {syntax: "createMetricView"}
+#   connect:  a Connect RPC / plan node exists      {connect: "Command.pipeline_command"}
+#   pyspark:  a PySpark API exists                  {pyspark: "DataFrame.mergeInto"}
+#   source:   a data source short name exists       {source: "xml"}
+#   docs:     a docs page exists                    {docs: "streaming/real-time-mode.md"}
+# A feature is present in a release when every rule marked `required: true` matches (by default the first
+# rule is required and the rest are supporting evidence shown on the site).
+
+categories:
+  connect: {title: Spark Connect, blurb: "The client/server protocol: thin clients in any language talk gRPC to a Spark server."}
+  streaming: {title: Structured Streaming, blurb: "Incremental processing, state, triggers and the real-time mode."}
+  pipelines: {title: Declarative Pipelines, blurb: "Spark Declarative Pipelines (SDP): datasets and flows declared in SQL or Python, run as a graph."}
+  sql: {title: SQL language, blurb: "Statements, clauses and SQL semantics."}
+  types: {title: Data types, blurb: "Types beyond the classics: variant, time, geospatial, collated strings."}
+  semantics: {title: Semantic layer, blurb: "Metric views and other ways to define business logic once."}
+  python: {title: PySpark, blurb: "Python DataFrame APIs, Arrow interchange and Python-defined data sources."}
+  udf: {title: UDFs and UDTFs, blurb: "User-defined functions in Python, Scala and SQL: scalar, aggregate and table functions, and how they run."}
+  sources: {title: Data sources, blurb: "Formats and connectors that ship with Spark."}
+  execution: {title: Execution and performance, blurb: "How queries run: adaptive execution, caching, scheduling."}
+  ops: {title: Operations, blurb: "Logging, UI, deployment and the runtime platform."}
+  ml: {title: Machine learning, blurb: "Spark ML, including ML over Spark Connect."}
+  platform: {title: Platform capabilities, blurb: "What the vendor adds around Spark: table formats, native engines, GPUs. Vendor-documented only."}
+
+features:
+
+  # ---------------------------------------------------------------- Spark Connect
+  - id: spark-connect
+    title: Spark Connect server
+    category: connect
+    summary: Decoupled client/server architecture. Clients send unresolved logical plans over gRPC; the server runs them.
+    docs: spark-connect-overview.md
+    evidence:
+      - {connect: "rpc:ExecutePlan"}
+      - {grep: "class SparkConnectService", in: "SparkConnectService.scala$"}
+
+  - id: spark-connect-python
+    title: PySpark Connect client
+    category: connect
+    summary: "SparkSession.builder.remote(\"sc://...\") gives a PySpark session backed by a remote Connect server."
+    docs: spark-connect-overview.md
+    evidence:
+      - {file: "python/pyspark/sql/connect/session.py$"}
+
+  - id: spark-connect-scala
+    title: Scala Connect client
+    category: connect
+    summary: A JVM client (spark-connect-client-jvm) for running Scala/Java DataFrame code against a Connect server.
+    docs: app-dev-spark-connect.md
+    evidence:
+      - {file: "connect/client/jvm/pom.xml$"}
+
+  - id: pyspark-client
+    title: Pure-Python client package (pyspark-client)
+    category: connect
+    summary: A pip package with only the Connect client, no JVM, for lightweight apps and notebooks.
+    docs: spark-connect-overview.md
+    evidence:
+      - {file: "python/packaging/client/setup.py$"}
+
+  - id: connect-reattach
+    title: Reattachable execution
+    category: connect
+    summary: A client can reattach to a running query's result stream after a dropped connection (ReattachExecute / ReleaseExecute).
+    evidence:
+      - {connect: "rpc:ReattachExecute"}
+      - {connect: "rpc:ReleaseExecute"}
+
+  - id: connect-artifacts
+    title: Artifact upload
+    category: connect
+    summary: Clients upload jars, Python files and archives to the server session (AddArtifacts RPC, SparkSession.addArtifacts).
+    evidence:
+      - {connect: "rpc:AddArtifacts"}
+      - {pyspark: "SparkSession.addArtifacts"}
+
+  - id: connect-session-mgmt
+    title: Session release and cloning
+    category: connect
+    summary: Explicitly release a server session (ReleaseSession) and clone one (CloneSession).
+    evidence:
+      - {connect: "rpc:ReleaseSession"}
+      - {connect: "rpc:CloneSession", required: false}
+
+  - id: connect-error-details
+    title: Rich error details
+    category: connect
+    summary: Server-side exceptions with error class, SQLSTATE, stack traces and causes fetched on demand (FetchErrorDetails).
+    evidence:
+      - {connect: "rpc:FetchErrorDetails"}
+
+  - id: connect-streaming
+    title: Streaming over Connect
+    category: connect
+    summary: Start and manage streaming queries, and receive StreamingQueryListener events, from a Connect client.
+    evidence:
+      - {connect: "Command.write_stream_operation_start"}
+      - {connect: "Command.streaming_query_listener_bus_command", required: false}
+
+  - id: connect-ml
+    title: Spark ML over Connect
+    category: ml
+    summary: Fit, evaluate, save and load pyspark.ml models through a Connect session (MlCommand).
+    evidence:
+      - {connect: "Command.ml_command"}
+      - {file: "sql/connect/common/src/main/protobuf/spark/connect/ml.proto$"}
+
+  - id: connect-merge-into
+    title: MERGE INTO from the DataFrame API over Connect
+    category: connect
+    summary: DataFrame.mergeInto(...) builds a MERGE that runs over Connect (MergeIntoTableCommand).
+    evidence:
+      - {connect: "Command.merge_into_table_command"}
+
+  - id: connect-checkpoint
+    title: checkpoint() and localCheckpoint() over Connect
+    category: connect
+    summary: Save a DataFrame's results as a checkpoint from a Connect client to shorten its lineage (CheckpointCommand).
+    evidence:
+      - {connect: "Command.checkpoint_command"}
+
+  - id: connect-status-rpc
+    title: Operation status RPC
+    category: connect
+    summary: Ask the server for the status of operations in a session (GetStatus RPC).
+    evidence:
+      - {connect: "rpc:GetStatus"}
+
+  - id: connect-execute-external
+    title: Execute external commands
+    category: connect
+    summary: Run a command on an external system (for example a JDBC statement) through the server (ExecuteExternalCommand).
+    evidence:
+      - {connect: "Command.execute_external_command"}
+
+  - id: connect-plugins
+    title: Server plugins
+    category: connect
+    summary: Extend the protocol with your own relations, expressions and commands (RelationPlugin, ExpressionPlugin, CommandPlugin).
+    evidence:
+      - {grep: "(trait|interface) RelationPlugin", in: "connect/plugin/RelationPlugin\\.(scala|java)$"}
+
+  - id: connect-jdbc
+    title: JDBC driver for Spark Connect
+    category: connect
+    summary: A JDBC driver that speaks the Connect protocol, so BI tools and JDBC apps can query a Connect server.
+    evidence:
+      - {file: "sql/connect/client/jdbc/"}
+
+  - id: connect-plan-compression
+    title: Compressed plans
+    category: connect
+    summary: The client compresses large protobuf plans (zstd) before it sends them, so big queries and local data fit in the gRPC limits.
+    evidence:
+      - {grep: "planCompression", in: "^sql/connect/common/src/main/"}
+
+  - id: connect-chunked-results
+    title: Chunked Arrow results
+    category: connect
+    summary: The server sends large batches of query results in smaller Arrow chunks to stay within the message size limit.
+    evidence:
+      - {grep: "resultChunking", in: "^sql/connect/"}
+
+  - id: connect-transform-with-state
+    title: transformWithState over Connect
+    category: connect
+    summary: Run the transformWithState stateful operator from a Connect client.
+    evidence:
+      - {grep: "TransformWithStateInfo", in: "protobuf/spark/connect/relations.proto$"}
+
+  - id: connect-catalog-parity
+    title: Full Catalog API over Connect
+    category: connect
+    summary: spark.catalog gains create/drop database, drop table and view, truncate, analyze and partition listing, matching the DDL commands.
+    evidence:
+      - {connect: "Catalog.create_database"}
+      - {connect: "Catalog.drop_table"}
+
+  - id: connect-history-server
+    title: Connect tab in the History Server
+    category: connect
+    summary: The Spark Connect sessions and operations tab also shows for finished applications in the Spark History Server.
+    evidence:
+      - {grep: "SparkConnectServerHistoryServerPlugin", in: "META-INF/services/org.apache.spark.status.AppHistoryServerPlugin$"}
+
+  - id: connect-rest-api
+    title: REST API for sessions and operations
+    category: connect
+    summary: List and inspect Connect sessions and their operations through the Spark REST API.
+    evidence:
+      - {file: "sql/connect/server/src/main/scala/org/apache/spark/status/api/v1/connect/ConnectResource.scala$"}
+
+  - id: connect-local-reuse
+    title: Reusable local Connect server
+    category: connect
+    summary: Local PySpark can keep one Spark Connect server alive across runs (SPARK_LOCAL_CONNECT_REUSE=1) for faster startup.
+    evidence:
+      - {grep: "SPARK_LOCAL_CONNECT_REUSE", in: "^python/pyspark/"}
+
+  # ---------------------------------------------------------------- Streaming
+  - id: real-time-mode
+    title: Real-time mode
+    category: streaming
+    summary: A trigger that runs long-lived batches so records flow through with millisecond-level latency, using the same Structured Streaming APIs.
+    docs: streaming/real-time-mode.md
+    evidence:
+      - {grep: "RealTimeTrigger", in: "streaming/Trigger.java$"}
+      - {config: "spark.sql.streaming.realTimeMode.minBatchDuration"}
+
+  - id: real-time-mode-stateful
+    title: Stateful real-time mode
+    category: streaming
+    summary: Streaming aggregation, dropDuplicates and transformWithState under the real-time trigger.
+    docs: streaming/real-time-mode.md
+    evidence:
+      - {config: "spark.sql.streaming.realTimeMode.transformWithState.ttlEvictionIntervalMs"}
+
+  - id: transform-with-state
+    title: transformWithState (Scala/Java)
+    category: streaming
+    summary: The arbitrary stateful operator with composite state types (value, list, map), timers, TTL and schema evolution.
+    docs: streaming/structured-streaming-transform-with-state.md
+    evidence:
+      - {grep: "def transformWithState\\[", in: "KeyValueGroupedDataset.scala$"}
+
+  - id: transform-with-state-python
+    title: transformWithState in Python
+    category: streaming
+    summary: transformWithStateInPandas and the row-based transformWithState for PySpark.
+    docs: streaming/structured-streaming-transform-with-state.md
+    evidence:
+      - {grep: "def transformWithStateInPandas", in: "python/pyspark/sql/pandas/group_ops.py$"}
+      - {grep: "def transformWithState\\(", in: "python/pyspark/sql/pandas/group_ops.py$", required: false}
+
+  - id: state-data-source
+    title: State data source (read state as a table)
+    category: streaming
+    summary: Read a streaming query's state store from its checkpoint with spark.read.format("statestore").
+    docs: streaming/structured-streaming-state-data-source.md
+    evidence:
+      - {source: "statestore"}
+
+  - id: python-streaming-source
+    title: Python streaming data sources
+    category: streaming
+    summary: Write streaming readers and writers in Python (DataSourceStreamReader / DataSourceStreamWriter).
+    evidence:
+      - {grep: "class DataSourceStreamReader", in: "python/pyspark/sql/datasource.py$"}
+
+  - id: rocksdb-changelog
+    title: RocksDB changelog checkpointing
+    category: streaming
+    summary: Checkpoint state store changes as a changelog instead of full snapshots.
+    evidence:
+      - {grep: "changelogCheckpointing", in: "execution/streaming/state/RocksDB(Conf)?\\.scala$|execution/streaming/state/RocksDBStateStoreProvider\\.scala$"}
+
+  - id: async-progress-tracking
+    title: Async progress tracking
+    category: streaming
+    summary: Write offset and commit logs asynchronously to cut per-batch latency.
+    evidence:
+      - {grep: "asyncProgressTrackingEnabled", in: "AsyncProgressTrackingMicroBatchExecution.scala$"}
+
+  - id: drop-duplicates-within-watermark
+    title: dropDuplicatesWithinWatermark
+    category: streaming
+    summary: Deduplicate events whose duplicates arrive within the watermark delay, even with differing event times.
+    evidence:
+      - {pyspark: "DataFrame.dropDuplicatesWithinWatermark"}
+
+  - id: multiple-stateful-operators
+    title: Chained stateful operators
+    category: streaming
+    summary: Multiple stateful operators in one query (for example aggregation after a stream-stream join) with correct watermark propagation.
+    evidence:
+      - {config: "spark.sql.streaming.statefulOperator.allowMultiple"}
+
+  - id: streaming-listener-python
+    title: StreamingQueryListener in Python
+    category: streaming
+    summary: Implement StreamingQueryListener in Python.
+    evidence:
+      - {grep: "class StreamingQueryListener", in: "python/pyspark/sql/streaming/listener.py$"}
+
+  - id: real-time-mode-python
+    title: Real-time mode in PySpark
+    category: streaming
+    summary: The real-time trigger is available from the Python DataStreamWriter.
+    docs: streaming/real-time-mode.md
+    evidence:
+      - {grep: "realTime", in: "^python/pyspark/sql/streaming/readwriter.py$"}
+
+  - id: streaming-source-naming
+    title: Named streaming sources
+    category: streaming
+    summary: Give a streaming source a stable name (DataStreamReader.name(), IDENTIFIED BY in SQL) so you can add, remove or reorder sources without a new checkpoint.
+    evidence:
+      - {pyspark: "DataStreamReader.name"}
+      - {syntax: "rule:identifiedByClause"}
+
+  - id: python-streaming-admission-control
+    title: Rate limits for Python streaming sources
+    category: streaming
+    summary: Python streaming readers can declare read limits (admission control) and support Trigger.AvailableNow.
+    evidence:
+      - {grep: "ReadLimit", in: "^python/pyspark/sql/datasource.py$"}
+
+  - id: state-store-auto-repair
+    title: Automatic state store snapshot repair
+    category: streaming
+    summary: When a state store snapshot is corrupt, Spark rebuilds it from older snapshots and changelogs instead of failing the query.
+    evidence:
+      - {config: "spark.sql.streaming.stateStore.autoSnapshotRepair.enabled"}
+
+  - id: state-store-row-checksum
+    title: State store row checksums
+    category: streaming
+    summary: Optional per-row checksums in the state store detect corrupted state.
+    evidence:
+      - {config: "spark.sql.streaming.stateStore.rowChecksum.enabled"}
+
+  # ---------------------------------------------------------------- Declarative Pipelines
+  - id: declarative-pipelines
+    title: Spark Declarative Pipelines (SDP)
+    category: pipelines
+    summary: Declare streaming tables, materialized views and flows; Spark resolves the dependency graph and runs it.
+    docs: declarative-pipelines-programming-guide.md
+    evidence:
+      - {file: "^sql/pipelines/"}
+      - {connect: "Command.pipeline_command"}
+
+  - id: pipelines-cli
+    title: spark-pipelines CLI
+    category: pipelines
+    summary: "spark-pipelines init / run / dry-run for a pipeline project defined by a spec file."
+    docs: declarative-pipelines-programming-guide.md
+    evidence:
+      - {file: "^bin/spark-pipelines$"}
+
+  - id: pipelines-python
+    title: Pipelines Python API
+    category: pipelines
+    summary: Use Python decorators in pyspark.pipelines to define materialized views, tables and append flows (@dp.materialized_view, @dp.table, @dp.append_flow).
+    docs: declarative-pipelines-programming-guide.md
+    evidence:
+      - {file: "^python/pyspark/pipelines/__init__.py$"}
+
+  - id: pipelines-sql
+    title: Pipelines SQL (materialized views, streaming tables, flows)
+    category: pipelines
+    summary: Use SQL in a pipeline to define materialized views, streaming tables and flows that insert rows into tables (CREATE MATERIALIZED VIEW, CREATE STREAMING TABLE, CREATE FLOW ... AS INSERT INTO).
+    docs: declarative-pipelines-programming-guide.md
+    evidence:
+      - {syntax: "createPipelineDataset"}
+      - {syntax: "createPipelineInsertIntoFlow"}
+
+  - id: pipelines-append-flow
+    title: Append flows
+    category: pipelines
+    summary: "@dp.append_flow adds extra streaming flows that append into one target table, for example to merge several sources."
+    docs: declarative-pipelines-programming-guide.md
+    evidence:
+      - {grep: "(?m)^def append_flow", in: "^python/pyspark/pipelines/api.py$"}
+
+  - id: pipelines-sinks
+    title: Sinks
+    category: pipelines
+    summary: dp.create_sink declares an external sink (a format plus options) that flows can write to, outside the catalog.
+    docs: declarative-pipelines-programming-guide.md
+    evidence:
+      - {grep: "(?m)^def create_sink", in: "^python/pyspark/pipelines/api.py$"}
+
+  - id: pipelines-temporary-views
+    title: Temporary views
+    category: pipelines
+    summary: "@dp.temporary_view defines an intermediate dataset that exists only while the pipeline runs and is not published."
+    docs: declarative-pipelines-programming-guide.md
+    evidence:
+      - {grep: "(?m)^def temporary_view", in: "^python/pyspark/pipelines/api.py$"}
+
+  - id: pipelines-dry-run
+    title: Dry run
+    category: pipelines
+    summary: spark-pipelines dry-run resolves and validates the whole dataflow graph without writing any data.
+    docs: declarative-pipelines-programming-guide.md
+    evidence:
+      - {grep: "\"dry-run\"", in: "^python/pyspark/pipelines/cli.py$"}
+
+  - id: pipelines-init
+    title: Project scaffolding (spark-pipelines init)
+    category: pipelines
+    summary: spark-pipelines init creates a sample project with a pipeline spec, a storage directory and example Python and SQL definitions.
+    docs: declarative-pipelines-programming-guide.md
+    evidence:
+      - {file: "^python/pyspark/pipelines/init_cli.py$"}
+
+  - id: pipelines-selective-refresh
+    title: Full and selective refresh
+    category: pipelines
+    summary: "spark-pipelines run --refresh, --full-refresh and --full-refresh-all pick which datasets to update or recompute from scratch."
+    docs: declarative-pipelines-programming-guide.md
+    evidence:
+      - {grep: "--full-refresh", in: "^python/pyspark/pipelines/cli.py$"}
+
+  - id: pipelines-events
+    title: Pipeline progress events
+    category: pipelines
+    summary: The server streams pipeline and flow progress events back to the client while a run executes.
+    evidence:
+      - {connect: "ExecutePlanResponse.pipeline_event_result"}
+
+  - id: pipelines-auto-cdc
+    title: Auto CDC flows (SCD Type 1)
+    category: pipelines
+    summary: dp.create_auto_cdc_flow applies a change data feed to a target table by key and sequence column, with deletes, as SCD Type 1 upserts.
+    docs: declarative-pipelines-programming-guide.md
+    evidence:
+      - {grep: "(?m)^def create_auto_cdc_flow", in: "^python/pyspark/pipelines/api.py$"}
+      - {file: "sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/autocdc/Scd1BatchProcessor.scala$", required: false}
+
+  - id: pipelines-auto-cdc-sql
+    title: Auto CDC in SQL
+    category: pipelines
+    summary: CREATE FLOW ... AS AUTO CDC INTO declares the same change-data flow in SQL, with KEYS, SEQUENCE BY and APPLY AS DELETE WHEN clauses.
+    docs: declarative-pipelines-programming-guide.md
+    evidence:
+      - {syntax: "createFlowAutoCdc"}
+
+  - id: pipelines-scd2
+    title: Auto CDC with SCD Type 2 history
+    category: pipelines
+    summary: "Auto CDC keeps every version of a row with __START_AT and __END_AT bounds (stored_as_scd_type=2, STORED AS SCD TYPE 2, TRACK HISTORY ON)."
+    docs: declarative-pipelines-programming-guide.md
+    evidence:
+      - {grep: "track_history_column_list", in: "^python/pyspark/pipelines/api.py$"}
+      - {file: "sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/autocdc/Scd2BatchProcessor.scala$"}
+      - {syntax: "rule:autoCdcTrackHistoryClause", required: false}
+
+  # ---------------------------------------------------------------- SQL language
+  - id: ansi-default
+    title: ANSI SQL mode on by default
+    category: sql
+    summary: spark.sql.ansi.enabled defaults to true, so invalid casts, overflow and bad inputs raise errors instead of returning NULL.
+    docs: sql-ref-ansi-compliance.md
+    evidence:
+      - {grep: "ANSI_ENABLED = buildConf[\\s\\S]{0,1200}?createWithDefault\\(!sys\\.env", in: "/SQLConf.scala$"}
+
+  - id: sql-scripting
+    title: SQL scripting
+    category: sql
+    summary: BEGIN ... END compound statements with variables, IF, CASE, WHILE, LOOP, FOR, REPEAT, LEAVE, ITERATE and handlers.
+    docs: sql-ref-scripting.md
+    evidence:
+      - {syntax: "rule:compoundBody"}
+      - {grep: "class SqlScriptingInterpreter", in: "SqlScriptingInterpreter.scala$"}
+
+  - id: sql-cursors
+    title: Cursors in SQL scripts
+    category: sql
+    summary: Open a query result and fetch its rows one at a time inside a SQL script (DECLARE ... CURSOR, OPEN, FETCH, CLOSE).
+    docs: control-flow/fetch-stmt.md
+    evidence:
+      - {syntax: "declareCursorStatement"}
+
+  - id: pipe-syntax
+    title: SQL pipe syntax
+    category: sql
+    summary: "FROM t |> WHERE ... |> AGGREGATE ... : write queries as a top-down chain of operators."
+    docs: sql-pipe-syntax.md
+    evidence:
+      - {syntax: "rule:operatorPipeRightSide"}
+
+  - id: session-variables
+    title: Session variables
+    category: sql
+    summary: Create, set and drop temporary variables in a SQL session (DECLARE VARIABLE, SET VAR, DROP TEMPORARY VARIABLE).
+    docs: sql-ref-syntax-ddl-declare-variable.md
+    evidence:
+      - {syntax: "createVariable"}
+
+  - id: execute-immediate
+    title: EXECUTE IMMEDIATE
+    category: sql
+    summary: Run a SQL string built at runtime, with parameter markers and INTO.
+    docs: sql-ref-syntax-aux-exec-imm.md
+    evidence:
+      - {syntax: "visitExecuteImmediate"}
+
+  - id: identifier-clause
+    title: IDENTIFIER clause
+    category: sql
+    summary: IDENTIFIER(:param) turns a string into a table, column or function name, safely.
+    docs: sql-ref-identifier-clause.md
+    evidence:
+      - {syntax: "rule:identifierReference"}
+
+  - id: parameter-markers
+    title: Parameterized queries
+    category: sql
+    summary: Pass values into a SQL query with named (:name) or positional (?) placeholders in spark.sql(query, args).
+    docs: sql-ref-parameter-markers.md
+    evidence:
+      - {grep: "#(named)?[pP]arameterLiteral", in: "SqlBaseParser.g4$"}
+
+  - id: named-arguments
+    title: Named function arguments
+    category: sql
+    summary: "Call functions with name => value arguments."
+    docs: sql-ref-function-invocation.md
+    evidence:
+      - {syntax: "rule:namedArgumentExpression"}
+
+  - id: stored-procedures
+    title: Stored procedures (CALL)
+    category: sql
+    summary: Run stored procedures from a catalog (CALL) and, starting in Spark 4.1, use SQL to list them or see their details (SHOW PROCEDURES, DESCRIBE PROCEDURE).
+    evidence:
+      - {syntax: "call"}
+
+  - id: merge-into
+    title: MERGE INTO
+    category: sql
+    summary: Row-level upserts with WHEN MATCHED / NOT MATCHED [BY SOURCE] clauses on DSv2 tables.
+    docs: sql-ref-syntax-dml-merge-into.md
+    evidence:
+      - {syntax: "mergeIntoTable"}
+
+  - id: merge-schema-evolution
+    title: MERGE WITH SCHEMA EVOLUTION
+    category: sql
+    summary: Let MERGE add new source columns to the target table.
+    docs: sql-ref-syntax-dml-merge-into.md
+    evidence:
+      - {grep: "MERGE \\(WITH SCHEMA EVOLUTION\\)", in: "SqlBaseParser.g4$"}
+
+  - id: recursive-cte
+    title: Recursive CTEs
+    category: sql
+    summary: WITH RECURSIVE for hierarchical and graph queries.
+    docs: sql-ref-syntax-qry-select-cte.md
+    evidence:
+      - {file: "sql/core/src/main/scala/org/apache/spark/sql/execution/UnionLoopExec.scala$"}
+      - {grep: "WITH RECURSIVE", in: "SqlBaseParser.g4$"}
+
+  - id: lateral-column-alias
+    title: Lateral column alias
+    category: sql
+    summary: Refer to an alias defined earlier in the same SELECT list.
+    evidence:
+      - {config: "spark.sql.lateralColumnAlias.enableImplicitResolution"}
+
+  - id: qualify
+    title: QUALIFY clause
+    category: sql
+    summary: Filter on window function results without a subquery.
+    docs: sql-ref-syntax-qry-select-qualify.md
+    evidence:
+      - {docs: "sql-ref-syntax-qry-select-qualify.md"}
+
+  - id: asof-join
+    title: ASOF JOIN
+    category: sql
+    summary: Match each row to the latest row on the other side at or before its time.
+    docs: sql-ref-syntax-qry-select-asof-join.md
+    evidence:
+      - {docs: "sql-ref-syntax-qry-select-asof-join.md"}
+
+  - id: json-table
+    title: JSON_TABLE
+    category: sql
+    summary: Turn JSON documents into rows and columns with a table-valued function.
+    docs: sql-ref-syntax-qry-select-json-table.md
+    evidence:
+      - {syntax: "jsonTableRelation"}
+
+  - id: unnest
+    title: ANSI UNNEST
+    category: sql
+    summary: Expand an array into one row per element with UNNEST in the FROM clause.
+    docs: sql-ref-syntax-qry-select-unnest.md
+    evidence:
+      - {syntax: "unnestTable"}
+
+  - id: table-constraints
+    title: Table constraints (PRIMARY KEY, FOREIGN KEY, CHECK, UNIQUE)
+    category: sql
+    summary: Declare constraints on DSv2 tables in CREATE and ALTER TABLE.
+    evidence:
+      - {syntax: "addTableConstraint"}
+
+  - id: cluster-by
+    title: CLUSTER BY on tables
+    category: sql
+    summary: Declare clustering columns for a table (CREATE TABLE ... CLUSTER BY, ALTER TABLE ... CLUSTER BY).
+    evidence:
+      - {syntax: "alterClusterBy"}
+
+  - id: time-travel
+    title: Time travel (VERSION/TIMESTAMP AS OF)
+    category: sql
+    summary: Query a table as of a version or timestamp on catalogs that support it.
+    evidence:
+      - {syntax: "rule:temporalClause"}
+
+  - id: describe-json
+    title: DESCRIBE ... AS JSON
+    category: sql
+    summary: Machine-readable table metadata from DESCRIBE TABLE EXTENDED ... AS JSON.
+    docs: sql-ref-syntax-aux-describe-table.md
+    evidence:
+      - {grep: "AS JSON|AS\\s+JSON", in: "SqlBaseParser.g4$"}
+
+  - id: changelog-tables
+    title: Change data feed reads (CHANGES clause)
+    category: sql
+    summary: Read the row-level changes of a table between versions from SQL.
+    evidence:
+      - {syntax: "changelogTableName"}
+
+  - id: sql-scripting-default
+    title: SQL scripting on by default
+    category: sql
+    summary: SQL scripting is generally available and spark.sql.scripting.enabled defaults to true, so BEGIN ... END blocks run without a flag.
+    docs: sql-ref-scripting.md
+    evidence:
+      - {grep: "\"spark.sql.scripting.enabled\"\\)(?:(?!createWithDefault)[\\s\\S]){0,2000}createWithDefault\\(true\\)", in: "/SQLConf.scala$"}
+
+  - id: variant-colon-syntax
+    title: Colon path syntax for VARIANT
+    category: sql
+    summary: "Read fields of a VARIANT or JSON value with col:path.to.field instead of a function call."
+    evidence:
+      - {syntax: "semiStructuredExtract"}
+
+  - id: schema-default-collation
+    title: Default collation for schemas
+    category: sql
+    summary: Set a default collation on a schema (ALTER SCHEMA ... DEFAULT COLLATION) that new tables and views inherit.
+    evidence:
+      - {syntax: "setNamespaceCollation"}
+
+  - id: sql-path
+    title: SQL PATH name resolution
+    category: sql
+    summary: SET PATH and CURRENT_PATH() control the schemas searched for unqualified functions, tables and variables.
+    docs: sql-ref-syntax-aux-conf-mgmt-set-path.md
+    evidence:
+      - {syntax: "setPath"}
+      - {function: "current_path"}
+
+  - id: nearest-by-join
+    title: NEAREST BY top-K join
+    category: sql
+    summary: "A join that keeps the K nearest rows on the other side by a distance or similarity expression (APPROX | EXACT NEAREST k BY ...), also in DataFrame.nearestByJoin."
+    evidence:
+      - {syntax: "rule:nearestByClause"}
+      - {pyspark: "DataFrame.nearestByJoin"}
+
+  - id: insert-replace-on-using
+    title: INSERT INTO ... REPLACE ON / USING
+    category: sql
+    summary: Replace the target rows that match a condition (REPLACE ON) or a key list (REPLACE USING) and insert the new rows in one statement.
+    evidence:
+      - {syntax: "insertIntoReplaceUsing"}
+      - {syntax: "insertIntoReplaceBooleanCond"}
+
+  - id: insert-schema-evolution
+    title: INSERT WITH SCHEMA EVOLUTION
+    category: sql
+    summary: Let INSERT add new source columns to the target table, as MERGE WITH SCHEMA EVOLUTION already does.
+    evidence:
+      - {grep: "INSERT \\(WITH SCHEMA EVOLUTION\\)\\?", in: "SqlBaseParser.g4$"}
+
+  - id: tablesample-system
+    title: TABLESAMPLE SYSTEM
+    category: sql
+    summary: Block-level sampling (TABLESAMPLE SYSTEM) that data sources can push down, as an alternative to row-level BERNOULLI sampling.
+    evidence:
+      - {grep: "sampleType=\\(SYSTEM", in: "SqlBaseParser.g4$"}
+
+  - id: comment-on-column
+    title: COMMENT ON COLUMN
+    category: sql
+    summary: Set or change the comment of a table column with COMMENT ON COLUMN.
+    docs: sql-ref-syntax-ddl-comment.md
+    evidence:
+      - {syntax: "commentColumn"}
+
+  - id: time-travel-at-syntax
+    title: "@ time travel syntax"
+    category: sql
+    summary: "Query a table version or timestamp with table@v123 or table@<timestamp> (opt-in with spark.sql.timeTravel.atSyntax.enabled)."
+    evidence:
+      - {config: "spark.sql.timeTravel.atSyntax.enabled"}
+      - {syntax: "rule:temporalTableIdentifier"}
+
+  - id: bin-by
+    title: BIN BY relation operator
+    category: sql
+    summary: Split rows with a time or value range into fixed-width bins and distribute values across them (opt-in with spark.sql.binByRelationOperator.enabled).
+    evidence:
+      - {syntax: "rule:binByClause"}
+
+  - id: approx-top-k
+    title: approx_top_k
+    category: sql
+    summary: Approximate most-frequent values with mergeable accumulate and combine steps.
+    evidence:
+      - {function: "approx_top_k"}
+      - {function: "approx_top_k_combine"}
+
+  - id: theta-kll-sketches
+    title: Theta and KLL sketches
+    category: sql
+    summary: theta_sketch_agg for distinct counts with set operations, and kll_sketch_agg_* for mergeable quantiles.
+    docs: sql-ref-sketch-aggregates.md
+    evidence:
+      - {function: "theta_sketch_agg"}
+      - {function: "kll_sketch_agg_bigint"}
+
+  - id: tuple-sketches
+    title: Tuple sketches
+    category: sql
+    summary: tuple_sketch_agg_* sketches carry a summary value per key for approximate distinct counts with sums or other aggregates.
+    docs: sql-ref-sketch-aggregates.md
+    evidence:
+      - {function: "tuple_sketch_agg_double"}
+
+  - id: vector-functions
+    title: Vector similarity functions
+    category: sql
+    summary: vector_cosine_similarity, vector_l2_distance, vector_inner_product, vector_norm and vector aggregates on ARRAY<FLOAT> embeddings.
+    evidence:
+      - {function: "vector_cosine_similarity"}
+      - {function: "vector_l2_distance"}
+      - {pyspark: "pyspark.sql.functions.vector_cosine_similarity", required: false}
+
+  - id: time-bucket
+    title: time_bucket
+    category: sql
+    summary: Round timestamps down to fixed-width buckets (for example 15 minutes) aligned to an origin.
+    evidence:
+      - {function: "time_bucket"}
+
+  - id: counter-diff
+    title: counter_diff window function
+    category: sql
+    summary: Convert a cumulative counter time series to per-row deltas over an ordered window.
+    evidence:
+      - {function: "counter_diff"}
+
+  - id: jaro-winkler
+    title: jaro_winkler_similarity
+    category: sql
+    summary: String similarity score for fuzzy matching of names and other short strings.
+    evidence:
+      - {function: "jaro_winkler_similarity"}
+
+  - id: collect-union
+    title: collect_union
+    category: sql
+    summary: Aggregate that merges arrays from many rows into one array of distinct elements.
+    evidence:
+      - {function: "collect_union"}
+
+  # ---------------------------------------------------------------- Types
+  - id: variant
+    title: VARIANT type
+    category: types
+    summary: A binary semi-structured type with parse_json, variant_get and path extraction, faster than JSON strings.
+    docs: sql-ref-datatypes.md
+    evidence:
+      - {function: "parse_json"}
+      - {grep: "class VariantType", in: "types/VariantType.scala$"}
+
+  - id: variant-shredding
+    title: Variant shredding in Parquet
+    category: types
+    summary: Store commonly used variant fields as typed Parquet columns for column pruning and stats.
+    evidence:
+      - {config: "spark.sql.variant.writeShredding.enabled"}
+
+  - id: variant-transform
+    title: VARIANT transformation functions
+    category: types
+    summary: variant_set, variant_insert, variant_delete and friends to edit variant values in place.
+    evidence:
+      - {function: "variant_set"}
+
+  - id: collations
+    title: Collations
+    category: types
+    summary: Collated strings (UTF8_LCASE, ICU locales, accent/case insensitivity) in comparisons, sorting and functions.
+    evidence:
+      - {function: "collation"}
+      - {syntax: "showCollations", required: false}
+
+  - id: time-type
+    title: TIME type
+    category: types
+    summary: A time-of-day type without a date, with literals, casts and functions.
+    docs: sql-ref-datatypes.md
+    evidence:
+      - {grep: "class TimeType", in: "types/TimeType.scala$"}
+
+  - id: geospatial
+    title: GEOMETRY and GEOGRAPHY types
+    category: types
+    summary: Store shapes and locations using Spark's native types and work with them using ST_ functions.
+    docs: sql-ref-geospatial-types.md
+    evidence:
+      - {grep: "class GeometryType", in: "types/GeometryType.scala$"}
+
+  - id: timestamp-ntz
+    title: TIMESTAMP_NTZ
+    category: types
+    summary: Timestamp without time zone.
+    docs: sql-ref-datatypes.md
+    evidence:
+      - {grep: "TIMESTAMP_NTZ", in: "^docs/sql-ref-datatypes.md$"}
+      - {grep: "class TimestampNTZType", in: "types/TimestampNTZType.scala$"}
+
+  - id: timestamp-nanos
+    title: Nanosecond timestamps
+    category: types
+    summary: TIMESTAMP_NTZ(p) / TIMESTAMP_LTZ(p) with up to nanosecond precision (preview).
+    evidence:
+      - {file: "common/unsafe/src/main/java/org/apache/spark/unsafe/types/TimestampNanosVal.java$"}
+
+  - id: sketches
+    title: Sketch aggregates (HLL, Theta, KLL)
+    category: types
+    summary: Mergeable approximate-count and quantile sketches as SQL aggregates.
+    docs: sql-ref-sketch-aggregates.md
+    evidence:
+      - {function: "hll_sketch_agg"}
+      - {function: "theta_sketch_agg", required: false}
+
+  - id: geospatial-default
+    title: Geospatial types on by default
+    category: types
+    summary: spark.sql.geospatial.enabled defaults to true, so GEOMETRY, GEOGRAPHY and ST_ functions work without a flag, with Parquet read and write.
+    docs: sql-ref-geospatial-types.md
+    evidence:
+      - {grep: "\"spark.sql.geospatial.enabled\"\\)(?:(?!createWithDefault)[\\s\\S]){0,2000}createWithDefault\\(true\\)", in: "/SQLConf.scala$"}
+
+  - id: time-nanos
+    title: Nanosecond TIME precision
+    category: types
+    summary: TIME(p) accepts a precision up to 9 digits, so time-of-day values can hold nanoseconds.
+    evidence:
+      - {grep: "MAX_PRECISION\\s*:\\s*Int\\s*=\\s*(9|NANOS_PRECISION)", in: "types/TimeType.scala$"}
+
+  # ---------------------------------------------------------------- Semantic layer
+  - id: metric-views
+    title: Metric views
+    category: semantics
+    summary: CREATE VIEW ... WITH METRICS defined in YAML (dimensions, measures); query measures with MEASURE().
+    evidence:
+      - {syntax: "createMetricView"}
+
+  # ---------------------------------------------------------------- PySpark
+  - id: python-data-source
+    title: Python data source API
+    category: python
+    summary: Write batch readers and writers for any system in pure Python (pyspark.sql.datasource).
+    evidence:
+      - {file: "^python/pyspark/sql/datasource.py$"}
+
+  - id: to-arrow
+    title: DataFrame.toArrow
+    category: python
+    summary: Collect a DataFrame straight into a pyarrow Table.
+    evidence:
+      - {pyspark: "DataFrame.toArrow"}
+
+  - id: dataframe-plot
+    title: Native DataFrame plotting
+    category: python
+    summary: "df.plot.line/bar/scatter/... on a PySpark DataFrame, backed by Plotly."
+    evidence:
+      - {file: "^python/pyspark/sql/plot/"}
+
+  - id: pandas-api
+    title: Pandas API on Spark
+    category: python
+    summary: The pandas API (pyspark.pandas) on distributed DataFrames.
+    evidence:
+      - {file: "^python/pyspark/pandas/__init__.py$"}
+
+  - id: dataframe-merge-into
+    title: DataFrame.mergeInto
+    category: python
+    summary: Build a MERGE from the DataFrame API.
+    evidence:
+      - {pyspark: "DataFrame.mergeInto"}
+
+  - id: lateral-join-api
+    title: DataFrame.lateralJoin
+    category: python
+    summary: Join each row of a DataFrame to the results of a query that can use values from that row (using lateralJoin in the DataFrame API).
+    evidence:
+      - {pyspark: "DataFrame.lateralJoin"}
+
+  - id: python-ds-filter-pushdown
+    title: Filter pushdown for Python data sources
+    category: python
+    summary: A Python DataSourceReader can accept filters (pushFilters) so the source skips data before it reaches Spark.
+    evidence:
+      - {grep: "def pushFilters", in: "^python/pyspark/sql/datasource.py$"}
+
+  - id: cdc-dataframe-api
+    title: Change data feed reads from the DataFrame API
+    category: python
+    summary: spark.read.changes() and spark.readStream.changes() read a table's row-level changes in batch or streaming, also over Connect.
+    evidence:
+      - {pyspark: "DataFrameReader.changes"}
+      - {pyspark: "DataStreamReader.changes"}
+      - {connect: "Relation.relation_changes", required: false}
+
+  - id: zip-with-index
+    title: DataFrame.zipWithIndex
+    category: python
+    summary: Add a consecutive row index column without dropping to the RDD API, also over Connect.
+    evidence:
+      - {pyspark: "DataFrame.zipWithIndex"}
+
+  - id: pycapsule
+    title: Arrow PyCapsule interface
+    category: python
+    summary: DataFrames export the Arrow C stream interface (__arrow_c_stream__), so libraries that accept Arrow PyCapsule streams can read them without a pandas copy.
+    evidence:
+      - {grep: "__arrow_c_stream__", in: "^python/pyspark/sql/"}
+
+  - id: dataframe-zip
+    title: DataFrame.zip
+    category: python
+    summary: Put the columns of two DataFrames derived from the same source side by side, row-aligned, without a join, also over Connect.
+    evidence:
+      - {pyspark: "DataFrame.zip"}
+      - {connect: "Relation.zip"}
+
+  # ---------------------------------------------------------------- UDFs and UDTFs
+  - id: pandas-udf
+    title: pandas UDFs
+    category: udf
+    summary: "@pandas_udf: vectorized Python UDFs that receive and return pandas Series or DataFrames, exchanged with the JVM through Arrow."
+    docs: sql-pyspark-pandas-with-arrow.md
+    evidence:
+      - {grep: "(?m)^def pandas_udf", in: "python/pyspark/sql/pandas/functions.py$"}
+
+  - id: pandas-udf-type-hints
+    title: Type hints select the pandas UDF kind
+    category: udf
+    summary: Python type hints (pd.Series -> pd.Series, Iterator[...], -> scalar) decide whether a pandas UDF is scalar, iterator or aggregate.
+    docs: sql-pyspark-pandas-with-arrow.md
+    evidence:
+      - {grep: "def infer_eval_type", in: "python/pyspark/sql/pandas/typehints.py$"}
+
+  - id: map-apply-in-pandas
+    title: applyInPandas / mapInPandas
+    category: udf
+    summary: Run a Python function over each group (applyInPandas, cogroup) or each partition (mapInPandas) as pandas DataFrames.
+    docs: sql-pyspark-pandas-with-arrow.md
+    evidence:
+      - {grep: "def applyInPandas", in: "python/pyspark/sql/pandas/group_ops.py$"}
+      - {grep: "def mapInPandas", in: "python/pyspark/sql/pandas/map_ops.py$"}
+
+  - id: scala-udaf-aggregator
+    title: Typed Scala/Java UDAFs (Aggregator)
+    category: udf
+    summary: functions.udaf(aggregator) turns a typed Aggregator into an untyped aggregate function you can register and call from SQL.
+    docs: sql-ref-functions-udf-aggregate.md
+    evidence:
+      - {grep: "def udaf\\[", in: "src/main/scala/org/apache/spark/sql/functions.scala$"}
+
+  - id: connect-python-udf
+    title: Python UDFs over Connect
+    category: udf
+    summary: Register and run Python UDFs from a Connect client (CommonInlineUserDefinedFunction with a Python payload).
+    evidence:
+      - {connect: "Command.register_function"}
+
+  - id: arrow-optimized-udf
+    title: Arrow-optimized Python UDFs
+    category: udf
+    summary: Regular Python UDFs serialised with Arrow (useArrow=True) for much faster (de)serialisation.
+    evidence:
+      - {grep: "useArrow", in: "^python/pyspark/sql/udf.py$"}
+      - {config: "spark.sql.execution.pythonUDF.arrow.enabled"}
+
+  - id: python-udf-memory-profiler
+    title: Python UDF memory profiler
+    category: udf
+    summary: Line-by-line memory profiles of Python UDFs on executors, with the memory_profiler package.
+    evidence:
+      - {grep: "memory_profiler", in: "^python/pyspark/profiler.py$|^python/pyspark/sql/profiler.py$"}
+
+  - id: python-udtf
+    title: Python UDTFs
+    category: udf
+    summary: Python user-defined table functions that return many rows per input, with polymorphic analyze().
+    docs: sql-ref-functions-udf-scalar.md
+    evidence:
+      - {pyspark: "pyspark.sql.functions.udtf"}
+
+  - id: connect-udtf
+    title: Python UDTFs over Connect
+    category: udf
+    summary: Register Python user-defined table functions from a Connect client.
+    evidence:
+      - {connect: "Command.register_table_function"}
+
+  - id: sql-udf
+    title: SQL user-defined functions
+    category: udf
+    summary: Use CREATE FUNCTION to define a SQL function that returns a single value or a table (scalar and table SQL UDFs). Use RETURN with a query or, for scalar functions, an expression.
+    docs: sql-ref-syntax-ddl-create-sql-function.md
+    evidence:
+      - {syntax: "createUserDefinedFunction"}
+
+  - id: python-udtf-analyze
+    title: Polymorphic Python UDTFs (analyze)
+    category: udf
+    summary: A UDTF's static analyze() method sees the arguments at planning time and returns the output schema, partitioning and ordering.
+    evidence:
+      - {grep: "class AnalyzeArgument", in: "^python/pyspark/sql/udtf.py$"}
+
+  - id: udtf-table-arguments
+    title: TABLE arguments with PARTITION BY
+    category: udf
+    summary: Pass a whole table to a table function, partitioned and ordered (TABLE(t) PARTITION BY ... ORDER BY ... or WITH SINGLE PARTITION).
+    evidence:
+      - {syntax: "rule:tableArgumentPartitioning"}
+
+  - id: apply-in-arrow
+    title: applyInArrow / mapInArrow
+    category: udf
+    summary: Run a Python function on each group or partition of data using PyArrow batches.
+    evidence:
+      - {grep: "def applyInArrow", in: "python/pyspark/sql/pandas/group_ops.py$"}
+
+  - id: python-udf-profiler
+    title: Unified Python profiler
+    category: udf
+    summary: Profile Python UDF performance and memory per session (spark.profile, spark.sql.pyspark.udf.profiler).
+    evidence:
+      - {config: "spark.sql.pyspark.udf.profiler"}
+
+  - id: arrow-udf
+    title: Arrow UDFs (pyarrow-native)
+    category: udf
+    summary: "@arrow_udf: UDFs that take and return pyarrow arrays directly, no pandas in between."
+    evidence:
+      - {grep: "def arrow_udf", in: "python/pyspark/sql/pandas/functions.py$"}
+
+  - id: arrow-udtf
+    title: Arrow UDTFs
+    category: udf
+    summary: "@arrow_udtf: table functions that receive pyarrow record batches or arrays and yield pyarrow tables or batches, without per-row conversion."
+    evidence:
+      - {grep: "def arrow_udtf", in: "^python/pyspark/sql/"}
+
+  - id: arrow-grouped-agg-udf
+    title: Arrow aggregate UDFs
+    category: udf
+    summary: "@arrow_udf aggregate functions reduce a group's pyarrow arrays to one value, usable in groupBy().agg()."
+    evidence:
+      - {grep: "SQL_GROUPED_AGG_ARROW_UDF", in: "^python/pyspark/util.py$|^python/pyspark/rdd.py$"}
+
+  - id: grouped-map-iterator
+    title: Iterator-based applyInArrow / applyInPandas
+    category: udf
+    summary: Grouped-map functions can consume each group as an iterator of batches, so large groups do not have to fit in memory at once.
+    evidence:
+      - {grep: "SQL_GROUPED_MAP_ARROW_ITER_UDF", in: "^python/pyspark/util.py$|^python/pyspark/rdd.py$"}
+      - {grep: "SQL_GROUPED_MAP_PANDAS_ITER_UDF", in: "^python/pyspark/util.py$|^python/pyspark/rdd.py$"}
+
+  - id: udf-type-hint-dispatch
+    title: "@udf picks the vectorized path from type hints"
+    category: udf
+    summary: The plain @udf decorator becomes an Arrow or pandas UDF when the function's type hints say so.
+    evidence:
+      - {grep: "infer_eval_type_for_udf", in: "^python/pyspark/sql/udf.py$"}
+
+  - id: python-worker-logging
+    title: Python worker logging
+    category: udf
+    summary: Capture logs from Python UDF workers and query them as a table.
+    evidence:
+      - {config: "spark.sql.pyspark.worker.logging.enabled"}
+
+  - id: python-udf-unix-socket
+    title: Unix domain sockets for Python workers
+    category: udf
+    summary: The JVM and Python UDF workers can talk over Unix domain sockets instead of TCP (spark.python.unix.domain.socket.enabled).
+    evidence:
+      - {config: "spark.python.unix.domain.socket.enabled"}
+
+  - id: python-udf-traceback-dump
+    title: Traceback dumps for slow Python UDFs
+    category: udf
+    summary: Python workers can print their stack periodically, to show where a slow or hung UDF spends its time.
+    evidence:
+      - {config: "spark.sql.execution.pyspark.udf.tracebackDumpIntervalSeconds"}
+
+  - id: grouped-agg-iterator-udf
+    title: Iterator aggregate UDFs, callable from SQL
+    category: udf
+    summary: Arrow and pandas grouped aggregate UDFs can read a group as an iterator of batches, and can be registered for use in SQL.
+    evidence:
+      - {grep: "SQL_GROUPED_AGG_ARROW_ITER_UDF", in: "^python/pyspark/util.py$|^python/pyspark/rdd.py$"}
+      - {grep: "SQL_GROUPED_AGG_PANDAS_ITER_UDF", in: "^python/pyspark/util.py$|^python/pyspark/rdd.py$"}
+
+  - id: arrow-udf-default
+    title: Arrow-optimized Python UDFs on by default
+    category: udf
+    summary: spark.sql.execution.pythonUDF.arrow.enabled defaults to true, so plain @udf functions exchange data with the JVM through Arrow.
+    evidence:
+      - {grep: "PYTHON_UDF_ARROW_ENABLED =(?:(?!createWithDefault)[\\s\\S]){0,2000}createWithDefault\\(true\\)", in: "/SQLConf.scala$"}
+
+  - id: python-udf-time-metric
+    title: Python UDF time in the SQL UI
+    category: udf
+    summary: Python UDF operators report the time spent running Python code as a SQL metric.
+    evidence:
+      - {grep: "\"pythonProcessingTime\"", in: "execution/python/PythonSQLMetrics.scala$"}
+
+  - id: python-udf-transpile
+    title: Python UDF transpilation (experimental)
+    category: udf
+    summary: Simple Python UDFs can be rewritten into native Catalyst expressions, so they run without a Python worker (spark.sql.experimental.optimizer.transpilePyUDFs).
+    evidence:
+      - {config: "spark.sql.experimental.optimizer.transpilePyUDFs"}
+
+  - id: python-udf-pipelined
+    title: Pipelined Python UDF data transfer
+    category: udf
+    summary: Sending input to Python UDF workers and reading their output overlap in separate threads, which helps heavy UDFs such as model inference (spark.python.udf.pipelined.enabled).
+    evidence:
+      - {config: "spark.python.udf.pipelined.enabled"}
+
+  - id: python-udf-traceback-locals
+    title: Local variables in UDF tracebacks
+    category: udf
+    summary: Python UDF error tracebacks can include the values of local variables in each frame.
+    evidence:
+      - {config: "spark.sql.execution.pyspark.udf.tracebackWithLocals.enabled"}
+
+  - id: unified-udf-execution
+    title: Language-agnostic UDF worker protocol (experimental)
+    category: udf
+    summary: A gRPC-based UDF worker protocol and execution path meant for UDFs in any language (spark.sql.execution.udf.unified.execution.enabled).
+    evidence:
+      - {config: "spark.sql.execution.udf.unified.execution.enabled"}
+
+  # ---------------------------------------------------------------- Data sources
+  - id: xml-source
+    title: Built-in XML source
+    category: sources
+    summary: Read and write XML with spark.read.xml, from_xml and schema_of_xml (formerly the spark-xml package).
+    docs: sql-data-sources-xml.md
+    evidence:
+      - {grep: "class XmlFileFormat", in: "XmlFileFormat.scala$"}
+
+  - id: protobuf-functions
+    title: Protobuf functions
+    category: sources
+    summary: from_protobuf / to_protobuf to decode and encode protobuf columns.
+    docs: sql-data-sources-protobuf.md
+    evidence:
+      - {file: "^connector/protobuf/"}
+
+  - id: avro
+    title: Avro source
+    category: sources
+    summary: Read and write Avro, plus from_avro / to_avro.
+    docs: sql-data-sources-avro.md
+    evidence:
+      - {source: "avro"}
+
+  - id: dsv2-row-level
+    title: DSv2 row-level operations
+    category: sources
+    summary: Connector API for DELETE, UPDATE and MERGE with delta-based or group-based writes.
+    docs: sql-v2-data-sources.md
+    evidence:
+      - {grep: "interface SupportsRowLevelOperations", in: "SupportsRowLevelOperations.java$"}
+
+  - id: dsv2-docs
+    title: DSv2 connector developer guide
+    category: sources
+    summary: The official guide to writing a Data Source V2 connector.
+    docs: sql-v2-data-sources.md
+    evidence:
+      - {docs: "sql-v2-data-sources.md"}
+
+  - id: dsv2-join-pushdown
+    title: Join pushdown to DSv2 sources
+    category: sources
+    summary: Connectors can run joins themselves (SupportsPushDownJoin); the JDBC sources for PostgreSQL, Oracle, MySQL and SQL Server use it.
+    evidence:
+      - {grep: "interface SupportsPushDownJoin", in: "SupportsPushDownJoin.java$"}
+
+  - id: dsv2-transactions
+    title: DSv2 transactions
+    category: sources
+    summary: A connector API that lets a catalog commit several operations atomically as one transaction.
+    evidence:
+      - {grep: "interface (Transaction|TransactionalCatalog|SupportsTransactions)\\b", in: "\\.java$"}
+
+  - id: archive-reader
+    title: Read files inside archives
+    category: sources
+    summary: File sources can read CSV, JSON, text, XML, Avro, Parquet and ORC files inside tar, zip and 7z archives (opt-in with spark.sql.files.archive.reader.enabled).
+    evidence:
+      - {config: "spark.sql.files.archive.reader.enabled"}
+
+  # ---------------------------------------------------------------- Execution
+  - id: aqe
+    title: Adaptive query execution
+    category: execution
+    summary: "Re-optimise plans at runtime: coalesce partitions, switch join strategies, split skewed partitions."
+    docs: sql-performance-tuning.md
+    evidence:
+      - {config: "spark.sql.adaptive.enabled"}
+
+  - id: storage-partitioned-join
+    title: Storage-partitioned joins
+    category: execution
+    summary: Skip the shuffle when both sides are already partitioned compatibly by the storage layer.
+    evidence:
+      - {config: "spark.sql.sources.v2.bucketing.enabled"}
+
+  - id: arrow-cache
+    title: Arrow-native Dataset caching
+    category: execution
+    summary: Cache DataFrames in Arrow format (opt-in) for faster iteration on small data.
+    docs: sql-arrow-cache-format.md
+    evidence:
+      - {docs: "sql-arrow-cache-format.md"}
+
+  - id: single-task-execution
+    title: Shuffle-free single-task execution for small queries
+    category: execution
+    summary: Run small queries as one task without a shuffle (opt-in), cutting fixed overhead in local mode.
+    evidence:
+      - {grep: "singleTask|SingleTask", in: "/SQLConf.scala$"}
+
+  - id: shuffle-checksum-retry
+    title: Checksum-based shuffle retry
+    category: execution
+    summary: Order-independent shuffle checksums detect when a recomputed map stage produced different data, and Spark retries the whole stage instead of returning wrong results.
+    evidence:
+      - {config: "spark.sql.shuffle.orderIndependentChecksum.enableFullRetryOnMismatch"}
+
+  - id: window-segment-tree
+    title: Segment-tree window frames
+    category: execution
+    summary: Sliding window aggregates that cannot be inverted (min, max and similar) use a segment tree instead of rescanning each frame.
+    evidence:
+      - {config: "spark.sql.window.segmentTree.enabled"}
+
+  - id: pipelined-shuffle
+    title: Pipelined shuffle and concurrent stages
+    category: execution
+    summary: Producer and consumer stages run at the same time over a streaming shuffle; real-time mode uses it for stateful queries.
+    evidence:
+      - {grep: "class StreamingShuffleManager", in: "StreamingShuffleManager.scala$"}
+      - {grep: "class PipelinedShuffleDependency", in: "\\.scala$"}
+
+  - id: aqe-smj-to-shj
+    title: AQE converts sort-merge to shuffled hash joins
+    category: execution
+    summary: Adaptive execution can replace a sort-merge join with a shuffled hash join at runtime when the build side turns out small enough.
+    evidence:
+      - {config: "spark.sql.adaptive.convertSortMergeJoinToShuffledHashJoin.enabled"}
+
+  # ---------------------------------------------------------------- Operations
+  - id: structured-logging
+    title: Structured (JSON) logging
+    category: ops
+    summary: Logs as JSON with MDC context, queryable with the built-in log data source.
+    evidence:
+      - {config: "spark.log.structuredLogging.enabled"}
+
+  - id: java-21
+    title: Java 21 support
+    category: ops
+    summary: Spark builds and tests on Java 21.
+    evidence:
+      - {grep: "runs on Java [0-9/]*\\b21\\b", in: "^docs/index.md$"}
+
+  - id: java-25
+    title: Java 25 support
+    category: ops
+    summary: Spark runs on Java 25.
+    evidence:
+      - {grep: "runs on Java [0-9/]*\\b25\\b", in: "^docs/index.md$"}
+
+  - id: java-17-default
+    title: Java 17 minimum (Scala 2.13 only)
+    category: ops
+    summary: Spark 4 drops Java 8/11 and Scala 2.12.
+    evidence:
+      - {grep: "runs on Java 17", in: "^docs/index.md$"}
+
+  - id: spark-connect-ui
+    title: Spark Connect UI tab
+    category: ops
+    summary: A web UI tab listing Connect sessions and operations.
+    evidence:
+      - {file: "sql/connect/server/src/main/scala/org/apache/spark/sql/connect/ui/SparkConnectServerTab.scala$|connector/connect/server/src/main/scala/org/apache/spark/sql/connect/ui/SparkConnectServerTab.scala$"}
+
+  - id: python-3-14
+    title: Python 3.14 support
+    category: ops
+    summary: PySpark supports Python 3.14.
+    evidence:
+      - {grep: "Python :: 3.14", in: "^python/packaging/classic/setup.py$|^python/setup.py$"}
+
+  - id: web-ui-dark-mode
+    title: Modernized web UI with dark mode
+    category: ops
+    summary: The Spark UI gets a dark theme toggle, and SQL plan graphs gain search, pan and zoom and side-by-side initial and final AQE plans.
+    docs: web-ui.md
+    evidence:
+      - {grep: "Theme toggle", in: "ui/static/webui.js$"}
+
+  - id: shs-multiple-log-dirs
+    title: History Server with several log directories
+    category: ops
+    summary: One Spark History Server can read event logs from more than one directory.
+    docs: monitoring.md
+    evidence:
+      - {config: "spark.history.fs.logDirectory.names"}
+
+  - id: k8s-deployment
+    title: Kubernetes Deployment-based executors
+    category: ops
+    summary: Spark on Kubernetes can manage executors through a Kubernetes Deployment instead of individual pods.
+    docs: running-on-kubernetes.md
+    evidence:
+      - {grep: "class DeploymentPodsAllocator", in: "resource-managers/kubernetes/"}
+
+  - id: k8s-executor-resize
+    title: Kubernetes executor resizing
+    category: ops
+    summary: Built-in plugins resize executor pod memory and persistent volume claims when usage passes a threshold.
+    docs: running-on-kubernetes.md
+    evidence:
+      - {config: "spark.kubernetes.executor.resizeInterval"}
+      - {config: "spark.kubernetes.executor.pvc.resizeInterval", required: false}
+
+  - id: ui-csp-default
+    title: Content Security Policy on by default in the UI
+    category: ops
+    summary: The Spark web UI sends a Content-Security-Policy header by default.
+    evidence:
+      - {grep: "\"spark.ui.contentSecurityPolicy.enabled\"\\)(?:(?!createWithDefault)[\\s\\S]){0,2000}createWithDefault\\(true\\)", in: "config/UI.scala$"}
+
+  - id: structured-streaming
+    title: Structured Streaming
+    category: streaming
+    summary: The DataFrame-based streaming engine (micro-batch and continuous processing).
+    docs: structured-streaming-programming-guide.md
+    evidence:
+      - {grep: "class StreamingQueryManager", in: "streaming/StreamingQueryManager.scala$"}
+
+# Platform capabilities: not Apache Spark features, so there is no source evidence. A platform cell for these
+# is filled only by a vendor-documented claim; otherwise it reads "not documented".
+platform_features:
+  - {id: iceberg, title: Apache Iceberg bundled or supported, category: platform, summary: "The vendor ships or documents Apache Iceberg support."}
+  - {id: delta-lake, title: Delta Lake bundled or supported, category: platform, summary: "The vendor ships or documents Delta Lake support."}
+  - {id: hudi, title: Apache Hudi bundled or supported, category: platform, summary: "The vendor ships or documents Apache Hudi support."}
+  - {id: unity-catalog-oss, title: Unity Catalog (OSS) integration, category: platform, summary: "The vendor documents use of the open source Unity Catalog."}
+  - {id: native-acceleration, title: Native / vectorized engine, category: platform, summary: "A vendor engine under Spark's APIs: Photon, Velox/Gluten (Fabric NEE, Lightning Engine, IBM Gluten), Fusion, the EMR runtime."}
+  - {id: gpu-acceleration, title: GPU acceleration, category: platform, summary: "RAPIDS / cuDF or another GPU plugin documented by the vendor."}

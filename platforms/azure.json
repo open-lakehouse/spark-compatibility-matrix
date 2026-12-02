@@ -1,0 +1,470 @@
+{
+  "provider": "azure",
+  "retrieved": "2026-12-02",
+  "platforms": [
+    {
+      "id": "azure-fabric-spark",
+      "name": "Microsoft Fabric (Spark runtime)",
+      "vendor": "Microsoft",
+      "kind": "serverless",
+      "docs_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/runtime",
+      "runtimes": [
+        {
+          "id": "fabric-runtime-2.0",
+          "label": "Fabric Runtime 2.0",
+          "spark": "4.1.1",
+          "spark_base": "4.1.1",
+          "scala": "2.13",
+          "java": "21",
+          "python": "3.13",
+          "status": "current",
+          "end_of_support": "2028-08-31",
+          "source": "https://learn.microsoft.com/en-us/fabric/data-engineering/runtime-2-0-migration-guide"
+        },
+        {
+          "id": "fabric-runtime-1.3",
+          "label": "Fabric Runtime 1.3",
+          "spark": "3.5.5",
+          "spark_base": "3.5.5",
+          "scala": "2.12",
+          "java": "11",
+          "python": "3.11",
+          "status": "deprecated",
+          "end_of_support": "2026-09-30",
+          "source": "https://learn.microsoft.com/en-us/fabric/data-engineering/runtime"
+        },
+        {
+          "id": "fabric-runtime-1.2",
+          "label": "Fabric Runtime 1.2",
+          "spark": "3.4.1",
+          "spark_base": "3.4.1",
+          "scala": "2.12",
+          "java": "11",
+          "python": "3.10",
+          "status": "eol",
+          "end_of_support": "2026-03-31",
+          "source": "https://learn.microsoft.com/en-us/fabric/data-engineering/runtime-1-2"
+        },
+        {
+          "id": "fabric-runtime-1.1",
+          "label": "Fabric Runtime 1.1",
+          "spark": "3.3",
+          "spark_base": "3.3",
+          "status": "eol",
+          "source": "https://learn.microsoft.com/en-us/fabric/data-engineering/runtime-1-2"
+        }
+      ],
+      "claims": [
+        {
+          "feature": "native-acceleration",
+          "applies_to": [
+            "fabric-runtime-1.3",
+            "fabric-runtime-2.0"
+          ],
+          "status": "supported",
+          "note": "Native Execution Engine (Apache Gluten + Velox) offloads supported operators to a vectorized C++ path with automatic fallback to JVM Spark; turned on per environment (Acceleration tab) or with spark.native.enabled.",
+          "quote": "It supports Apache Spark APIs and is compatible with Runtime 1.3 (Apache Spark 3.5) and Runtime 2.0 (Apache Spark 4.1), and works with Parquet, Delta, and CSV formats.",
+          "source": "https://learn.microsoft.com/en-us/fabric/data-engineering/native-execution-engine-overview"
+        },
+        {
+          "feature": "other:native-engine-streaming",
+          "applies_to": [
+            "fabric-runtime-1.3",
+            "fabric-runtime-2.0"
+          ],
+          "status": "unsupported",
+          "note": "The Native Execution Engine does not accelerate Structured Streaming; such queries fall back to the JVM engine.",
+          "quote": "The native execution engine doesn't currently support structured streaming. If you use unsupported features either directly or through imported libraries, Spark reverts to its default engine.",
+          "source": "https://learn.microsoft.com/en-us/fabric/data-engineering/native-execution-engine-overview"
+        },
+        {
+          "feature": "other:native-engine-ansi",
+          "applies_to": [
+            "fabric-runtime-2.0"
+          ],
+          "status": "supported",
+          "note": "On Runtime 1.3 the Native Execution Engine falls back to JVM Spark under ANSI mode; on Runtime 2.0 ANSI mode runs natively.",
+          "quote": "On Runtime 1.3 (Apache Spark 3.5), the native execution engine doesn't support ANSI SQL mode. If you enable ANSI SQL mode, execution falls back to the vanilla Spark engine. On Runtime 2.0 (Apache Spark 4.1), ANSI SQL mode is supported: operators offload to the native engine and ANSI error semantics (for example, division by zero and invalid casts) are enforced consistently with JVM Spark.",
+          "source": "https://learn.microsoft.com/en-us/fabric/data-engineering/native-execution-engine-overview"
+        },
+        {
+          "feature": "ansi-mode",
+          "applies_to": [
+            "fabric-runtime-2.0"
+          ],
+          "status": "disabled-by-default",
+          "note": "Fabric Runtime 2.0 overrides the Apache Spark 4.1 default and sets spark.sql.ansi.enabled to false.",
+          "quote": "Fabric Runtime 2.0 intentionally overrides the following Apache Spark 4.1 defaults. Don't assume that an upstream Spark 4.1 default applies unchanged in Fabric. | `spark.sql.ansi.enabled` | `true` | `false` |",
+          "source": "https://learn.microsoft.com/en-us/fabric/data-engineering/runtime-2-0-migration-guide"
+        },
+        {
+          "feature": "variant",
+          "applies_to": [
+            "fabric-runtime-2.0"
+          ],
+          "status": "supported",
+          "note": "Listed among the Spark 4.1 capabilities Runtime 2.0 provides.",
+          "quote": "Runtime 2.0 also provides new Apache Spark 4.1 capabilities, including the `VARIANT` data type, SQL user-defined functions, session variables, pipe syntax, string collation, the Python Data Source API, Python user-defined table functions, unified PySpark profiling, and new Structured Streaming state-management and debugging APIs.",
+          "source": "https://learn.microsoft.com/en-us/fabric/data-engineering/runtime-2-0-migration-guide"
+        },
+        {
+          "feature": "sql-pipe-syntax",
+          "applies_to": [
+            "fabric-runtime-2.0"
+          ],
+          "status": "supported",
+          "note": "Listed among the Spark 4.1 capabilities Runtime 2.0 provides.",
+          "quote": "Runtime 2.0 also provides new Apache Spark 4.1 capabilities, including the `VARIANT` data type, SQL user-defined functions, session variables, pipe syntax, string collation, ...",
+          "source": "https://learn.microsoft.com/en-us/fabric/data-engineering/runtime-2-0-migration-guide"
+        },
+        {
+          "feature": "collations",
+          "applies_to": [
+            "fabric-runtime-2.0"
+          ],
+          "status": "supported",
+          "note": "String collation is listed among the Spark 4.1 capabilities Runtime 2.0 provides.",
+          "quote": "Runtime 2.0 also provides new Apache Spark 4.1 capabilities, including the `VARIANT` data type, SQL user-defined functions, session variables, pipe syntax, string collation, ...",
+          "source": "https://learn.microsoft.com/en-us/fabric/data-engineering/runtime-2-0-migration-guide"
+        },
+        {
+          "feature": "python-data-source",
+          "applies_to": [
+            "fabric-runtime-2.0"
+          ],
+          "status": "supported",
+          "note": "Python Data Source API is listed among the Spark 4.1 capabilities Runtime 2.0 provides.",
+          "quote": "Runtime 2.0 also provides new Apache Spark 4.1 capabilities, including ... the Python Data Source API, Python user-defined table functions, unified PySpark profiling, ...",
+          "source": "https://learn.microsoft.com/en-us/fabric/data-engineering/runtime-2-0-migration-guide"
+        },
+        {
+          "feature": "python-udtf",
+          "applies_to": [
+            "fabric-runtime-2.0"
+          ],
+          "status": "supported",
+          "note": "Python UDTFs are called out on the Runtime 2.0 page (the Runtime 1.3 page also lists them among Spark 3.5 capabilities).",
+          "quote": "PySpark sees continuous dedication to both its functional breadth and the overall developer experience, bringing a native plotting API, a new Python Data Source API, support for Python UDTFs, and unified profiling for PySpark UDFs, alongside numerous other enhancements.",
+          "source": "https://learn.microsoft.com/en-us/fabric/data-engineering/runtime-2-0"
+        },
+        {
+          "feature": "transform-with-state",
+          "applies_to": [
+            "fabric-runtime-2.0"
+          ],
+          "status": "supported",
+          "note": "Runtime 2.0 page names the Arbitrary State API v2 (transformWithState) and the State Data Source.",
+          "quote": "Structured Streaming evolves with key additions that provide greater control and ease of debugging, notably the introduction of the Arbitrary State API v2 for more flexible state management and the State Data Source for easier debugging.",
+          "source": "https://learn.microsoft.com/en-us/fabric/data-engineering/runtime-2-0"
+        },
+        {
+          "feature": "structured-streaming",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "Fabric documents Structured Streaming workloads in notebooks (Event Hubs via Kafka connector on Runtime 2.0; EventHubConnector removed).",
+          "quote": "For applicable scenarios, you can also evaluate Fabric eventstream to ingest streaming data and process it in a notebook with Spark Structured Streaming.",
+          "source": "https://learn.microsoft.com/en-us/fabric/data-engineering/runtime-2-0-migration-guide"
+        },
+        {
+          "feature": "pandas-api-on-spark",
+          "applies_to": [
+            "fabric-runtime-2.0"
+          ],
+          "status": "supported",
+          "note": "Migration guide covers pandas API on Spark changes for Runtime 2.0.",
+          "quote": "Runtime 2.0 moves from Python 3.11 to Python 3.13 and includes the PySpark changes introduced in Spark 4.1. ... Common pandas API on Spark updates include:",
+          "source": "https://learn.microsoft.com/en-us/fabric/data-engineering/runtime-2-0-migration-guide"
+        },
+        {
+          "feature": "delta-lake",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "Delta Lake is bundled: 2.4 on Runtime 1.2, 3.2 on Runtime 1.3, 4.2 on Runtime 2.0; Delta 4.x-specific features are experimental and limited to Spark experiences.",
+          "quote": "Delta Lake 4.x specific features are experimental and only work on Spark experiences, such as notebooks and Spark job definitions. If you need to use the same Delta Lake tables across multiple Fabric workloads, don't enable those features.",
+          "source": "https://learn.microsoft.com/en-us/fabric/data-engineering/runtime-2-0"
+        },
+        {
+          "feature": "iceberg",
+          "applies_to": "all",
+          "status": "partial",
+          "note": "OneLake metadata virtualization exposes Iceberg tables (written directly or via shortcut) as Delta and Delta tables as Iceberg V2; this is a OneLake feature, not documented as native Iceberg read/write in Fabric Spark.",
+          "quote": "When you write or create a shortcut to an Iceberg table folder, OneLake automatically generates virtual Delta Lake metadata (Delta log) for the table, enabling its use with Fabric workloads. Conversely, Delta Lake tables now include virtual Iceberg metadata, allowing compatibility with Iceberg readers.",
+          "source": "https://learn.microsoft.com/en-us/fabric/onelake/onelake-iceberg-tables"
+        },
+        {
+          "feature": "python-version",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "Python 3.10 (Runtime 1.2), 3.11 (Runtime 1.3), 3.13 (Runtime 2.0).",
+          "quote": "| **Python version** | 3.11 | 3.13 |",
+          "source": "https://learn.microsoft.com/en-us/fabric/data-engineering/runtime"
+        },
+        {
+          "feature": "java-21",
+          "applies_to": [
+            "fabric-runtime-2.0"
+          ],
+          "status": "supported",
+          "note": "Runtime 2.0 runs on Java 21; Runtime 1.3 is Java 11.",
+          "quote": "| Java | 11 | 21 | Rebuild and test Java libraries and Java Native Interface (JNI) dependencies. |",
+          "source": "https://learn.microsoft.com/en-us/fabric/data-engineering/runtime-2-0-migration-guide"
+        },
+        {
+          "feature": "other:sparkr-deprecated",
+          "applies_to": [
+            "fabric-runtime-2.0"
+          ],
+          "status": "partial",
+          "note": "SparkR is still present but deprecated in Spark 4.x.",
+          "quote": "In Spark 4.x, SparkR is deprecated and might be removed in a future version.",
+          "source": "https://learn.microsoft.com/en-us/fabric/data-engineering/runtime-2-0"
+        },
+        {
+          "feature": "aqe",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "Adaptive Query Execution is enabled by default in every Fabric runtime.",
+          "quote": "Adaptive Query Execution is enabled by default in all Fabric runtimes.",
+          "source": "https://learn.microsoft.com/en-us/fabric/data-engineering/troubleshoot-spark-memory-performance"
+        },
+        {
+          "feature": "merge-into",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "Fabric enables its low-shuffle optimization for Delta MERGE operations by default in every Spark runtime.",
+          "quote": "Low shuffle merge is available and enabled by default in all Fabric Spark runtimes to dramatically improve the performance of MERGE operations.",
+          "source": "https://learn.microsoft.com/en-us/fabric/data-engineering/low-shuffle-merge"
+        },
+        {
+          "feature": "timestamp-ntz",
+          "applies_to": "all",
+          "status": "partial",
+          "note": "TIMESTAMP_NTZ is not fully supported across every Fabric workload.",
+          "quote": "timestamp_ntz isn't fully supported across all Fabric workloads; prefer time zone-aware timestamps.",
+          "source": "https://learn.microsoft.com/en-us/fabric/onelake/onelake-iceberg-tables"
+        },
+        {
+          "feature": "xml-source",
+          "applies_to": "all",
+          "status": "partial",
+          "note": "XML queries fall back from the native execution engine to the regular Spark JVM engine.",
+          "quote": "The native execution engine doesn't accelerate queries against JSON and XML formats. These formats default back to the regular Spark JVM engine for execution.",
+          "source": "https://learn.microsoft.com/en-us/fabric/data-engineering/native-execution-engine-overview"
+        },
+        {
+          "feature": "sql-udf",
+          "applies_to": "fabric-runtime-2.0",
+          "status": "supported",
+          "note": "Fabric Runtime 2.0 documents SQL user-defined functions among its Spark SQL capabilities.",
+          "quote": "In this version, Spark SQL is significantly enriched with powerful new features designed to boost expressiveness and versatility for SQL workloads, such as VARIANT data type support, SQL user-defined functions, session variables, pipe syntax, and string collation.",
+          "source": "https://learn.microsoft.com/en-us/fabric/data-engineering/runtime-2-0"
+        },
+        {
+          "feature": "session-variables",
+          "applies_to": "fabric-runtime-2.0",
+          "status": "supported",
+          "note": "Fabric Runtime 2.0 documents session variables among its Spark SQL capabilities.",
+          "quote": "In this version, Spark SQL is significantly enriched with powerful new features designed to boost expressiveness and versatility for SQL workloads, such as VARIANT data type support, SQL user-defined functions, session variables, pipe syntax, and string collation.",
+          "source": "https://learn.microsoft.com/en-us/fabric/data-engineering/runtime-2-0"
+        },
+        {
+          "feature": "dataframe-plot",
+          "applies_to": "fabric-runtime-2.0",
+          "status": "supported",
+          "note": "Fabric Runtime 2.0 documents the native PySpark plotting API.",
+          "quote": "PySpark sees continuous dedication to both its functional breadth and the overall developer experience, bringing a native plotting API, a new Python Data Source API, support for Python UDTFs, and unified profiling for PySpark UDFs, alongside numerous other enhancements.",
+          "source": "https://learn.microsoft.com/en-us/fabric/data-engineering/runtime-2-0"
+        },
+        {
+          "feature": "python-udf-profiler",
+          "applies_to": "fabric-runtime-2.0",
+          "status": "supported",
+          "note": "Fabric Runtime 2.0 documents unified profiling for PySpark UDFs.",
+          "quote": "PySpark sees continuous dedication to both its functional breadth and the overall developer experience, bringing a native plotting API, a new Python Data Source API, support for Python UDTFs, and unified profiling for PySpark UDFs, alongside numerous other enhancements.",
+          "source": "https://learn.microsoft.com/en-us/fabric/data-engineering/runtime-2-0"
+        },
+        {
+          "feature": "state-data-source",
+          "applies_to": "fabric-runtime-2.0",
+          "status": "supported",
+          "note": "Fabric Runtime 2.0 documents the State Data Source for Structured Streaming debugging.",
+          "quote": "Structured Streaming evolves with key additions that provide greater control and ease of debugging, notably the introduction of the Arbitrary State API v2 for more flexible state management and the State Data Source for easier debugging.",
+          "source": "https://learn.microsoft.com/en-us/fabric/data-engineering/runtime-2-0"
+        },
+        {
+          "feature": "storage-partitioned-join",
+          "applies_to": "fabric-runtime-2.0",
+          "status": "supported",
+          "note": "Fabric Runtime 2.0 enables Data Source V2 bucketing behavior used by storage-partitioned joins by default.",
+          "quote": "Spark enables storage-partitioned joins and other Data Source V2 bucketing behavior by default.",
+          "source": "https://learn.microsoft.com/en-us/fabric/data-engineering/runtime-2-0-migration-guide"
+        }
+      ],
+      "open_questions": [
+        "Spark Connect: no Fabric documentation states Spark Connect is supported or exposed as an endpoint. The Runtime 2.0 release notes list a spark-connect jar (2.13-4.1.1.5.5.20260929...) among bundled Java libraries, and the Runtime 1.2 page mentions the Spark 3.4 Python client for Spark Connect only as an upstream Apache feature. Unconfirmed.",
+        "Runtime 2.0 release notes (GitHub microsoft/synapse-spark-runtime, Official-Spark4.1-default-2026-10-05.4-rc.1.md) list Iceberg 1.11.0.2 and iceberg-spark-runtime 4.1_2.13-1.11.0 as bundled components, but no Learn page documents native Iceberg read/write from Fabric Spark.",
+        "Runtime 2.0 GA date and Runtime 1.3 / 1.2 original release dates are not stated on the current Learn pages.",
+        "Runtime 1.3 is EOSA with end of support September 30, 2026, then 'enters Long Term Support (LTS) on October 1, 2026, for a period of six months, extending support through March 2027'; exact LTS end date not given.",
+        "Runtime 1.1 (Spark 3.3): its Learn page now redirects to the runtime overview; the only current mention is the Runtime 1.2 page ('Runtime 1.1, powered by Apache Spark 3.3'). Status 'eol' is inferred from its removal from the lifecycle table; no end-of-support date is stated.",
+        "Scala patch versions disagree: Learn says 2.12.17 (1.3) and 2.13.16 (2.0); GitHub release notes say 2.12.18 and 2.13.17.",
+        "NEE Delta version text disagrees: native-execution-engine page says 'Runtime 2.0 (Apache Spark 4.1, Delta Lake 4.1)' while runtime pages say Delta 4.2.",
+        "Whether Native Execution Engine is on by default for new environments is not stated; docs describe enabling it.",
+        "No Fabric docs found for Spark Declarative Pipelines, real-time mode, SQL scripting, MLlib on Connect, Unity Catalog OSS, or Hudi.",
+        "The XML fallback documentation does not state the first Fabric runtime that contains Spark's built-in XML source."
+      ]
+    },
+    {
+      "id": "azure-synapse-spark",
+      "name": "Azure Synapse Analytics Apache Spark pools",
+      "vendor": "Microsoft",
+      "kind": "serverless",
+      "docs_url": "https://learn.microsoft.com/en-us/azure/synapse-analytics/spark/apache-spark-version-support",
+      "runtimes": [
+        {
+          "id": "synapse-spark-3.5",
+          "label": "Azure Synapse Runtime for Apache Spark 3.5",
+          "spark": "3.5.5",
+          "spark_base": "3.5.5",
+          "scala": "2.12",
+          "python": "3.11",
+          "released": "2025-10-13",
+          "status": "current",
+          "source": "https://github.com/microsoft/synapse-spark-runtime/blob/main/Synapse/spark3.5/Official-Spark3.5-Rel-2026-09-15.3-rc.1.md"
+        },
+        {
+          "id": "synapse-spark-3.4",
+          "label": "Azure Synapse Runtime for Apache Spark 3.4",
+          "spark": "3.4.1",
+          "spark_base": "3.4.1",
+          "scala": "2.12",
+          "java": "11",
+          "python": "3.10",
+          "released": "2023-11-21",
+          "status": "deprecated",
+          "end_of_support": "2026-03-31",
+          "source": "https://learn.microsoft.com/en-us/azure/synapse-analytics/spark/apache-spark-34-runtime"
+        },
+        {
+          "id": "synapse-spark-3.3",
+          "label": "Azure Synapse Runtime for Apache Spark 3.3",
+          "spark": "3.3.1",
+          "spark_base": "3.3.1",
+          "scala": "2.12",
+          "java": "8",
+          "python": "3.10",
+          "released": "2022-11-17",
+          "status": "deprecated",
+          "end_of_support": "2025-03-31",
+          "source": "https://learn.microsoft.com/en-us/azure/synapse-analytics/spark/apache-spark-33-runtime"
+        }
+      ],
+      "claims": [
+        {
+          "feature": "delta-lake",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "Delta Lake 2.2.0 (3.3), 2.4.0 (3.4), 3.2 (3.5) bundled.",
+          "quote": "| Delta Lake | 3.2 |",
+          "source": "https://learn.microsoft.com/en-us/azure/synapse-analytics/spark/apache-spark-35-runtime"
+        },
+        {
+          "feature": "python-version",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "Python 3.10 on Spark 3.3 and 3.4; Python 3.11 on Spark 3.5.",
+          "quote": "| Python | 3.11 |",
+          "source": "https://learn.microsoft.com/en-us/azure/synapse-analytics/spark/apache-spark-35-runtime"
+        },
+        {
+          "feature": "other:dotnet-for-spark",
+          "applies_to": [
+            "synapse-spark-3.3",
+            "synapse-spark-3.4",
+            "synapse-spark-3.5"
+          ],
+          "status": "unsupported",
+          "note": ".NET for Apache Spark (C#/F#) was removed starting with the Spark 3.3 runtime.",
+          "quote": "We would like to inform users of Azure Synapse Spark of the removal of the .NET for Apache Spark library in the Azure Synapse Runtime for Apache Spark version 3.3. ... It's important to note that this change affects only Azure Synapse Runtime for Apache Spark 3.3 and above.",
+          "source": "https://learn.microsoft.com/en-us/azure/synapse-analytics/spark/apache-spark-33-runtime"
+        },
+        {
+          "feature": "other:no-retirement-announced",
+          "applies_to": [
+            "synapse-spark-3.5"
+          ],
+          "status": "supported",
+          "note": "Microsoft states no retirement of Synapse or Synapse Spark 3.5 has been announced, while steering new investment to Fabric.",
+          "quote": "Microsoft has not announced the retirement of Azure Synapse Analytics or Synapse Spark 3.5, and there is currently no announced retirement date or required migration deadline.",
+          "source": "https://learn.microsoft.com/en-us/azure/synapse-analytics/spark/apache-spark-version-support"
+        }
+      ],
+      "open_questions": [
+        "Spark 3.5 Java version conflicts: the Learn runtime page says Java 17, the GitHub release notes (Official-Spark3.5-Rel-2026-09-15.3-rc.1.md) say Java 11.0.33. Java omitted.",
+        "Spark 3.5 patch level: Learn says 'Apache Spark | 3.5'; the release notes say 3.5.5 (used here). The Spark 3.4 Learn page says 3.4.1 while the latest 3.4 release notes (Official-Spark3.4-Rel-2026-11-12.0-rc.1.md) say 3.4.3.",
+        "Spark 3.5 runtime page front matter says 'Python 3.10' while its component table says Python 3.11.",
+        "Synapse Spark 3.5 release notes list gluten-velox-bundle-spark and GlutenUI components, but no Synapse Learn page documents a native execution engine. Unconfirmed.",
+        "No Synapse documentation found on Spark Connect, Iceberg, or Hudi support."
+      ]
+    },
+    {
+      "id": "azure-hdinsight",
+      "name": "Azure HDInsight (Spark clusters)",
+      "vendor": "Microsoft",
+      "kind": "cluster",
+      "docs_url": "https://learn.microsoft.com/en-us/azure/hdinsight/hdinsight-component-versioning",
+      "runtimes": [
+        {
+          "id": "hdinsight-5.1",
+          "label": "HDInsight 5.1",
+          "spark": "3.3.1",
+          "spark_base": "3.3.1",
+          "released": "2023-11-01",
+          "status": "current",
+          "source": "https://learn.microsoft.com/en-us/azure/hdinsight/hdinsight-5x-component-versioning"
+        }
+      ],
+      "claims": [
+        {
+          "feature": "structured-streaming",
+          "applies_to": "all",
+          "status": "supported",
+          "note": "HDInsight documents Spark Structured Streaming, with Event Hubs ingestion support.",
+          "quote": "Spark clusters in HDInsight offer a rich support for building real-time analytics solutions. ... Spark in HDInsight adds first-class support for ingesting data from Azure Event Hubs.",
+          "source": "https://learn.microsoft.com/en-us/azure/hdinsight/spark/apache-spark-overview"
+        }
+      ],
+      "open_questions": [
+        "HDInsight 5.0 (Spark 3.1.3) and 4.0 (Spark 2.4) both reached support expiration and retirement on March 31, 2025; omitted because they predate Spark 3.3.",
+        "HDInsight 5.1 support expiration and retirement dates are 'Not announced'.",
+        "Java and Python versions for HDInsight 5.1 Spark are not stated on the component versioning pages.",
+        "No HDInsight documentation found on Spark Connect, Delta Lake, Iceberg, or Hudi for 5.1."
+      ]
+    },
+    {
+      "id": "azure-hdinsight-aks",
+      "name": "Azure HDInsight on AKS (Spark)",
+      "vendor": "Microsoft",
+      "kind": "cluster",
+      "docs_url": "https://learn.microsoft.com/en-us/previous-versions/azure/hdinsight-aks/overview",
+      "runtimes": [
+        {
+          "id": "hdinsight-aks-1.2.1",
+          "label": "HDInsight on AKS cluster version 1.2.1",
+          "spark": "3.4",
+          "spark_base": "3.4",
+          "scala": "2.12",
+          "java": "8",
+          "released": "2024-09-05",
+          "status": "eol",
+          "end_of_support": "2025-01-31",
+          "source": "https://learn.microsoft.com/en-us/previous-versions/azure/hdinsight-aks/release-notes/hdinsight-aks-release-notes"
+        }
+      ],
+      "claims": [],
+      "open_questions": [
+        "The service never left public preview. 'Azure HDInsight on AKS retired on January 31, 2025.' The 1.2.1 release date (Sep 05, 2024) is the release-notes date for that cluster version, not a GA date.",
+        "Earlier HDInsight on AKS cluster versions (pool 1.1) and their Spark versions were not verified."
+      ]
+    }
+  ]
+}

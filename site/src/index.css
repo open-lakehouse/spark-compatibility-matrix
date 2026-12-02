@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+
+    /* Open Lakehouse + AI brand tint ramps (100 lightest -> 900 darkest),
+       mirrored from openlakehouse.io so the explorer shares the site palette. */
+    --green-100: 162 52% 91%;
+    --green-200: 161 52% 82%;
+    --green-300: 161 41% 73%;
+    --green-400: 162 42% 60%;
+    --green-500: 160 48% 49%;
+    --green-600: 160 100% 33%;
+    --green-700: 161 100% 26%;
+    --green-800: 153 82% 19%;
+    --green-900: 152 83% 16%;
+
+    --yellow-100: 40 100% 91%;
+    --yellow-200: 39 100% 86%;
+    --yellow-300: 39 100% 79%;
+    --yellow-400: 40 100% 70%;
+    --yellow-500: 40 97% 59%;
+    --yellow-600: 40 100% 50%;
+    --yellow-700: 35 68% 43%;
+    --yellow-800: 35 67% 29%;
+    --yellow-900: 35 84% 22%;
+
+    --blue-100: 208 100% 97%;
+    --blue-200: 206 95% 92%;
+    --blue-300: 205 92% 86%;
+    --blue-400: 207 100% 77%;
+    --blue-500: 207 72% 57%;
+    --blue-600: 207 68% 42%;
+    --blue-700: 207 82% 30%;
+    --blue-800: 207 92% 19%;
+    --blue-900: 207 100% 14%;
+
+    --navy-100: 213 44% 95%;
+    --navy-200: 215 30% 92%;
+    --navy-300: 213 18% 80%;
+    --navy-400: 202 17% 63%;
+    --navy-500: 195 21% 48%;
+    --navy-600: 194 57% 25%;
+    --navy-700: 194 57% 18%;
+    --navy-800: 196 36% 16%;
+    --navy-900: 197 40% 12%;
+
+    /* Semantic tokens (light) */
+    --background: 0 0% 100%;
+    --foreground: var(--navy-800);
+    --card: 0 0% 100%;
+    --card-foreground: var(--navy-800);
+    --popover: 0 0% 100%;
+    --popover-foreground: var(--navy-800);
+    --primary: var(--green-600);
+    --primary-foreground: 0 0% 100%;
+    --secondary: var(--green-100);
+    --secondary-foreground: var(--navy-800);
+    --muted: var(--navy-100);
+    --muted-foreground: var(--navy-500);
+    --accent: var(--blue-600);
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 75% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --border: var(--navy-200);
+    --input: var(--navy-200);
+    --ring: var(--green-600);
+    --radius: 0.75rem;
+  }
+
+  /* The site uses a `.dark` class; the explorer follows the OS setting, so the
+     dark palette is applied through the media query instead. */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background: var(--navy-900);
+      --foreground: var(--navy-100);
+      --card: var(--navy-800);
+      --card-foreground: var(--navy-100);
+      --popover: var(--navy-800);
+      --popover-foreground: var(--navy-100);
+      --primary: var(--green-500);
+      --primary-foreground: var(--navy-900);
+      --secondary: var(--navy-700);
+      --secondary-foreground: var(--navy-100);
+      --muted: var(--navy-700);
+      --muted-foreground: var(--navy-300);
+      --accent: var(--blue-500);
+      --accent-foreground: var(--navy-900);
+      --destructive: 0 65% 52%;
+      --destructive-foreground: 0 0% 100%;
+      --border: var(--navy-700);
+      --input: var(--navy-700);
+      --ring: var(--green-500);
+    }
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+/* Status colours, shared by the legend, the cells and the summaries. One
+   mutually-exclusive colour per cell: green available, yellow partial, red not
+   available, muted grey unknown. Mapped to the brand scales. */
+.lvl { @apply inline-flex items-center justify-center rounded text-xs font-medium; }
+.lvl-available { @apply bg-green-600 text-white dark:bg-green-500 dark:text-navy-900; }
+.lvl-partial { @apply bg-yellow-400 text-navy-900 dark:bg-yellow-700 dark:text-yellow-50; }
+.lvl-unavailable { @apply bg-destructive text-destructive-foreground; }
+.lvl-unknown { @apply bg-navy-200 text-navy-600 dark:bg-navy-700 dark:text-navy-300; }
+
+/* Markers are small secondary badges, never a competing colour. Provenance and
+   caveat markers both render as neutral outlined badges: a muted border and
+   muted text, no fill, so a marker never reads as a status colour. */
+.marker { @apply inline-flex items-center justify-center rounded-sm border border-border bg-transparent px-1 text-[0.5rem] font-semibold uppercase leading-none tracking-tight text-muted-foreground; }
+.marker-provenance { @apply border-border text-muted-foreground; }
+.marker-caveat { @apply border-border text-muted-foreground; }
+
+.card { @apply rounded-lg border border-border bg-card p-4; }
+.chip { @apply inline-flex items-center rounded-full border border-border px-2 py-0.5 text-xs; }
+.btn { @apply rounded-md border border-border px-2.5 py-1 text-sm hover:bg-muted; }
+.btn-on { @apply border-primary bg-primary/10 text-primary; }
+.input { @apply rounded-md border border-input bg-card px-2.5 py-1 text-sm; }
+a.link { @apply text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary; }
+.mono { @apply font-mono text-[0.8rem]; }
