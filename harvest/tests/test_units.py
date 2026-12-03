@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from build import parse_applies, compact_matrix, inherit_paired  # noqa: E402
+from build import LEVEL_CODES, parse_applies, compact_matrix, inherit_paired  # noqa: E402
 from release_notes import parse_post  # noqa: E402
 from spark_source import balanced, literal_text, syntax_hint, comment_above  # noqa: E402
 
@@ -88,16 +88,23 @@ class Paired(unittest.TestCase):
             {"id": "sls", "runtimes": [{"id": "s-19", "spark_from": "dbr-19"}], "claims": []}]}]
         cells = [
             {"feature": "rtm", "platform": "dbr", "runtime": "dbr-19", "level": "documented", "claim": [0]},
-            {"feature": "tws", "platform": "dbr", "runtime": "dbr-19", "level": "ahead", "claim": [1]},
+            {"feature": "tws", "platform": "dbr", "runtime": "dbr-19", "level": "documented", "claim": [1]},
             {"feature": "other:lakeflow", "platform": "dbr", "runtime": "dbr-19", "level": "vendor", "claim": 2},
             {"feature": "rtm", "platform": "sls", "runtime": "s-19", "level": "unsupported", "claim": [0]},
             {"feature": "tws", "platform": "sls", "runtime": "s-19", "level": "inherited"},
         ]
         inherit_paired(docs, cells)
         self.assertEqual(cells[3]["level"], "unsupported")
-        self.assertEqual((cells[4]["level"], cells[4]["inherited"]), ("ahead", ("dbr", "dbr-19")))
+        self.assertEqual((cells[4]["level"], cells[4]["inherited"]), ("documented", ("dbr", "dbr-19")))
         self.assertEqual(cells[-1]["feature"], "other:lakeflow")
         self.assertEqual(cells[-1]["platform"], "sls")
+
+
+class Levels(unittest.TestCase):
+    def test_no_ahead_classification(self):
+        # The generator emits no distinct "ahead of Apache" level or "A" cell code.
+        self.assertNotIn("ahead", LEVEL_CODES)
+        self.assertNotIn("A", LEVEL_CODES.values())
 
 
 class Matrix(unittest.TestCase):

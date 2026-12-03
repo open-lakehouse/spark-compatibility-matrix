@@ -816,7 +816,7 @@
           "feature": "other:vendor-backports",
           "applies_to": "runtime-3.0.x",
           "status": "supported",
-          "note": "Google applies upstream Spark patches to its runtimes ahead of an Apache release (SPARK-52601, SPARK-52614 in 3.0; SPARK-48292 in 1.2 and 2.2).",
+          "note": "Google backports upstream Spark patches to its runtimes (SPARK-52601, SPARK-52614 in 3.0; SPARK-48292 in 1.2 and 2.2).",
           "quote": "Applied patch for SPARK-52601. - Applied patch for SPARK-52614.",
           "source": "https://docs.cloud.google.com/managed-spark/docs/release-notes#March_06_2026"
         },
@@ -830,49 +830,49 @@
         },
         {
           "feature": "spark-connect-python",
-          "applies_to": "runtime-3.0+",
+          "applies_to": "runtime-1.2, runtime-2.1, runtime-2.2, runtime-2.3, runtime-3.0, runtime-4.0",
           "status": "supported",
-          "note": "Google's Python client runs PySpark workloads on remote Managed Service for Apache Spark sessions over Spark Connect.",
+          "note": "Google's Python client runs PySpark workloads on remote Managed Service for Apache Spark sessions over Spark Connect. Scoped to the runtime lines on Apache Spark 3.4.0 or later, the first release with the Spark Connect client.",
           "quote": "It lets your local applications, scripts, and notebooks run PySpark workloads on a remote Managed Service for Apache Spark session over the Spark Connect protocol.",
           "source": "https://docs.cloud.google.com/managed-spark/docs/guides/spark-connect-client"
         },
         {
           "feature": "pyspark-client",
-          "applies_to": "runtime-3.0+",
+          "applies_to": "runtime-1.2, runtime-2.1, runtime-2.2, runtime-2.3, runtime-3.0, runtime-4.0",
           "status": "supported",
-          "note": "The client extra installs the lightweight pyspark-client package without the full PySpark distribution.",
+          "note": "The client extra installs the lightweight pyspark-client package without the full PySpark distribution. Scoped to the runtime lines on Apache Spark 3.4.0 or later.",
           "quote": "With the [client] extra, it installs only the lightweight pyspark-client package instead of the full pyspark distribution, so you don't need to download Spark or install Java on your machine to run PySpark on Managed Service for Apache Spark.",
           "source": "https://docs.cloud.google.com/managed-spark/docs/guides/spark-connect-client"
         },
         {
           "feature": "connect-artifacts",
-          "applies_to": "runtime-3.0+",
+          "applies_to": "runtime-1.2, runtime-2.2, runtime-2.3, runtime-3.0, runtime-4.0",
           "status": "supported",
-          "note": "The managed Spark Connect client uses addArtifacts to install PyPI packages on the remote session.",
+          "note": "The managed Spark Connect client uses addArtifacts to install PyPI packages on the remote session. Scoped to the runtime lines on Apache Spark 3.5.0 or later, the first release with the Python SparkSession.addArtifacts client method (the AddArtifacts RPC and the Scala client exist from 3.4.0).",
           "quote": "In scripts or notebooks, pass pypi=True to spark.addArtifacts():",
           "source": "https://docs.cloud.google.com/managed-spark/docs/guides/spark-connect-client"
         },
         {
           "feature": "connect-checkpoint",
-          "applies_to": "runtime-3.0+",
+          "applies_to": "runtime-3.0, runtime-4.0",
           "status": "supported",
-          "note": "The managed Spark SQL magic exposes eager localCheckpoint on the remote session.",
+          "note": "The managed Spark SQL magic exposes eager localCheckpoint on the remote session. Scoped to the runtime lines on Apache Spark 4.0.0 or later, the release that added localCheckpoint over Spark Connect.",
           "quote": "--eager or -e: computes the result immediately using localCheckpoint(eager=True).",
           "source": "https://docs.cloud.google.com/managed-spark/docs/guides/spark-connect-client"
         },
         {
           "feature": "parameter-markers",
-          "applies_to": "runtime-3.0+",
+          "applies_to": "runtime-1.2, runtime-2.1, runtime-2.2, runtime-2.3, runtime-3.0, runtime-4.0",
           "status": "supported",
-          "note": "The managed Spark SQL magic supports typed SQL literal bindings.",
+          "note": "The managed Spark SQL magic supports typed SQL literal bindings. Scoped to the runtime lines on Apache Spark 3.4.0 or later.",
           "quote": "Typed SQL literal values can be bound with :name, table or column identifiers with IDENTIFIER(:name), and DataFrames in the notebook namespace with {df}:",
           "source": "https://docs.cloud.google.com/managed-spark/docs/guides/spark-connect-client"
         },
         {
           "feature": "identifier-clause",
-          "applies_to": "runtime-3.0+",
+          "applies_to": "runtime-1.2, runtime-2.2, runtime-2.3, runtime-3.0, runtime-4.0",
           "status": "supported",
-          "note": "The managed Spark SQL magic supports IDENTIFIER bindings for table and column identifiers.",
+          "note": "The managed Spark SQL magic supports IDENTIFIER bindings for table and column identifiers. Scoped to the runtime lines on Apache Spark 3.5.0 or later, the release that introduced the IDENTIFIER clause.",
           "quote": "Typed SQL literal values can be bound with :name, table or column identifiers with IDENTIFIER(:name), and DataFrames in the notebook namespace with {df}:",
           "source": "https://docs.cloud.google.com/managed-spark/docs/guides/spark-connect-client"
         }
@@ -886,7 +886,7 @@
         "Only the latest five sub-minors per runtime line are listed on the runtime pages; earlier sub-minors were not enumerated.",
         "No vendor statement found on real-time mode, transformWithState, Spark Declarative Pipelines, ANSI default, or other Spark 4.x features specific to runtimes 3.0 / 4.0.",
         "Spark Connect for Scala/JVM clients: docs only describe the Python client (google-cloud-spark-connect).",
-        "The Spark Connect client guide demonstrates runtime 3.0; it does not explicitly state whether pyspark-client, addArtifacts, localCheckpoint, parameter binding, and IDENTIFIER binding have the same coverage on runtime 2.3."
+        "The Spark Connect client requires Apache Spark 3.4.0 or later, so the six Connect claims are scoped to the serverless runtime lines on Spark 3.4.0+ (1.2, 2.1, 2.2, 2.3, 3.0, 4.0) and excluded from the 1.1 and 2.0 lines (Spark 3.3.4). The client guide demonstrates runtime 3.0 and does not separately confirm each feature on every such runtime."
       ]
     },
     {

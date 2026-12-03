@@ -1,7 +1,6 @@
 // How a cell gets its level. Order matters: it is the legend order, strongest evidence first.
 export type Level =
   | "documented"
-  | "ahead"
   | "inherited"
   | "partial"
   | "preview"
@@ -14,8 +13,6 @@ export type Level =
 export const LEVELS: { level: Level; code: string; label: string; short: string; meaning: string }[] = [
   { level: "documented", code: "D", label: "Documented", short: "✓",
     meaning: "The vendor's documentation says the feature is supported on this runtime. Click for the quote." },
-  { level: "ahead", code: "A", label: "Ahead of Apache", short: "✓+",
-    meaning: "The vendor documents the feature on a runtime whose Apache Spark base does not have it yet (a backport or vendor build)." },
   { level: "inherited", code: "I", label: "Included in OSS", short: "✓",
     meaning: "The runtime's Apache Spark version contains the feature (verified in Spark's source at that release). The vendor's docs say nothing either way." },
   { level: "partial", code: "P", label: "Partial", short: "~",
@@ -44,7 +41,7 @@ export function levelClass(level: Level): string {
 
 /** A level counts as "has it" for summary counts and sorting. */
 export function hasIt(level: Level): boolean {
-  return level === "documented" || level === "ahead" || level === "inherited" || level === "partial" ||
+  return level === "documented" || level === "inherited" || level === "partial" ||
     level === "preview" || level === "off-by-default";
 }
 
@@ -73,7 +70,6 @@ export const STATUS_BY_NAME: Record<Status, (typeof STATUSES)[number]> = Object.
 // level lands in exactly one status, so there is no precedence tie-break.
 const STATUS_OF: Record<Level, Status> = {
   documented: "available",
-  ahead: "available",
   inherited: "available",
   preview: "available",
   partial: "partial",
@@ -109,8 +105,6 @@ export const MARKERS: Marker[] = [
     meaning: "The runtime's Apache Spark version contains the feature (verified in Spark's source at that release). The vendor's docs say nothing either way." },
   { id: "vendor-documented", label: "Vendor-documented", badge: "DOC", kind: "provenance",
     meaning: "The vendor's documentation states that the feature is supported on this runtime." },
-  { id: "ahead", label: "Ahead", badge: "AHD", kind: "provenance",
-    meaning: "The vendor documents the feature on a runtime whose Apache Spark base does not have it yet (a backport or vendor build)." },
   { id: "experimental", label: "Experimental", badge: "EXP", kind: "caveat",
     meaning: "Documented as experimental, preview or beta on this runtime." },
   { id: "off-by-default", label: "Off by default", badge: "OFF", kind: "caveat",
@@ -130,15 +124,13 @@ export type ColumnKind = "apache" | "vendor";
 // section is OSS by definition, so its cells never carry a vendor-documented
 // badge; they carry no provenance badge at all, since the column header already
 // says Apache. In a vendor column the provenance says on whose authority the
-// cell gets its status: inherited from the OSS base it tracks, the vendor's own
-// documentation, or ahead of Apache.
+// cell gets its status: inherited from the OSS base it tracks, or the vendor's
+// own documentation.
 export function provenanceOf(level: Level, column: ColumnKind): Marker | null {
   if (column === "apache") return null;
   switch (level) {
     case "inherited":
       return MARKER_BY_ID["in-oss"];
-    case "ahead":
-      return MARKER_BY_ID["ahead"];
     case "documented":
     case "partial":
     case "preview":

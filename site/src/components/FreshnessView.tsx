@@ -41,8 +41,8 @@ export function FreshnessView({ data }: { data: Data }) {
         .filter((r) => minor(r.spark_base) === gaMinor && r.released && DATE.test(r.released))
         .map((r) => r.released!)
         .sort()[0];
-      // Adoption lag floors at 0: a platform already on the line when Apache
-      // released it (or ahead of it) shows 0, never a negative number.
+      // Adoption lag floors at 0: a platform whose runtime was available on or
+      // before the Apache release date for that line shows 0, never a negative number.
       const rawLag = adopted && minorDates[gaMinor] ? daysBetween(minorDates[gaMinor], adopted) : undefined;
       const lag = rawLag === undefined ? undefined : Math.max(0, rawLag);
       return { p, ga, newest, behind, gaMinor, firstAdopted: adopted, lag };
@@ -55,7 +55,7 @@ export function FreshnessView({ data }: { data: Data }) {
         How current is each platform's Spark? <b>Generally available</b> is the newest runtime the vendor lists as current or supported;
         <b> newest</b> includes previews. <b>Behind</b> counts Apache Spark feature releases newer than the GA runtime's line
         (Apache's latest is {data.meta.latest}). <b>Adoption lag</b> is the days from the Apache release of that line to the vendor's
-        first runtime on it, when the vendor publishes a release date. A platform already on the line when Apache released it, or ahead of it, shows 0.
+        first runtime on it, when the vendor publishes a release date. A platform whose runtime was available on or before the Apache release date for that line shows 0.
       </p>
       <div className="overflow-x-auto">
         <table className="min-w-full text-sm">

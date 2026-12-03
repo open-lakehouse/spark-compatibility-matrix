@@ -704,7 +704,7 @@ function CellButton({ level, column, onClick, label }: { level: Level; column: C
   const status = statusOf(level);
   const meta = STATUS_BY_NAME[status];
   // Cells show only the status glyph. All provenance and caveat markers (OSS,
-  // vendor-documented, ahead, experimental, off-by-default) are dropped from the
+  // vendor-documented, experimental, off-by-default) are dropped from the
   // cell to reduce noise; they remain in the cell detail and the legend.
   const markers = markersFor(level, column).filter(() => false);
   const markerText = markers.map((m) => m.label).join(", ");

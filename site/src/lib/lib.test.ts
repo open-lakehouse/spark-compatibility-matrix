@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LEVELS, LEVEL_BY_CODE, hasIt, markersFor, statusOf } from "./levels";
+import { LEVELS, LEVEL_BY_CODE, MARKERS, hasIt, markersFor, statusOf } from "./levels";
 import { bestSparkBase, compareByCurrency, defaultRuntime, minor, vcmp } from "./versions";
 import { apacheLevel } from "./matrix";
 import type { Feature, Platform } from "../types";
@@ -8,6 +8,12 @@ describe("levels", () => {
   it("every level has a unique code", () => {
     expect(new Set(LEVELS.map((l) => l.code)).size).toBe(LEVELS.length);
     expect(LEVEL_BY_CODE["I"].level).toBe("inherited");
+  });
+  it("has no 'ahead of Apache' level or marker", () => {
+    expect(LEVELS.some((l) => l.code === "A")).toBe(false);
+    expect(LEVELS.some((l) => (l.level as string) === "ahead")).toBe(false);
+    expect(LEVEL_BY_CODE["A"]).toBeUndefined();
+    expect(MARKERS.some((m) => m.id === "ahead")).toBe(false);
   });
   it("counts partial support as having the feature, absent as not", () => {
     expect(hasIt("partial")).toBe(true);
@@ -19,7 +25,6 @@ describe("levels", () => {
 describe("status model", () => {
   it("maps every level into exactly one of the four statuses", () => {
     expect(statusOf("documented")).toBe("available");
-    expect(statusOf("ahead")).toBe("available");
     expect(statusOf("inherited")).toBe("available");
     expect(statusOf("preview")).toBe("available");
     expect(statusOf("partial")).toBe("partial");
@@ -36,7 +41,6 @@ describe("status model", () => {
     // Vendor provenance is derived by how the cell gets its status.
     expect(markersFor("inherited", "vendor").map((m) => m.id)).toEqual(["in-oss"]);
     expect(markersFor("documented", "vendor").map((m) => m.id)).toEqual(["vendor-documented"]);
-    expect(markersFor("ahead", "vendor").map((m) => m.id)).toEqual(["ahead"]);
     expect(markersFor("partial", "vendor").map((m) => m.id)).toEqual(["vendor-documented"]);
     expect(markersFor("unsupported", "vendor").map((m) => m.id)).toEqual(["vendor-documented"]);
     // A caveat attaches alongside provenance, not instead of it.

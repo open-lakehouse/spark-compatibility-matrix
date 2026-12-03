@@ -8,6 +8,7 @@ import { ExploreView } from "./components/ExploreView";
 import { ReleasesView } from "./components/ReleasesView";
 import { PlatformsView } from "./components/PlatformsView";
 import { AboutView } from "./components/AboutView";
+import { REPO_URL } from "./lib/config";
 
 const TABS = [
   { id: "matrix", label: "Matrix" },
@@ -40,12 +41,22 @@ export default function App() {
   return (
     <div className="mx-auto max-w-[110rem] px-4 py-6">
       <header className="mb-6">
-        <a
-          href="/"
-          className="mb-3 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
-        >
-          <span aria-hidden="true">←</span> Open Lakehouse
-        </a>
+        <div className="mb-3 flex items-center justify-between gap-4">
+          <a
+            href="/"
+            className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+          >
+            <span aria-hidden="true">←</span> Open Lakehouse
+          </a>
+          <a
+            href={REPO_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+          >
+            Source
+          </a>
+        </div>
         <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
           The{" "}
           <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">

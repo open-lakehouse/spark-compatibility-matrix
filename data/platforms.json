@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated": "2026-12-02",
+  "generated": "2026-12-03",
   "latest": "4.3.0",
   "versions": [
    "3.0.0",
@@ -7688,7 +7688,7 @@
     "Only the latest five sub-minors per runtime line are listed on the runtime pages; earlier sub-minors were not enumerated.",
     "No vendor statement found on real-time mode, transformWithState, Spark Declarative Pipelines, ANSI default, or other Spark 4.x features specific to runtimes 3.0 / 4.0.",
     "Spark Connect for Scala/JVM clients: docs only describe the Python client (google-cloud-spark-connect).",
-    "The Spark Connect client guide demonstrates runtime 3.0; it does not explicitly state whether pyspark-client, addArtifacts, localCheckpoint, parameter binding, and IDENTIFIER binding have the same coverage on runtime 2.3."
+    "The Spark Connect client requires Apache Spark 3.4.0 or later, so the six Connect claims are scoped to the serverless runtime lines on Spark 3.4.0+ (1.2, 2.1, 2.2, 2.3, 3.0, 4.0) and excluded from the 1.1 and 2.0 lines (Spark 3.3.4). The client guide demonstrates runtime 3.0 and does not separately confirm each feature on every such runtime."
    ],
    "provider": "gcp",
    "retrieved": "2026-12-02",
@@ -7937,7 +7937,7 @@
      "feature": "other:vendor-backports",
      "applies_to": "runtime-3.0.x",
      "status": "supported",
-     "note": "Google applies upstream Spark patches to its runtimes ahead of an Apache release (SPARK-52601, SPARK-52614 in 3.0; SPARK-48292 in 1.2 and 2.2).",
+     "note": "Google backports upstream Spark patches to its runtimes (SPARK-52601, SPARK-52614 in 3.0; SPARK-48292 in 1.2 and 2.2).",
      "quote": "Applied patch for SPARK-52601. - Applied patch for SPARK-52614.",
      "source": "https://docs.cloud.google.com/managed-spark/docs/release-notes#March_06_2026",
      "runtimes": [
@@ -7965,9 +7965,9 @@
     },
     {
      "feature": "spark-connect-python",
-     "applies_to": "runtime-3.0+",
+     "applies_to": "runtime-1.2, runtime-2.1, runtime-2.2, runtime-2.3, runtime-3.0, runtime-4.0",
      "status": "supported",
-     "note": "Google's Python client runs PySpark workloads on remote Managed Service for Apache Spark sessions over Spark Connect.",
+     "note": "Google's Python client runs PySpark workloads on remote Managed Service for Apache Spark sessions over Spark Connect. Scoped to the runtime lines on Apache Spark 3.4.0 or later, the first release with the Spark Connect client.",
      "quote": "It lets your local applications, scripts, and notebooks run PySpark workloads on a remote Managed Service for Apache Spark session over the Spark Connect protocol.",
      "source": "https://docs.cloud.google.com/managed-spark/docs/guides/spark-connect-client",
      "runtimes": [
@@ -7976,14 +7976,30 @@
       "runtime-3.0.13",
       "runtime-3.0.12",
       "runtime-3.0.11",
-      "runtime-3.0.10"
+      "runtime-3.0.10",
+      "runtime-2.3.43",
+      "runtime-2.3.42",
+      "runtime-2.3.39",
+      "runtime-2.3.38",
+      "runtime-2.3.35",
+      "runtime-2.2.90",
+      "runtime-2.2.89",
+      "runtime-2.2.86",
+      "runtime-2.2.85",
+      "runtime-2.2.82",
+      "runtime-1.2.90",
+      "runtime-1.2.89",
+      "runtime-1.2.86",
+      "runtime-1.2.85",
+      "runtime-1.2.82",
+      "runtime-2.1.50"
      ]
     },
     {
      "feature": "pyspark-client",
-     "applies_to": "runtime-3.0+",
+     "applies_to": "runtime-1.2, runtime-2.1, runtime-2.2, runtime-2.3, runtime-3.0, runtime-4.0",
      "status": "supported",
-     "note": "The client extra installs the lightweight pyspark-client package without the full PySpark distribution.",
+     "note": "The client extra installs the lightweight pyspark-client package without the full PySpark distribution. Scoped to the runtime lines on Apache Spark 3.4.0 or later.",
      "quote": "With the [client] extra, it installs only the lightweight pyspark-client package instead of the full pyspark distribution, so you don't need to download Spark or install Java on your machine to run PySpark on Managed Service for Apache Spark.",
      "source": "https://docs.cloud.google.com/managed-spark/docs/guides/spark-connect-client",
      "runtimes": [
@@ -7992,14 +8008,30 @@
       "runtime-3.0.13",
       "runtime-3.0.12",
       "runtime-3.0.11",
-      "runtime-3.0.10"
+      "runtime-3.0.10",
+      "runtime-2.3.43",
+      "runtime-2.3.42",
+      "runtime-2.3.39",
+      "runtime-2.3.38",
+      "runtime-2.3.35",
+      "runtime-2.2.90",
+      "runtime-2.2.89",
+      "runtime-2.2.86",
+      "runtime-2.2.85",
+      "runtime-2.2.82",
+      "runtime-1.2.90",
+      "runtime-1.2.89",
+      "runtime-1.2.86",
+      "runtime-1.2.85",
+      "runtime-1.2.82",
+      "runtime-2.1.50"
      ]
     },
     {
      "feature": "connect-artifacts",
-     "applies_to": "runtime-3.0+",
+     "applies_to": "runtime-1.2, runtime-2.2, runtime-2.3, runtime-3.0, runtime-4.0",
      "status": "supported",
-     "note": "The managed Spark Connect client uses addArtifacts to install PyPI packages on the remote session.",
+     "note": "The managed Spark Connect client uses addArtifacts to install PyPI packages on the remote session. Scoped to the runtime lines on Apache Spark 3.5.0 or later, the first release with the Python SparkSession.addArtifacts client method (the AddArtifacts RPC and the Scala client exist from 3.4.0).",
      "quote": "In scripts or notebooks, pass pypi=True to spark.addArtifacts():",
      "source": "https://docs.cloud.google.com/managed-spark/docs/guides/spark-connect-client",
      "runtimes": [
@@ -8008,14 +8040,29 @@
       "runtime-3.0.13",
       "runtime-3.0.12",
       "runtime-3.0.11",
-      "runtime-3.0.10"
+      "runtime-3.0.10",
+      "runtime-2.3.43",
+      "runtime-2.3.42",
+      "runtime-2.3.39",
+      "runtime-2.3.38",
+      "runtime-2.3.35",
+      "runtime-2.2.90",
+      "runtime-2.2.89",
+      "runtime-2.2.86",
+      "runtime-2.2.85",
+      "runtime-2.2.82",
+      "runtime-1.2.90",
+      "runtime-1.2.89",
+      "runtime-1.2.86",
+      "runtime-1.2.85",
+      "runtime-1.2.82"
      ]
     },
     {
      "feature": "connect-checkpoint",
-     "applies_to": "runtime-3.0+",
+     "applies_to": "runtime-3.0, runtime-4.0",
      "status": "supported",
-     "note": "The managed Spark SQL magic exposes eager localCheckpoint on the remote session.",
+     "note": "The managed Spark SQL magic exposes eager localCheckpoint on the remote session. Scoped to the runtime lines on Apache Spark 4.0.0 or later, the release that added localCheckpoint over Spark Connect.",
      "quote": "--eager or -e: computes the result immediately using localCheckpoint(eager=True).",
      "source": "https://docs.cloud.google.com/managed-spark/docs/guides/spark-connect-client",
      "runtimes": [
@@ -8029,9 +8076,9 @@
     },
     {
      "feature": "parameter-markers",
-     "applies_to": "runtime-3.0+",
+     "applies_to": "runtime-1.2, runtime-2.1, runtime-2.2, runtime-2.3, runtime-3.0, runtime-4.0",
      "status": "supported",
-     "note": "The managed Spark SQL magic supports typed SQL literal bindings.",
+     "note": "The managed Spark SQL magic supports typed SQL literal bindings. Scoped to the runtime lines on Apache Spark 3.4.0 or later.",
      "quote": "Typed SQL literal values can be bound with :name, table or column identifiers with IDENTIFIER(:name), and DataFrames in the notebook namespace with {df}:",
      "source": "https://docs.cloud.google.com/managed-spark/docs/guides/spark-connect-client",
      "runtimes": [
@@ -8040,14 +8087,30 @@
       "runtime-3.0.13",
       "runtime-3.0.12",
       "runtime-3.0.11",
-      "runtime-3.0.10"
+      "runtime-3.0.10",
+      "runtime-2.3.43",
+      "runtime-2.3.42",
+      "runtime-2.3.39",
+      "runtime-2.3.38",
+      "runtime-2.3.35",
+      "runtime-2.2.90",
+      "runtime-2.2.89",
+      "runtime-2.2.86",
+      "runtime-2.2.85",
+      "runtime-2.2.82",
+      "runtime-1.2.90",
+      "runtime-1.2.89",
+      "runtime-1.2.86",
+      "runtime-1.2.85",
+      "runtime-1.2.82",
+      "runtime-2.1.50"
      ]
     },
     {
      "feature": "identifier-clause",
-     "applies_to": "runtime-3.0+",
+     "applies_to": "runtime-1.2, runtime-2.2, runtime-2.3, runtime-3.0, runtime-4.0",
      "status": "supported",
-     "note": "The managed Spark SQL magic supports IDENTIFIER bindings for table and column identifiers.",
+     "note": "The managed Spark SQL magic supports IDENTIFIER bindings for table and column identifiers. Scoped to the runtime lines on Apache Spark 3.5.0 or later, the release that introduced the IDENTIFIER clause.",
      "quote": "Typed SQL literal values can be bound with :name, table or column identifiers with IDENTIFIER(:name), and DataFrames in the notebook namespace with {df}:",
      "source": "https://docs.cloud.google.com/managed-spark/docs/guides/spark-connect-client",
      "runtimes": [
@@ -8056,7 +8119,22 @@
       "runtime-3.0.13",
       "runtime-3.0.12",
       "runtime-3.0.11",
-      "runtime-3.0.10"
+      "runtime-3.0.10",
+      "runtime-2.3.43",
+      "runtime-2.3.42",
+      "runtime-2.3.39",
+      "runtime-2.3.38",
+      "runtime-2.3.35",
+      "runtime-2.2.90",
+      "runtime-2.2.89",
+      "runtime-2.2.86",
+      "runtime-2.2.85",
+      "runtime-2.2.82",
+      "runtime-1.2.90",
+      "runtime-1.2.89",
+      "runtime-1.2.86",
+      "runtime-1.2.85",
+      "runtime-1.2.82"
      ]
     }
    ]
@@ -8245,6 +8323,7 @@
     }
    ],
    "open_questions": [
+    "Apache Iceberg on the Data Flow Spark 3.5.0 processing engine is not affirmatively documented. Oracle's Iceberg Support on OCI Data Flow sample documents Iceberg 1.1.0 only with the Spark 3.2.1 engine, and no Data Flow version, feature, or guide page documents an Iceberg catalog or table format for the 3.5.0 engine. The Autonomous AI Database guide (query-apache-iceberg-tables-with-autonomous-ai-database-on) only describes querying Iceberg tables generated by Data Flow with a Hadoop catalog from the database side.",
     "The version table also lists Spark 3.0.2 and 2.4.4 with no status column, and states the table 'is for reference only, and isn't meant to be comprehensive'; whether 3.0.2/2.4.4 are still runnable or deprecated is not stated (omitted as pre-3.3).",
     "No end-of-support dates are published for Spark 3.5.0 or 3.2.1.",
     "No Data Flow documentation found on Spark Connect, Hudi, adaptive query execution, MERGE INTO, pandas API on Spark, or any Spark 4.x runtime; the newest release note on Spark versions is the 3.5.0 entry dated April 19, 2024."
@@ -8324,13 +8403,14 @@
     },
     {
      "feature": "iceberg",
-     "applies_to": "all",
+     "applies_to": [
+      "spark-3.2.1"
+     ],
      "status": "supported",
-     "note": "Oracle documents Iceberg tables generated by OCI Data Flow with a Hadoop catalog.",
-     "quote": "Iceberg tables generated with OCI Data Flow using a Hadoop Catalog.",
-     "source": "https://docs.oracle.com/en/cloud/paas/autonomous-database/dedicated/adbaa/query-apache-iceberg-tables-with-autonomous-ai-database-on.html",
+     "note": "Oracle's Iceberg Support on OCI Data Flow sample documents integrating Iceberg 1.1.0 with the Data Flow Spark 3.2.1 processing engine.",
+     "quote": "Iceberg 1.1.0 can be integrated in Data Flow Spark 3.2.1 processing engine.",
+     "source": "https://github.com/oracle-samples/oracle-dataflow-samples/blob/main/iceberg/readme.md",
      "runtimes": [
-      "spark-3.5.0",
       "spark-3.2.1"
      ]
     }
@@ -8948,9 +9028,9 @@
      "feature": "merge-into",
      "applies_to": "cdp-7.3.1.0+",
      "status": "supported",
-     "note": "Spark SQL MERGE INTO works on Iceberg tables, with a documented Atlas-lineage limitation in Runtime 7.3.1.",
-     "quote": "Spark SQL MERGE INTO statements on Iceberg tables are not transmitting lineage data to Atlas.",
-     "source": "https://docs.cloudera.com/runtime/7.3.1/public-release-notes/topics/rt-known-issues-spark.html",
+     "note": "Cloudera's Using Apache Iceberg with Spark documentation states Iceberg supports bulk updates through MERGE; the same 'Updating Iceberg table data' page appears across Runtime 7.3.1, 7.3.2, and 7.3.3. A documented known issue (CDPD-95322) is that Spark SQL MERGE INTO on Iceberg tables did not transmit lineage data to Atlas in Runtime 7.3.1 (https://docs.cloudera.com/runtime/7.3.1/public-release-notes/topics/rt-known-issues-spark.html).",
+     "quote": "Iceberg supports bulk updates through MERGE, by defaulting to copy-on-write deletes when using v1 table format.",
+     "source": "https://docs.cloudera.com/runtime/7.3.3/spark-iceberg/topics/cde-iceberg-updating.html",
      "runtimes": [
       "cdp-7.3.3.0",
       "cdp-7.3.2.20000",

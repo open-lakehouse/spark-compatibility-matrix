@@ -1,5 +1,6 @@
 import type { Data } from "../types";
 import { Legend } from "./Legend";
+import { REPO_URL } from "../lib/config";
 
 export function AboutView({ data }: { data: Data }) {
   return (
@@ -29,8 +30,8 @@ export function AboutView({ data }: { data: Data }) {
         <p>
           One mutually-exclusive status sets a cell's colour; markers are independent annotations shown as small badges beside it and in
           the cell's detail. A vendor's documented statement wins. Without one, a cell shows whether the runtime's Apache Spark base contains
-          the feature. That is a strong signal but not a guarantee: vendors can disable features, and some (Databricks in particular) ship
-          features before the Apache release, which carries the <i>Ahead</i> marker only when the vendor documents it.
+          the feature. That is a strong signal but not a guarantee: vendors can disable features, and a vendor-documented feature is recorded
+          as available whether or not the runtime's Apache base already contains it.
         </p>
         <Legend />
       </section>
@@ -41,6 +42,13 @@ export function AboutView({ data }: { data: Data }) {
           <li>Some vendors do not state a Spark version (Databricks serverless and SQL warehouses, for example); those cells read <i>unknown</i> unless a vendor claim covers them.</li>
           <li>Vendor pages change. Each platform records the date its documentation was read.</li>
         </ul>
+      </section>
+      <section className="space-y-2">
+        <h2 className="text-lg font-semibold">Source</h2>
+        <p>
+          The harvester, the feature catalog, and every platform evidence file are in the public repository at{" "}
+          <a className="link break-all" href={REPO_URL} target="_blank" rel="noreferrer">{REPO_URL}</a>.
+        </p>
       </section>
       <p className="text-muted-foreground">Data generated {data.meta.generated}. Apache Spark {data.meta.latest} is the newest release covered.</p>
     </div>

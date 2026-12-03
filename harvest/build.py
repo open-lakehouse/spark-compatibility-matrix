@@ -315,10 +315,10 @@ def cell(f: dict, p: dict, r: dict, claims: list[dict]) -> dict:
     claim = matching[0] if matching else None
     if claim:
         status = claim["status"]
+        # A vendor-documented feature is ordinary available, whether or not the runtime's Apache base
+        # already contains it. No separate "ahead of Apache" classification is emitted.
         level = {"supported": "documented", "partial": "partial", "preview": "preview",
                  "unsupported": "unsupported", "disabled-by-default": "off-by-default"}.get(status, "documented")
-        if status == "supported" and sm and not in_apache and not f.get("vendor_only"):
-            level = "ahead"
         out.update(level=level, claim=[c["_index"] for c in matching])
     elif f.get("vendor_only"):
         out["level"] = "undocumented"
@@ -387,7 +387,7 @@ def main() -> int:
     return 1 if (problems and args.strict) else 0
 
 
-LEVEL_CODES = {"documented": "D", "ahead": "A", "inherited": "I", "partial": "P", "preview": "V",
+LEVEL_CODES = {"documented": "D", "inherited": "I", "partial": "P", "preview": "V",
                "off-by-default": "O", "unsupported": "U", "absent": "-", "undocumented": "N", "unknown": "?"}
 
 

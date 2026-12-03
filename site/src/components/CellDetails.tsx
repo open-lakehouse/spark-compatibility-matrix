@@ -44,7 +44,7 @@ export function CellDetails({ sel, onClose }: { sel: Selection; onClose: () => v
         <MarkerBadges markers={markers} />
       </div>
       {/* The precise original reason (vendor-denied vs version-predates, included
-          in OSS vs ahead) stays here, below the colour-setting status. */}
+          in OSS vs vendor-documented) stays here, below the colour-setting status. */}
       <p className="mt-2 text-sm text-muted-foreground">{meaning}</p>
 
       {r && (
